@@ -55,7 +55,9 @@ code, pre, .mono { font-family: var(--mono); }
 .brand {
   font-family: var(--mono); font-weight: 700; font-size: 1.05rem;
   color: var(--text); letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 0.55rem;
 }
+.brand-mark { height: 1.4rem; width: auto; display: block; color: var(--text); }
 .brand .dot { color: var(--accent); }
 .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .nav-links a {
