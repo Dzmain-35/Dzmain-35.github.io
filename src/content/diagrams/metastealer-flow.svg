@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 656" class="flow" role="img"
+     aria-label="MetaStealer execution flow: contract lure, MSI from an open directory, fake error decoy, cabinet download, padded executable, and generated .xyz C2 domains">
+  <title>MetaStealer execution flow</title>
+
+  <defs>
+    <marker id="ms-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ms-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .ms-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .ms-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ms-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .ms-sub    { fill: #8b8fa8; font-size: 11px; }
+    .ms-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .ms-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .ms-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#ms-arrow); }
+    .ms-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="ms-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="ms-sub" x="110" y="23">observed</text>
+  <rect class="ms-box-sus" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="ms-sub" x="300" y="23">suspected / unconfirmed</text>
+
+  <!-- delivery -->
+  <text class="ms-stage" x="10" y="62">DELIVERY</text>
+  <rect class="ms-box" x="10" y="70" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="94">Contract lure &#8594; install.msi · ~1.8 MB</text>
+  <text class="ms-sub" x="26" y="112">Apache open directory on a raw IP</text>
+  <text class="ms-sub" x="26" y="130">147[.]45[.]37[.]25/ram/</text>
+  <path class="ms-line" d="M 310 144 L 310 172"/>
+
+  <!-- decoy -->
+  <text class="ms-stage" x="10" y="168">EXECUTION</text>
+  <rect class="ms-box" x="10" y="174" width="600" height="56" rx="3"/>
+  <text class="ms-lbl" x="26" y="198">msiexec.exe shows a fake error</text>
+  <text class="ms-sub" x="26" y="216">"Windows cannot find 'msedge'" · decoy only</text>
+  <path class="ms-line" d="M 310 230 L 310 258"/>
+
+  <!-- cab -->
+  <text class="ms-stage" x="10" y="254">SECOND STAGE</text>
+  <rect class="ms-box" x="10" y="260" width="600" height="56" rx="3"/>
+  <text class="ms-lbl" x="26" y="284">.cab downloaded in the background</text>
+  <text class="ms-sub" x="26" y="302">contains a single .exe</text>
+  <path class="ms-line" d="M 310 316 L 310 344"/>
+
+  <!-- padding -->
+  <text class="ms-stage" x="10" y="340">PAYLOAD</text>
+  <rect class="ms-box-hi" x="10" y="346" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="370">Extracted .exe · ~686 MB</text>
+  <text class="ms-sub" x="26" y="388">padded far beyond its code size</text>
+  <text class="ms-tag" x="26" y="408">DEFEATS SIZE-LIMITED SCANNING</text>
+  <path class="ms-line" d="M 310 420 L 310 448"/>
+
+  <!-- c2 -->
+  <text class="ms-stage" x="10" y="444">NETWORK</text>
+  <rect class="ms-box" x="10" y="450" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="474">Generated C2 domains · /api/client_hello</text>
+  <text class="ms-sub" x="26" y="492">16 lowercase letters + .xyz · cycled in sequence</text>
+  <text class="ms-sub" x="26" y="510">e.g. qiqueqokwqqgwwci[.]xyz · oekcyqqggaegsesm[.]xyz</text>
+  <path class="ms-line" d="M 310 524 L 310 552"/>
+
+  <!-- identification -->
+  <rect class="ms-box-sus" x="10" y="554" width="600" height="92" rx="3"/>
+  <text class="ms-lbl" x="26" y="578">Identification strings</text>
+  <text class="ms-sub" x="26" y="598">C:\130823\notbotnet\client\stealer</text>
+  <text class="ms-sub" x="26" y="616">ChromeBrowser@stealer · FirefoxBrowser@stealer</text>
+  <text class="ms-sus" x="26" y="636">NO SELF-IDENTIFYING FAMILY NAME</text>
+</svg>
