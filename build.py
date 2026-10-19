@@ -16,6 +16,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -405,6 +406,9 @@ def build() -> None:
         "rules_by_slug": {r.slug: r for r in rules},
         "year": date.today().year,
         "build_date": date.today().isoformat(),
+        # Changes whenever the stylesheet does, so browsers holding a cached copy
+        # (Pages serves assets with a 10-minute max-age) fetch the new one at once.
+        "asset_version": hashlib.sha256((STATIC / "style.css").read_bytes()).hexdigest()[:10],
     }
 
     print("Building:")

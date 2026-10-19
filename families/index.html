@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0f">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=831a4679aa">
 <link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
 <link rel="canonical" href="https://dmain.co/families/">
 <meta property="og:title" content="Malware Family Library — Dylan Main">
@@ -283,6 +283,10 @@ Windows / Python &middot; analyzed 2024-11-27        </p>
   rows.forEach(function (r) { byUrl[r.getAttribute('data-url')] = r; });
   var index = null, loading = null;
   form.hidden = false;
+
+  // Set display inline as well as [hidden]: .listing a.row declares display:block,
+  // which beats the hidden attribute when an older cached stylesheet is in play.
+  function show(row, on) { row.hidden = !on; row.style.display = on ? '' : 'none'; }
   form.addEventListener('submit', function (ev) { ev.preventDefault(); });
 
   // Published indicators are defanged (1[.]2[.]3[.]4, hxxps[://]). Fold queries and
@@ -331,7 +335,7 @@ Windows / Python &middot; analyzed 2024-11-27        </p>
 
   function reset() {
     rows.forEach(function (r) {
-      r.hidden = false;
+      show(r, true);
       list.appendChild(r);
       var p = r.querySelector('.hit');
       p.hidden = true;
@@ -374,7 +378,7 @@ Windows / Python &middot; analyzed 2024-11-27        </p>
       var row = byUrl[h.e.url];
       if (!row) return;
       shown[h.e.url] = true;
-      row.hidden = false;
+      show(row, true);
       list.appendChild(row);
       var p = row.querySelector('.hit');
       var html = h.hash ? 'Sample hash <mark>' + esc(h.hash) + '</mark>'
@@ -382,7 +386,7 @@ Windows / Python &middot; analyzed 2024-11-27        </p>
       p.innerHTML = html;
       p.hidden = !html;
     });
-    rows.forEach(function (r) { if (!shown[r.getAttribute('data-url')]) r.hidden = true; });
+    rows.forEach(function (r) { if (!shown[r.getAttribute('data-url')]) show(r, false); });
 
     status.textContent = hits.length + ' of ' + rows.length + ' families match';
     none.hidden = hits.length > 0;
