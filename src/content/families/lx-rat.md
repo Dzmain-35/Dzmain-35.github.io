@@ -32,6 +32,7 @@ hashes:
 # Still to add: dropped .dll
 
 # draft: true        # uncomment to keep an entry out of the published build
+diagram: lx-rat-flow.svg
 yara: [mal_lx_rat]
 ---
 

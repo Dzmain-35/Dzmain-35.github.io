@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 1010" class="flow" role="img"
+     aria-label="LX RAT execution flow: script execution, staging, suspected persistence and payload host, browser credential collection, cleanup, and C2 traffic">
+  <title>LX RAT execution flow</title>
+
+  <defs>
+    <marker id="lx-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lx-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .lx-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .lx-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lx-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .lx-sub    { fill: #8b8fa8; font-size: 11px; }
+    .lx-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .lx-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .lx-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#lx-arrow); }
+    .lx-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="lx-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="lx-sub" x="110" y="23">observed</text>
+  <rect class="lx-box-sus" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="lx-sub" x="300" y="23">suspected / unconfirmed</text>
+
+  <!-- execution -->
+  <text class="lx-stage" x="10" y="62">EXECUTION</text>
+  <rect class="lx-box" x="10" y="70" width="600" height="56" rx="3"/>
+  <text class="lx-lbl" x="26" y="94">explorer.exe &#8594; wscript.exe &#8594; .js</text>
+  <text class="lx-sub" x="26" y="112">from the user's desktop · 1.53 MB</text>
+  <path class="lx-line" d="M 310 126 L 310 152"/>
+
+  <!-- staging -->
+  <rect class="lx-box" x="10" y="154" width="600" height="56" rx="3"/>
+  <text class="lx-lbl" x="26" y="178">Script copied to %LOCALAPPDATA%</text>
+  <text class="lx-sub" x="26" y="196">into a newly created directory</text>
+  <path class="lx-line" d="M 310 210 L 310 238"/>
+
+  <!-- persistence (suspected) -->
+  <text class="lx-stage" x="10" y="234">PERSISTENCE</text>
+  <rect class="lx-box-sus" x="10" y="240" width="600" height="60" rx="3"/>
+  <text class="lx-lbl" x="26" y="264">schtasks.exe + numeric-named task .xml</text>
+  <text class="lx-sus" x="26" y="286">TASK ACTION AND TRIGGER NOT CONFIRMED</text>
+  <path class="lx-line" d="M 310 300 L 310 328"/>
+
+  <!-- payload staging -->
+  <text class="lx-stage" x="10" y="324">PAYLOAD STAGING</text>
+  <rect class="lx-box" x="10" y="330" width="600" height="74" rx="3"/>
+  <text class="lx-lbl" x="26" y="354">Dropped under %TEMP%</text>
+  <text class="lx-sub" x="26" y="372">.exe · 358 KB &#160;&#160;·&#160;&#160; .store companion · 326 KB</text>
+  <text class="lx-sub" x="26" y="390">both deleted later in the chain</text>
+  <path class="lx-line" d="M 310 404 L 310 432"/>
+
+  <!-- payload host (suspected) -->
+  <text class="lx-stage" x="10" y="428">PAYLOAD HOST</text>
+  <rect class="lx-box-sus" x="10" y="434" width="600" height="60" rx="3"/>
+  <text class="lx-lbl" x="26" y="458">CasPol.exe (.NET Framework64 v4.0.30319)</text>
+  <text class="lx-sus" x="26" y="480">REMAINED RUNNING · INJECTION METHOD NOT ESTABLISHED</text>
+  <path class="lx-line" d="M 310 494 L 310 522"/>
+
+  <!-- collection -->
+  <text class="lx-stage" x="10" y="518">COLLECTION</text>
+  <rect class="lx-box-hi" x="10" y="524" width="600" height="92" rx="3"/>
+  <text class="lx-lbl" x="26" y="548">Chrome credential stores staged to %TEMP%</text>
+  <text class="lx-sub" x="26" y="568">Login Data &#160;·&#160; Login Data For Account</text>
+  <text class="lx-sub" x="26" y="586">Network\Cookies &#160;·&#160; Local State</text>
+  <text class="lx-sus" x="26" y="606">DECRYPTION AND EXFILTRATION NOT ESTABLISHED</text>
+  <path class="lx-line" d="M 310 616 L 310 644"/>
+
+  <!-- cleanup -->
+  <rect class="lx-box" x="10" y="646" width="600" height="50" rx="3"/>
+  <text class="lx-lbl" x="26" y="670">Cleanup</text>
+  <text class="lx-sub" x="26" y="688">staged browser data and supporting files deleted</text>
+  <path class="lx-line" d="M 310 696 L 310 724"/>
+
+  <!-- keylog (suspected) -->
+  <text class="lx-stage" x="10" y="720">KEYLOGGING</text>
+  <rect class="lx-box-sus" x="10" y="726" width="600" height="60" rx="3"/>
+  <text class="lx-lbl" x="26" y="750">Date-stamped .html under app-data logging dir</text>
+  <text class="lx-sus" x="26" y="772">CONTENTS NOT INSPECTED · KEYSTROKES UNCONFIRMED</text>
+  <path class="lx-line" d="M 310 786 L 310 814"/>
+
+  <!-- network -->
+  <text class="lx-stage" x="10" y="810">NETWORK</text>
+  <rect class="lx-box" x="10" y="816" width="600" height="74" rx="3"/>
+  <text class="lx-lbl" x="26" y="840">Suspected C2</text>
+  <text class="lx-sub" x="26" y="858">tarxl[.]electronicracks[.]com</text>
+  <text class="lx-sub" x="26" y="876">207[.]56[.]137[.]196 · port 2683 · 231,371 bytes</text>
+
+  <!-- identification -->
+  <rect class="lx-box-hi" x="10" y="906" width="600" height="74" rx="3"/>
+  <text class="lx-lbl" x="26" y="930">Identification strings (ASCII and UTF-16)</text>
+  <text class="lx-sub" x="26" y="950">LX-CLIENT.app · LX2-EMBED-HKDF · LegacyLx2Pbkdf2Iterations</text>
+  <text class="lx-tag" x="26" y="970">CONFIRMS FAMILY</text>
+</svg>
