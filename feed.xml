@@ -19,7 +19,7 @@
     <link href="https://dmain.co/families/vip-keylogger/"/>
     <id>https://dmain.co/families/vip-keylogger/</id>
     <updated>2026-10-19T00:00:00Z</updated>
-    <summary>Information stealer delivered by invoice-themed JavaScript, staging an executable alongside a LuaJIT-named runtime DLL and an extensionless companion file. Observed host profiling and Telegram API communication.</summary>
+    <summary>Information stealer delivered by invoice-themed JavaScript inside a compressed archive, using a LuaJIT loader. Credential-recovery templates and the VIP Recovery banner were recovered from process memory.</summary>
     <category term="Keylogger / Information Stealer"/>
   </entry>
 </feed>

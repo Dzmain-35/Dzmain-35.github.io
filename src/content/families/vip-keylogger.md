@@ -4,11 +4,13 @@ aliases: [VIPKeylogger, VIPKeyLogger]
 category: Keylogger / Information Stealer
 platform: Windows
 analysis_date: 2026-10-19
-identification: suspected
+identification: confirmed
 summary: >-
-  Information stealer delivered by invoice-themed JavaScript, staging an
-  executable alongside a LuaJIT-named runtime DLL and an extensionless companion
-  file. Observed host profiling and Telegram API communication.
+  Information stealer delivered by invoice-themed JavaScript inside a compressed
+  archive, using a LuaJIT loader. Credential-recovery templates and the VIP
+  Recovery banner were recovered from process memory.
+
+yara: [mal_vip_keylogger]
 
 # Listed in delivery order.
 hashes:
@@ -59,9 +61,12 @@ Documents directory. The executable launched with the companion file as its
 argument. Subsequent traffic included public-IP discovery, geolocation lookup, and
 Telegram API communication.
 
-The combination of a `libluajit.dll` component and the companion-file argument
-supports a **LuaJIT-based loader hypothesis**. It does not establish that VIP
-Keylogger itself is written in Lua, or that DLL sideloading occurred.
+Process memory yielded the `VIP Recovery` banner together with the family's
+credential-recovery output template, confirming the identification. The same
+memory contained a `Perform LuaJIT control command` string alongside the
+`libluajit.dll` reference, which **confirms the LuaJIT loader** previously held
+only as a hypothesis. It still does not establish that VIP Keylogger itself is
+written in Lua, or that DLL sideloading occurred.
 
 > Staged filenames in this infection were operator-chosen and randomized, so they
 > are referenced below by extension and role. The two library-named DLLs are kept
@@ -80,12 +85,30 @@ Keylogger itself is written in Lua, or that DLL sideloading occurred.
 | Continued execution | The staged `.exe` remained running, with the extensionless companion file supplied as its sole argument. |
 | Host profiling | DNS lookups and connections involved public-IP and geolocation services. |
 | Telegram communication | A connection to the Telegram API was recorded over port 443. |
+| In-memory strings | Scanning the running process recovered the VIP Recovery banner, the credential-recovery template, and a LuaJIT control-command string. |
 | Persistence | No persistence mechanism is demonstrated in the available events. |
 
 **Notable naming relationship:** the staged executable's basename is the exact
 reverse of the companion file's basename — both 16-character uppercase strings.
 The relationship is the useful observation, not the literal strings, which differ
 per build. It is not yet validated as a family-wide pattern.
+
+## Identification Strings
+
+Recovered from the running process. These were present as **UTF-16**, which
+matters for rule writing — an ASCII-only signature will miss them.
+
+- `VIP Recovery` — recovery banner, the strongest single identifier
+- `Recovered From:` / `OutlookURL:` / `E-Mail:` / `PSWD:` — credential-recovery
+  output template, repeated many times in memory
+- `IMAP Password` — mail-credential field label
+- `Perform LuaJIT control command` — loader control string
+- `libluajit.dll` — runtime component reference
+
+The banner and the output template together are what establish the family. The
+template's repetition in memory shows the capability is compiled in and
+initialised; it does not by itself show that credentials were captured from this
+host, or that anything was successfully exfiltrated.
 
 ## Host Artifacts
 
@@ -144,13 +167,14 @@ The reported probes require context before being classified as evasion:
 
 ## Additional Hunting Leads
 
-Published VIP Keylogger analysis identifies these follow-up targets, **none of which
-were demonstrated in this sample's events**:
+Published VIP Keylogger analysis identifies these follow-up targets. Outlook and
+IMAP credential handling is now evidenced by the in-memory template above; the
+rest were **not demonstrated in this sample's events**:
 
 - A `VIPREcovery` directory under Documents containing screenshot output
 - The geolocation service's XML endpoint path
-- Browser-data theft, Outlook credential access, Discord-token theft, clipboard
-  manipulation, and Wi-Fi credential collection
+- Browser-data theft, Discord-token theft, clipboard manipulation, and Wi-Fi
+  credential collection
 
 For this case, prioritize:
 
@@ -167,11 +191,15 @@ from family attribution. Neither establishes a relationship to another RAT or lo
 
 ## Assessment
 
-This sample demonstrates invoice-themed JavaScript execution, suspected LuaJIT-based
-staging, host and network profiling, and Telegram API communication. Keylogging,
-credential collection, persistence, injection, and successful exfiltration remain
-unverified in the available telemetry — the family attribution is analyst-assessed
-rather than established by recovered family strings.
+This sample demonstrates archive-delivered JavaScript execution, confirmed
+LuaJIT-based staging, host and network profiling, and Telegram API communication.
+The family attribution is established by the VIP Recovery banner and the
+credential-recovery template recovered from process memory.
+
+Credential-theft capability for Outlook and IMAP is evidenced in the binary's
+strings. Keystroke capture, persistence, injection, and successful exfiltration
+remain unverified — present strings show what the sample is built to do, not what
+it did on this host.
 
 Note also that recorded **bytes written** differ from the final file sizes above.
 Write totals may include repeated or overlapping writes and should not be read as
