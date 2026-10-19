@@ -18,7 +18,7 @@
       {% for f in families %}
       <a class="row" href="{{ f.url }}">
         <div class="row-top">
-          <h3>{{ f.title }}</h3>
+          <h2 style="margin:0;font-size:1.05rem">{{ f.title }}</h2>
           <span class="conf {{ f.identification[1] }}">{{ f.identification[0] }}</span>
           {% if f.meta.get('category') %}<span class="tag">{{ f.meta.get('category') }}</span>{% endif %}
         </div>

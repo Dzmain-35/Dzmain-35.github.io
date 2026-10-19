@@ -18,7 +18,7 @@
       {% for r in rules %}
       <a class="row" href="{{ r.url }}">
         <div class="row-top">
-          <h3 class="mono" style="font-size:1rem">{{ r.name }}</h3>
+          <h2 class="mono" style="margin:0;font-size:1rem">{{ r.name }}</h2>
           {% if r.meta.get('family') %}<span class="tag">{{ r.meta.get('family') }}</span>{% endif %}
         </div>
         {% if r.meta.get('description') %}

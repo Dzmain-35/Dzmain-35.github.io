@@ -259,6 +259,45 @@ def load_site() -> dict[str, Any]:
 # Rendering
 # --------------------------------------------------------------------------
 
+def prune(parent: Path, keep: set[str]) -> None:
+    """Delete published subdirectories whose source content no longer exists.
+
+    Without this, removing a family or rule from content/ leaves its page live.
+    """
+    if not parent.is_dir():
+        return
+    for child in parent.iterdir():
+        if child.is_dir() and child.name not in keep:
+            shutil.rmtree(child)
+            print(f"  removed {child.relative_to(ROOT)}/ (no source)")
+
+
+def render_sitemap(site: dict[str, Any], families: list[Family], rules: list[Rule]) -> str:
+    base = str(site.get("url", "")).rstrip("/")
+    urls = ["/", "/families/"] + [f.url for f in families]
+    if rules:
+        urls += ["/rules/"] + [r.url for r in rules]
+    today = date.today().isoformat()
+    body = "\n".join(
+        f"  <url><loc>{base}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls
+    )
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+
+
+def render_robots(site: dict[str, Any]) -> str:
+    base = str(site.get("url", "")).rstrip("/")
+    # Keep the generator's own source out of search results; the repo is public
+    # anyway, but a half-rendered Jinja template indexed as a page is just noise.
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /templates/\n"
+        "Disallow: /content/\n"
+        "Disallow: /static/\n\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
+
+
 def write(path: Path, html: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
@@ -291,19 +330,24 @@ def build() -> None:
     }
 
     print("Building:")
-    write(OUT_INDEX, env.get_template("index.html").render(**ctx))
+    write(OUT_INDEX, env.get_template("index.html").render(page_url="/", **ctx))
 
     if families:
-        write(OUT_FAMILIES / "index.html", env.get_template("families.html").render(**ctx))
+        write(OUT_FAMILIES / "index.html", env.get_template("families.html").render(page_url="/families/", **ctx))
         tpl = env.get_template("family.html")
         for fam in families:
-            write(OUT_FAMILIES / fam.slug / "index.html", tpl.render(family=fam, **ctx))
+            write(OUT_FAMILIES / fam.slug / "index.html", tpl.render(family=fam, page_url=fam.url, **ctx))
+    prune(OUT_FAMILIES, {f.slug for f in families})
 
     if rules:
-        write(OUT_RULES / "index.html", env.get_template("rules.html").render(**ctx))
+        write(OUT_RULES / "index.html", env.get_template("rules.html").render(page_url="/rules/", **ctx))
         tpl = env.get_template("rule.html")
         for rule in rules:
-            write(OUT_RULES / rule.slug / "index.html", tpl.render(rule=rule, **ctx))
+            write(OUT_RULES / rule.slug / "index.html", tpl.render(rule=rule, page_url=rule.url, **ctx))
+    prune(OUT_RULES, {r.slug for r in rules})
+
+    write(ROOT / "sitemap.xml", render_sitemap(site, families, rules))
+    write(ROOT / "robots.txt", render_robots(site))
 
     # Mirror static/ into assets/, pruning files that no longer have a source.
     OUT_ASSETS.mkdir(parents=True, exist_ok=True)
@@ -328,9 +372,10 @@ def clean() -> None:
         if p.is_dir():
             shutil.rmtree(p)
             print(f"  removed {p.relative_to(ROOT)}/")
-    if OUT_INDEX.exists():
-        OUT_INDEX.unlink()
-        print("  removed index.html")
+    for f in (OUT_INDEX, ROOT / "sitemap.xml", ROOT / "robots.txt"):
+        if f.exists():
+            f.unlink()
+            print(f"  removed {f.name}")
 
 
 def serve(port: int = 8000) -> None:
