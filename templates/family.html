@@ -28,6 +28,26 @@
         {% endif %}
       </dl>
 
+      {% if family.hashes %}
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>SHA-256</th><th>Type</th><th>Ext</th></tr></thead>
+            <tbody>
+              {% for h in family.hashes %}
+              <tr>
+                <td><code style="font-size:0.78em">{{ h.get('sha256', '—') }}</code></td>
+                <td>{{ h.get('role', '—') }}</td>
+                <td><code>{{ h.get('ext', '—') }}</code></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+
       <div class="prose">
         {{ family.body_html|safe }}
       </div>

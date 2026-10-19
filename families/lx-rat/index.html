@@ -45,6 +45,7 @@
         <div><dt>Analysis date</dt><dd>2026-10-19</dd></div>
       </dl>
 
+
       <div class="prose">
         <h2 id="overview">Overview</h2>
 <p>LX RAT is a Windows-based .NET remote access trojan distributed commercially alongside
@@ -57,6 +58,13 @@ and left <code>CasPol.exe</code> running as the suspected payload host. Activity
 credential and cookie database staging, subsequent cleanup, and creation of a dated
 HTML log. Recovered strings contained explicit LX client branding and internal
 namespaces, supporting the confirmed family identification.</p>
+<blockquote>
+<p>Dropped-file and staging-directory names observed in this infection were
+operator-chosen and varied arbitrarily. They are referenced below by extension and
+role rather than by name, since pivoting on them produces brittle detections.
+Legitimate Windows binaries in the execution chain are named, because those are not
+attacker-controlled and carry the behavioral signal.</p>
+</blockquote>
 <h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -68,19 +76,19 @@ namespaces, supporting the confirmed family identification.</p>
 <tbody>
 <tr>
 <td>Initial execution</td>
-<td><code>explorer.exe</code> launched <code>wscript.exe</code> to execute <code>C:\Users\REM\Desktop\FontMetrics.js</code>.</td>
+<td><code>explorer.exe</code> launched <code>wscript.exe</code> to execute a <code>.js</code> file from the user's desktop.</td>
 </tr>
 <tr>
 <td>Script staging</td>
-<td>A copy was written to <code>%LOCALAPPDATA%\FontMetrics\FontMetrics.js</code>.</td>
+<td>A copy of the <code>.js</code> was written to a newly created directory under <code>%LOCALAPPDATA%</code>.</td>
 </tr>
 <tr>
 <td>Suspected persistence</td>
-<td><code>schtasks.exe</code> executed alongside creation of temporary task XML <code>5743127.xml</code>. The task action and trigger require confirmation.</td>
+<td><code>schtasks.exe</code> executed alongside creation of a temporary numeric-named task <code>.xml</code>. The task action and trigger require confirmation.</td>
 </tr>
 <tr>
 <td>Payload staging</td>
-<td><code>%TEMP%\audiostreamnkfm.exe</code> and <code>%TEMP%\digestnkfm.store</code> were created and later deleted.</td>
+<td>An <code>.exe</code> and a companion <code>.store</code> data file were created under <code>%TEMP%</code> and later deleted.</td>
 </tr>
 <tr>
 <td>Suspected payload host</td>
@@ -96,7 +104,7 @@ namespaces, supporting the confirmed family identification.</p>
 </tr>
 <tr>
 <td>Potential keylogging</td>
-<td><code>%LOCALAPPDATA%\WindowsTelemetry\Logs\2026-10-19.html</code> was created. Its contents must be inspected to confirm recorded keystrokes.</td>
+<td>A date-stamped <code>.html</code> file was created under an application-data logging directory. Its contents must be inspected to confirm recorded keystrokes.</td>
 </tr>
 </tbody>
 </table></div>
@@ -115,51 +123,61 @@ and exfiltration were not independently established.</p>
 <li><code>RmrlxPluginDllNeeded</code></li>
 <li><code>RmrlxPluginDllUpload</code></li>
 <li><code>LX_PYLD_08AFB55C</code></li>
-<li><code>LX_PYLD_08AFB55C.exe</code></li>
 </ul>
+<p>These are internal identifiers compiled into the client, not filenames, and are the
+stronger pivot. The hexadecimal payload suffix may vary between builds.</p>
 <p>The assembly manifest contained:</p>
 <pre><code class="language-xml">&lt;assemblyIdentity version=&quot;1.0.0.19&quot; name=&quot;LX-CLIENT.app&quot;/&gt;
 </code></pre>
-<p>The manifest version should not be treated as a confirmed product release number.
-The hexadecimal payload suffix may vary between builds.</p>
+<p>The manifest version should not be treated as a confirmed product release number.</p>
 <h2 id="host-artifacts">Host Artifacts</h2>
+<p>Paths are given by location and file type. The leaf names observed in this infection
+were operator-chosen and should not be used as detection criteria.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Path</th>
+<th>Location</th>
+<th>Type</th>
 <th>Observed role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>%LOCALAPPDATA%\FontMetrics\FontMetrics.js</code></td>
+<td><code>%LOCALAPPDATA%\&lt;created dir&gt;\</code></td>
+<td><code>.js</code></td>
 <td>Staged JavaScript</td>
 </tr>
 <tr>
-<td><code>%LOCALAPPDATA%\WindowsTelemetry\installed.dat</code></td>
+<td><code>%LOCALAPPDATA%\&lt;created dir&gt;\</code></td>
+<td><code>.dat</code></td>
 <td>Possible installation marker</td>
 </tr>
 <tr>
-<td><code>%LOCALAPPDATA%\WindowsTelemetry\Logs\*.html</code></td>
-<td>Potential keylog output</td>
+<td><code>%LOCALAPPDATA%\&lt;created dir&gt;\Logs\</code></td>
+<td><code>.html</code></td>
+<td>Potential keylog output, date-stamped</td>
 </tr>
 <tr>
-<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\msasn1.dll</code></td>
+<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\</code></td>
+<td><code>.dll</code></td>
 <td>Dropped DLL; exact role unconfirmed</td>
 </tr>
 <tr>
-<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\stub_ver.dat</code></td>
+<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\</code></td>
+<td><code>.dat</code></td>
 <td>Possible component version marker</td>
 </tr>
 <tr>
-<td><code>%TEMP%\c376-95cl-adc1-7451\</code></td>
+<td><code>%TEMP%\&lt;random dir&gt;\</code></td>
+<td>mixed</td>
 <td>Temporary browser-data staging directory</td>
 </tr>
 </tbody>
 </table></div>
-<p>The temporary staging directory included <code>.users</code>, <code>.ipc_dbs</code>, <code>.temp</code>, <code>.done</code>,
-<code>.msdata_2f720f60.dat</code>, and <code>.fontcache_6c502e0c.tmp</code>. These names should be treated
-as sample-specific until corroborated across additional infections.</p>
+<p>The temporary staging directory contained dot-prefixed files with mixed <code>.dat</code> and
+<code>.tmp</code> extensions alongside extensionless markers. The directory name and leaf names
+were sample-specific; the structure — a randomly named <code>%TEMP%</code> subdirectory holding
+staged browser databases — is the reusable observation.</p>
 <h2 id="network-indicators">Network Indicators</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -187,9 +205,12 @@ protocol details remain to be confirmed.</p>
 process memory. Search both ASCII and UTF-16 encodings.</p>
 <p>Behavioral hunting opportunities include script execution followed by scheduled-task
 creation, unexpected activity in .NET utility processes, browser database staging in
-temporary directories, and creation of HTML logs under an application-data directory.</p>
+temporary directories, and creation of date-stamped HTML logs under an application-data
+directory.</p>
 <p>Avoid assigning the family from <code>CasPol.exe</code>, browser theft, or LX Crypter branding alone.
-Validate candidate signatures against additional malicious and benign samples.</p>
+Do not build detections on the dropped filenames observed here — they were operator-chosen
+and will not survive a rebuild. Validate candidate signatures against additional malicious
+and benign samples.</p>
 <h2 id="references">References</h2>
 <ul>
 <li>ZeroBEC — Introducing LX RAT: ITR Phishing Targets Finance and Tech</li>

@@ -9,8 +9,20 @@ summary: >-
   Commercially distributed .NET remote access trojan with credential, cookie and
   wallet theft capability. Analyzed infection used a JavaScript entry point and
   left CasPol.exe running as the suspected payload host.
+
+# Sample hashes are the durable identifier for this entry — fill these in.
+# Operator-chosen filenames vary per build and campaign, so they are referenced
+# by extension and role in the body rather than by name.
+hashes: []
+#  - sha256: "<64 hex chars>"
+#    role: Initial script
+#    ext: .js
+#  - sha256: "<64 hex chars>"
+#    role: Staged payload
+#    ext: .exe
+
 # draft: true        # uncomment to keep an entry out of the published build
-# yara: [lx_rat_strings]   # slugs of related rules in content/rules/
+# yara: [lx_rat_strings]
 ---
 
 ## Overview
@@ -27,18 +39,24 @@ credential and cookie database staging, subsequent cleanup, and creation of a da
 HTML log. Recovered strings contained explicit LX client branding and internal
 namespaces, supporting the confirmed family identification.
 
+> Dropped-file and staging-directory names observed in this infection were
+> operator-chosen and varied arbitrarily. They are referenced below by extension and
+> role rather than by name, since pivoting on them produces brittle detections.
+> Legitimate Windows binaries in the execution chain are named, because those are not
+> attacker-controlled and carry the behavioral signal.
+
 ## Observed Execution and Behavior
 
 | Stage | Observed activity |
 | --- | --- |
-| Initial execution | `explorer.exe` launched `wscript.exe` to execute `C:\Users\REM\Desktop\FontMetrics.js`. |
-| Script staging | A copy was written to `%LOCALAPPDATA%\FontMetrics\FontMetrics.js`. |
-| Suspected persistence | `schtasks.exe` executed alongside creation of temporary task XML `5743127.xml`. The task action and trigger require confirmation. |
-| Payload staging | `%TEMP%\audiostreamnkfm.exe` and `%TEMP%\digestnkfm.store` were created and later deleted. |
+| Initial execution | `explorer.exe` launched `wscript.exe` to execute a `.js` file from the user's desktop. |
+| Script staging | A copy of the `.js` was written to a newly created directory under `%LOCALAPPDATA%`. |
+| Suspected persistence | `schtasks.exe` executed alongside creation of a temporary numeric-named task `.xml`. The task action and trigger require confirmation. |
+| Payload staging | An `.exe` and a companion `.store` data file were created under `%TEMP%` and later deleted. |
 | Suspected payload host | `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\CasPol.exe` remained running. The exact injection or loading technique was not established. |
 | Browser-data collection | Chrome `Login Data`, `Login Data For Account`, `Network\Cookies`, and `Local State` were staged under a temporary directory. |
 | Cleanup | Staged browser data, temporary databases, and supporting files were deleted. |
-| Potential keylogging | `%LOCALAPPDATA%\WindowsTelemetry\Logs\2026-10-19.html` was created. Its contents must be inspected to confirm recorded keystrokes. |
+| Potential keylogging | A date-stamped `.html` file was created under an application-data logging directory. Its contents must be inspected to confirm recorded keystrokes. |
 
 Browser-data staging demonstrates collection activity; successful credential decryption
 and exfiltration were not independently established.
@@ -57,7 +75,9 @@ The following strings were recovered from the analyzed material:
 - `RmrlxPluginDllNeeded`
 - `RmrlxPluginDllUpload`
 - `LX_PYLD_08AFB55C`
-- `LX_PYLD_08AFB55C.exe`
+
+These are internal identifiers compiled into the client, not filenames, and are the
+stronger pivot. The hexadecimal payload suffix may vary between builds.
 
 The assembly manifest contained:
 
@@ -66,22 +86,25 @@ The assembly manifest contained:
 ```
 
 The manifest version should not be treated as a confirmed product release number.
-The hexadecimal payload suffix may vary between builds.
 
 ## Host Artifacts
 
-| Path | Observed role |
-| --- | --- |
-| `%LOCALAPPDATA%\FontMetrics\FontMetrics.js` | Staged JavaScript |
-| `%LOCALAPPDATA%\WindowsTelemetry\installed.dat` | Possible installation marker |
-| `%LOCALAPPDATA%\WindowsTelemetry\Logs\*.html` | Potential keylog output |
-| `%LOCALAPPDATA%\Microsoft\Windows\Caches\msasn1.dll` | Dropped DLL; exact role unconfirmed |
-| `%LOCALAPPDATA%\Microsoft\Windows\Caches\stub_ver.dat` | Possible component version marker |
-| `%TEMP%\c376-95cl-adc1-7451\` | Temporary browser-data staging directory |
+Paths are given by location and file type. The leaf names observed in this infection
+were operator-chosen and should not be used as detection criteria.
 
-The temporary staging directory included `.users`, `.ipc_dbs`, `.temp`, `.done`,
-`.msdata_2f720f60.dat`, and `.fontcache_6c502e0c.tmp`. These names should be treated
-as sample-specific until corroborated across additional infections.
+| Location | Type | Observed role |
+| --- | --- | --- |
+| `%LOCALAPPDATA%\<created dir>\` | `.js` | Staged JavaScript |
+| `%LOCALAPPDATA%\<created dir>\` | `.dat` | Possible installation marker |
+| `%LOCALAPPDATA%\<created dir>\Logs\` | `.html` | Potential keylog output, date-stamped |
+| `%LOCALAPPDATA%\Microsoft\Windows\Caches\` | `.dll` | Dropped DLL; exact role unconfirmed |
+| `%LOCALAPPDATA%\Microsoft\Windows\Caches\` | `.dat` | Possible component version marker |
+| `%TEMP%\<random dir>\` | mixed | Temporary browser-data staging directory |
+
+The temporary staging directory contained dot-prefixed files with mixed `.dat` and
+`.tmp` extensions alongside extensionless markers. The directory name and leaf names
+were sample-specific; the structure — a randomly named `%TEMP%` subdirectory holding
+staged browser databases — is the reusable observation.
 
 ## Network Indicators
 
@@ -101,10 +124,13 @@ process memory. Search both ASCII and UTF-16 encodings.
 
 Behavioral hunting opportunities include script execution followed by scheduled-task
 creation, unexpected activity in .NET utility processes, browser database staging in
-temporary directories, and creation of HTML logs under an application-data directory.
+temporary directories, and creation of date-stamped HTML logs under an application-data
+directory.
 
 Avoid assigning the family from `CasPol.exe`, browser theft, or LX Crypter branding alone.
-Validate candidate signatures against additional malicious and benign samples.
+Do not build detections on the dropped filenames observed here — they were operator-chosen
+and will not survive a rebuild. Validate candidate signatures against additional malicious
+and benign samples.
 
 ## References
 

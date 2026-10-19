@@ -1,6 +1,7 @@
-# dzmain-35.github.io
+# dmain.co
 
 Personal site for Dylan Main — portfolio, malware family library, and YARA rule index.
+Served by GitHub Pages from this repo at `dmain.co` (see `CNAME`).
 
 Built by a small Python static site generator. Content lives in Markdown and YAML;
 `build.py` renders it through Jinja2 templates into static HTML at the repo root,
@@ -53,6 +54,10 @@ platform: Windows / .NET
 analysis_date: 2026-10-19
 identification: confirmed     # confirmed | suspected | unconfirmed
 summary: One or two lines for the index page.
+hashes:
+  - sha256: "<64 hex chars>"
+    role: Initial script
+    ext: .js
 # draft: true                 # uncomment to exclude from the build
 # yara: [example_rat_strings] # link to rules in content/rules/
 ---
@@ -60,6 +65,18 @@ summary: One or two lines for the index page.
 ## Overview
 ...
 ```
+
+### Filenames vs. hashes
+
+Dropped-file names, staging-directory names and task names are operator-chosen —
+they change between builds and campaigns, and detections built on them break
+immediately. Reference them by **extension and role** in the body, and put the
+**hashes** in frontmatter. Hashes are the durable identifier; the build prints a
+note for any entry that has none.
+
+Legitimate Windows binaries in an execution chain (`wscript.exe`, `CasPol.exe`,
+`schtasks.exe`) are a different case — they aren't attacker-controlled and carry
+the behavioral signal, so name them normally.
 
 Every section below the frontmatter is free-form Markdown — tables, code blocks and
 lists all render. Section headings are yours to choose; the template doesn't require

@@ -134,6 +134,16 @@ class Family:
         return self.meta.get("analysis_date")
 
     @property
+    def hashes(self) -> list[dict[str, Any]]:
+        """Sample hashes — the durable identifier for an entry.
+
+        Operator-chosen filenames vary per build and campaign; hashes do not.
+        Entries without any are flagged at build time.
+        """
+        h = self.meta.get("hashes") or []
+        return list(h) if isinstance(h, list) else []
+
+    @property
     def url(self) -> str:
         return f"/families/{self.slug}/"
 
@@ -181,7 +191,10 @@ def load_families() -> list[Family]:
             raise SystemExit(f"{path.name}: frontmatter needs a 'title'")
         md.reset()
         html = wrap_tables(defang_html(md.convert(body.strip())))
-        out.append(Family(slug=path.stem, title=meta["title"], body_html=html, meta=meta))
+        fam = Family(slug=path.stem, title=meta["title"], body_html=html, meta=meta)
+        if not fam.hashes:
+            print(f"  note: {path.name} has no sample hashes — the entry has no durable identifier")
+        out.append(fam)
     # Newest analysis first; undated entries sort last.
     out.sort(key=lambda f: (f.analysis_date is None, f.analysis_date or date.min), reverse=True)
     return out
