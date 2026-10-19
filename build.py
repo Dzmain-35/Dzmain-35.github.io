@@ -305,7 +305,13 @@ def build() -> None:
         for rule in rules:
             write(OUT_RULES / rule.slug / "index.html", tpl.render(rule=rule, **ctx))
 
+    # Mirror static/ into assets/, pruning files that no longer have a source.
     OUT_ASSETS.mkdir(parents=True, exist_ok=True)
+    sources = {a.name for a in STATIC.iterdir() if a.is_file()} if STATIC.is_dir() else set()
+    for stale in OUT_ASSETS.iterdir():
+        if stale.is_file() and stale.name not in sources:
+            stale.unlink()
+            print(f"  removed assets/{stale.name}")
     for asset in STATIC.iterdir() if STATIC.is_dir() else []:
         if asset.is_file():
             shutil.copy2(asset, OUT_ASSETS / asset.name)
