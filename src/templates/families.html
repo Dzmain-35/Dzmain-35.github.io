@@ -17,9 +17,16 @@
       <a class="mono small" href="/feed.xml">Subscribe via Atom &rarr;</a>
     </p>
 
+    <form class="search" id="fam-search" role="search" hidden>
+      <label class="f" for="fam-q">Search families</label>
+      <input class="f" id="fam-q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Name, alias, string, hash or indicator — e.g. qwqdanchun1">
+      <p class="search-status mono small muted" id="fam-status" aria-live="polite"></p>
+    </form>
+
     <div class="listing">
       {% for f in families %}
-      <a class="row" href="{{ f.url }}">
+      <a class="row" href="{{ f.url }}" data-url="{{ f.url }}">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">{{ f.title }}</h2>
           <span class="conf {{ f.identification[1] }}">{{ f.identification[0] }}</span>
@@ -35,9 +42,11 @@
           {% if f.meta.get('platform') %}{{ f.meta.get('platform') }}{% endif %}
           {% if f.analysis_date %} &middot; analyzed {{ f.analysis_date }}{% endif %}
         </p>
+        <p class="hit mono small" hidden></p>
       </a>
       {% endfor %}
     </div>
+    <p class="muted" id="fam-none" hidden>No families match that search.</p>
 
     <div class="notice read" style="margin-top:3rem">
       Indicators on these pages are defanged. They reflect specific analyzed samples and
@@ -46,4 +55,139 @@
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var form = document.getElementById('fam-search');
+  var input = document.getElementById('fam-q');
+  var status = document.getElementById('fam-status');
+  var none = document.getElementById('fam-none');
+  var list = document.querySelector('.listing');
+  var rows = Array.prototype.slice.call(list.querySelectorAll('a.row[data-url]'));
+  var byUrl = {};
+  rows.forEach(function (r) { byUrl[r.getAttribute('data-url')] = r; });
+  var index = null, loading = null;
+  form.hidden = false;
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); });
+
+  // Published indicators are defanged (1[.]2[.]3[.]4, hxxps[://]). Fold queries and
+  // index text to one form so an indicator matches whether it is pasted fanged or not.
+  function fold(s) { return String(s).toLowerCase().replace(/[\[\]]/g, '').replace(/hxxp/g, 'http'); }
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  // A folded term as a pattern over the original, still-defanged text, for the snippet.
+  function pattern(term) {
+    var src = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\\\./g, '(?:\\[\\.\\]|\\.)')
+      .replace(/:\/\//g, '(?:\\[:\\/\\/\\]|:\\/\\/)')
+      .replace(/http/g, 'h(?:tt|xx)p');
+    return new RegExp(src, 'i');
+  }
+
+  function snippet(text, term) {
+    var m = pattern(term).exec(text);
+    if (!m) return '';
+    var a = Math.max(0, m.index - 70), z = m.index + m[0].length, b = Math.min(text.length, z + 70);
+    return (a > 0 ? '…' : '') + esc(text.slice(a, m.index)) + '<mark>' + esc(m[0]) + '</mark>' +
+      esc(text.slice(z, b)) + (b < text.length ? '…' : '');
+  }
+
+  function load() {
+    if (!loading) {
+      loading = fetch('/families/search.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          index = data.map(function (e, i) {
+            return {
+              url: e.url, text: e.text, order: i, hashes: e.hashes,
+              head: fold([e.title, e.category].concat(e.aliases).join(' ')),
+              meta: fold(e.summary + ' ' + e.platform),
+              body: fold(e.text)
+            };
+          });
+        })
+        .catch(function (err) { loading = null; throw err; });
+    }
+    return loading;
+  }
+
+  function reset() {
+    rows.forEach(function (r) {
+      r.hidden = false;
+      list.appendChild(r);
+      var p = r.querySelector('.hit');
+      p.hidden = true;
+      p.innerHTML = '';
+    });
+    status.textContent = '';
+    none.hidden = true;
+  }
+
+  function run() {
+    var q = input.value.trim();
+    var terms = fold(q).split(/\s+/).filter(Boolean);
+    try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) {}
+    if (!terms.length) { reset(); return; }
+    if (!index) {
+      status.textContent = 'Loading search index…';
+      load().then(run, function () { status.textContent = 'The search index failed to load.'; });
+      return;
+    }
+
+    // Every term must match somewhere. Name and alias hits rank above summary hits,
+    // which rank above hits buried in the entry body.
+    var hits = [];
+    index.forEach(function (e) {
+      var score = 0, bodyTerm = null, hash = null;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], h;
+        if (e.head.indexOf(t) >= 0) score += 4;
+        else if ((h = e.hashes.filter(function (x) { return x.indexOf(t) >= 0; })[0])) { score += 3; hash = hash || h; }
+        else if (e.meta.indexOf(t) >= 0) score += 2;
+        else if (e.body.indexOf(t) >= 0) { score += 1; bodyTerm = bodyTerm || t; }
+        else return;
+      }
+      hits.push({ e: e, score: score, bodyTerm: bodyTerm, hash: hash });
+    });
+    hits.sort(function (a, b) { return b.score - a.score || a.e.order - b.e.order; });
+
+    var shown = {};
+    hits.forEach(function (h) {
+      var row = byUrl[h.e.url];
+      if (!row) return;
+      shown[h.e.url] = true;
+      row.hidden = false;
+      list.appendChild(row);
+      var p = row.querySelector('.hit');
+      var html = h.hash ? 'Sample hash <mark>' + esc(h.hash) + '</mark>'
+        : h.bodyTerm ? snippet(h.e.text, h.bodyTerm) : '';
+      p.innerHTML = html;
+      p.hidden = !html;
+    });
+    rows.forEach(function (r) { if (!shown[r.getAttribute('data-url')]) r.hidden = true; });
+
+    status.textContent = hits.length + ' of ' + rows.length + ' families match';
+    none.hidden = hits.length > 0;
+  }
+
+  input.addEventListener('input', run);
+  input.addEventListener('focus', function () { load().catch(function () {}); });
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && input.value) { input.value = ''; run(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      input.focus();
+    }
+  });
+
+  var initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; run(); }
+})();
+</script>
 {% endblock %}

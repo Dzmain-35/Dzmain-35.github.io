@@ -56,8 +56,15 @@
       <a class="mono small" href="/feed.xml">Subscribe via Atom &rarr;</a>
     </p>
 
+    <form class="search" id="fam-search" role="search" hidden>
+      <label class="f" for="fam-q">Search families</label>
+      <input class="f" id="fam-q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Name, alias, string, hash or indicator — e.g. qwqdanchun1">
+      <p class="search-status mono small muted" id="fam-status" aria-live="polite"></p>
+    </form>
+
     <div class="listing">
-      <a class="row" href="/families/lx-rat/">
+      <a class="row" href="/families/lx-rat/" data-url="/families/lx-rat/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">LX RAT</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -66,8 +73,9 @@
         <p class="muted small" style="margin:0.5rem 0 0">Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / .NET &middot; analyzed 2026-10-19        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/vip-keylogger/">
+      <a class="row" href="/families/vip-keylogger/" data-url="/families/vip-keylogger/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">VIP Keylogger</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -76,8 +84,9 @@ Windows / .NET &middot; analyzed 2026-10-19        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Information stealer delivered by invoice-themed JavaScript inside a compressed archive, using a LuaJIT loader. Credential-recovery templates and the VIP Recovery banner were recovered from process memory.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2026-10-19        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/vidar-stealer/">
+      <a class="row" href="/families/vidar-stealer/" data-url="/families/vidar-stealer/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Vidar Stealer</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -86,8 +95,9 @@ Windows &middot; analyzed 2026-10-19        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Long-running malware-as-a-service stealer that resolves its C2 through Telegram channels and Steam profiles. Observed injecting into BitLockerToGo.exe after a password-protected archive lure; one 2023 chain also dropped XMRig.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2025-01-29        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/expiro/">
+      <a class="row" href="/families/expiro/" data-url="/families/expiro/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Expiro</h2>
           <span class="conf conf-unconfirmed">Unconfirmed</span>
@@ -95,8 +105,9 @@ Windows &middot; analyzed 2025-01-29        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Decade-old file infector with info-stealing capability. A December 2024 sample attributed to it used .cmd/.pif staging in a Libraries folder and generated .biz domains. The attribution is unresolved and the staging resembles DBatLoader.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-12-13        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/gooxion/">
+      <a class="row" href="/families/gooxion/" data-url="/families/gooxion/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Gooxion</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -105,8 +116,9 @@ Windows &middot; analyzed 2024-12-13        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Chinese remote-desktop management software delivered by a Chinese tax-audit phishing lure. Installs into a non-standard folder under C:\Windows, ships a kernel driver, and runs as SYSTEM.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-12-13        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/muck-stealer/">
+      <a class="row" href="/families/muck-stealer/" data-url="/families/muck-stealer/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Muck Stealer</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -115,8 +127,9 @@ Windows &middot; analyzed 2024-12-13        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Python information stealer paired with a credential-phishing page. Delivered via a file-share link, a double-extension executable and GitHub-hosted payloads, with phished credentials logged to a Google Apps Script endpoint.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / Python &middot; analyzed 2024-12-12        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/optitune/">
+      <a class="row" href="/families/optitune/" data-url="/families/optitune/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">OptiTune</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -125,8 +138,9 @@ Windows / Python &middot; analyzed 2024-12-12        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Legitimate RMM product from Bravura Software, installed by attackers behind a fake &#34;Adobe OptiTune&#34; page and a French-language unpaid-invoice lure. Runs as a SYSTEM service with built-in scripting and remote-control components.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-12-12        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/connectwise-screenconnect/">
+      <a class="row" href="/families/connectwise-screenconnect/" data-url="/families/connectwise-screenconnect/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">ConnectWise ScreenConnect</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -135,8 +149,9 @@ Windows &middot; analyzed 2024-12-12        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Legitimate remote-support software installed by attackers on cloud-hosted instances. Observed behind US Social Security statement lures, installing through ClickOnce and running as a SYSTEM service.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / .NET &middot; analyzed 2024-12-09        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/dcrat/">
+      <a class="row" href="/families/dcrat/" data-url="/families/dcrat/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">DCRat</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -145,8 +160,9 @@ Windows / .NET &middot; analyzed 2024-12-09        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Commodity .NET RAT sold and forked widely. Observed in Spanish-language judicial lures and as a payload of the Python RAT Loader, running inside csc.exe, aspnet_compiler.exe or InstallUtil.exe.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / .NET &middot; analyzed 2024-12-09        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/poco-rat/">
+      <a class="row" href="/families/poco-rat/" data-url="/families/poco-rat/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Poco RAT</h2>
           <span class="conf conf-suspected">Suspected</span>
@@ -155,8 +171,9 @@ Windows / .NET &middot; analyzed 2024-12-09        </p>
         <p class="muted small" style="margin:0.5rem 0 0">C++ backdoor built on the open-source POCO libraries and aimed at Spanish-speaking targets in Latin America. Observed delivered through a Blogger landing page and a .rev archive, spawning a renamed process for C2.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / C++ &middot; analyzed 2024-12-05        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/remcos/">
+      <a class="row" href="/families/remcos/" data-url="/families/remcos/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Remcos</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -165,8 +182,9 @@ Windows / C++ &middot; analyzed 2024-12-05        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Commercially sold &#34;remote administration&#34; tool abused as a RAT at scale. Recorded across two years of campaigns using GuLoader, DBatLoader and ModiLoader delivery, with geoplugin lookups and dynamic-DNS C2.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-12-03        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/blank-grabber/">
+      <a class="row" href="/families/blank-grabber/" data-url="/families/blank-grabber/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Blank Grabber</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -175,8 +193,9 @@ Windows &middot; analyzed 2024-12-03        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Open-source Python information stealer. Delivered via a file-sharing link to a tiny archive holding a folder-disguised shortcut, with payloads pulled from GitHub releases and a ComputerDefaults.exe UAC bypass.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / Python &middot; analyzed 2024-12-02        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/spyagent/">
+      <a class="row" href="/families/spyagent/" data-url="/families/spyagent/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">SpyAgent</h2>
           <span class="conf conf-suspected">Suspected</span>
@@ -185,8 +204,9 @@ Windows / Python &middot; analyzed 2024-12-02        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Long-running family that turns legitimate remote-access tools into a RAT through DLL sideloading. This sample shipped a Safib Assistant bundle with one out-of-place DLL, delivered by a Russian-language hotel-invoice lure.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-12-02        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/asyncrat/">
+      <a class="row" href="/families/asyncrat/" data-url="/families/asyncrat/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">AsyncRAT</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -195,8 +215,9 @@ Windows &middot; analyzed 2024-12-02        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Open-source .NET remote access trojan. Observed in Spanish-language legal-notice lures, delivered in password-protected archives and run inside InstallUtil.exe or MSBuild.exe, with dynamic-DNS C2.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / .NET &middot; analyzed 2024-11-27        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/atera-agent/">
+      <a class="row" href="/families/atera-agent/" data-url="/families/atera-agent/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Atera Agent</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -205,8 +226,9 @@ Windows / .NET &middot; analyzed 2024-11-27        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Legitimate remote monitoring and management agent installed by attackers for persistent remote access. Delivered as an invoice-named MSI behind a Brazilian electronic-invoice lure; all traffic goes to Atera&#39;s own cloud.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / .NET &middot; analyzed 2024-11-27        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/byakugan/">
+      <a class="row" href="/families/byakugan/" data-url="/families/byakugan/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Byakugan</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -214,8 +236,9 @@ Windows / .NET &middot; analyzed 2024-11-27        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Node.js-based malware aimed at Portuguese-speaking users in Brazil. Delivered by a bank-transfer receipt PDF that pushes a fake Adobe Reader update; C2 panels on port 8080 identify themselves on their login page.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / Node.js &middot; analyzed 2024-11-27        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/metastealer/">
+      <a class="row" href="/families/metastealer/" data-url="/families/metastealer/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">MetaStealer</h2>
           <span class="conf conf-suspected">Suspected</span>
@@ -224,8 +247,9 @@ Windows / Node.js &middot; analyzed 2024-11-27        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Information stealer delivered as an MSI from an open directory. The installer shows a fake error, pulls a cabinet with a heavily padded executable, and the payload beacons to many generated .xyz domains at /api/client_hello.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows &middot; analyzed 2024-11-27        </p>
+        <p class="hit mono small" hidden></p>
       </a>
-      <a class="row" href="/families/python-rat-loader/">
+      <a class="row" href="/families/python-rat-loader/" data-url="/families/python-rat-loader/">
         <div class="row-top">
           <h2 style="margin:0;font-size:1.05rem">Python RAT Loader</h2>
           <span class="conf conf-confirmed">Confirmed</span>
@@ -234,8 +258,10 @@ Windows &middot; analyzed 2024-11-27        </p>
         <p class="muted small" style="margin:0.5rem 0 0">Python-based loader that pulls a bundled interpreter and encrypted RAT payloads from WebDAV shares behind TryCloudflare tunnels. One kit carried DCRat, XWorm and VenomRAT, injected into explorer.exe via Early Bird APC.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
 Windows / Python &middot; analyzed 2024-11-27        </p>
+        <p class="hit mono small" hidden></p>
       </a>
     </div>
+    <p class="muted" id="fam-none" hidden>No families match that search.</p>
 
     <div class="notice read" style="margin-top:3rem">
       Indicators on these pages are defanged. They reflect specific analyzed samples and
@@ -244,6 +270,141 @@ Windows / Python &middot; analyzed 2024-11-27        </p>
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var form = document.getElementById('fam-search');
+  var input = document.getElementById('fam-q');
+  var status = document.getElementById('fam-status');
+  var none = document.getElementById('fam-none');
+  var list = document.querySelector('.listing');
+  var rows = Array.prototype.slice.call(list.querySelectorAll('a.row[data-url]'));
+  var byUrl = {};
+  rows.forEach(function (r) { byUrl[r.getAttribute('data-url')] = r; });
+  var index = null, loading = null;
+  form.hidden = false;
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); });
+
+  // Published indicators are defanged (1[.]2[.]3[.]4, hxxps[://]). Fold queries and
+  // index text to one form so an indicator matches whether it is pasted fanged or not.
+  function fold(s) { return String(s).toLowerCase().replace(/[\[\]]/g, '').replace(/hxxp/g, 'http'); }
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  // A folded term as a pattern over the original, still-defanged text, for the snippet.
+  function pattern(term) {
+    var src = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\\\./g, '(?:\\[\\.\\]|\\.)')
+      .replace(/:\/\//g, '(?:\\[:\\/\\/\\]|:\\/\\/)')
+      .replace(/http/g, 'h(?:tt|xx)p');
+    return new RegExp(src, 'i');
+  }
+
+  function snippet(text, term) {
+    var m = pattern(term).exec(text);
+    if (!m) return '';
+    var a = Math.max(0, m.index - 70), z = m.index + m[0].length, b = Math.min(text.length, z + 70);
+    return (a > 0 ? '…' : '') + esc(text.slice(a, m.index)) + '<mark>' + esc(m[0]) + '</mark>' +
+      esc(text.slice(z, b)) + (b < text.length ? '…' : '');
+  }
+
+  function load() {
+    if (!loading) {
+      loading = fetch('/families/search.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          index = data.map(function (e, i) {
+            return {
+              url: e.url, text: e.text, order: i, hashes: e.hashes,
+              head: fold([e.title, e.category].concat(e.aliases).join(' ')),
+              meta: fold(e.summary + ' ' + e.platform),
+              body: fold(e.text)
+            };
+          });
+        })
+        .catch(function (err) { loading = null; throw err; });
+    }
+    return loading;
+  }
+
+  function reset() {
+    rows.forEach(function (r) {
+      r.hidden = false;
+      list.appendChild(r);
+      var p = r.querySelector('.hit');
+      p.hidden = true;
+      p.innerHTML = '';
+    });
+    status.textContent = '';
+    none.hidden = true;
+  }
+
+  function run() {
+    var q = input.value.trim();
+    var terms = fold(q).split(/\s+/).filter(Boolean);
+    try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) {}
+    if (!terms.length) { reset(); return; }
+    if (!index) {
+      status.textContent = 'Loading search index…';
+      load().then(run, function () { status.textContent = 'The search index failed to load.'; });
+      return;
+    }
+
+    // Every term must match somewhere. Name and alias hits rank above summary hits,
+    // which rank above hits buried in the entry body.
+    var hits = [];
+    index.forEach(function (e) {
+      var score = 0, bodyTerm = null, hash = null;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], h;
+        if (e.head.indexOf(t) >= 0) score += 4;
+        else if ((h = e.hashes.filter(function (x) { return x.indexOf(t) >= 0; })[0])) { score += 3; hash = hash || h; }
+        else if (e.meta.indexOf(t) >= 0) score += 2;
+        else if (e.body.indexOf(t) >= 0) { score += 1; bodyTerm = bodyTerm || t; }
+        else return;
+      }
+      hits.push({ e: e, score: score, bodyTerm: bodyTerm, hash: hash });
+    });
+    hits.sort(function (a, b) { return b.score - a.score || a.e.order - b.e.order; });
+
+    var shown = {};
+    hits.forEach(function (h) {
+      var row = byUrl[h.e.url];
+      if (!row) return;
+      shown[h.e.url] = true;
+      row.hidden = false;
+      list.appendChild(row);
+      var p = row.querySelector('.hit');
+      var html = h.hash ? 'Sample hash <mark>' + esc(h.hash) + '</mark>'
+        : h.bodyTerm ? snippet(h.e.text, h.bodyTerm) : '';
+      p.innerHTML = html;
+      p.hidden = !html;
+    });
+    rows.forEach(function (r) { if (!shown[r.getAttribute('data-url')]) r.hidden = true; });
+
+    status.textContent = hits.length + ' of ' + rows.length + ' families match';
+    none.hidden = hits.length > 0;
+  }
+
+  input.addEventListener('input', run);
+  input.addEventListener('focus', function () { load().catch(function () {}); });
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && input.value) { input.value = ''; run(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      input.focus();
+    }
+  });
+
+  var initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; run(); }
+})();
+</script>
 </main>
 
 <footer>

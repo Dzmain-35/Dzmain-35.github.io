@@ -297,6 +297,14 @@ section.alt .card { background: var(--bg); }
 .listing .row-top { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .listing h3 { margin: 0; font-size: 1.05rem; }
 .listing .row:hover h3 { color: var(--accent); }
+.listing a.row[hidden] { display: none; }
+
+/* family search: matched-text snippet under each result */
+.search { margin: 0 0 1.75rem; }
+.search input.f { margin-bottom: 0.5rem; font-family: var(--mono); font-size: 0.9rem; }
+.search-status { min-height: 1.3em; margin: 0; }
+.listing .hit { margin: 0.7rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.listing .hit mark { background: rgba(230, 57, 70, 0.22); color: var(--text); padding: 0 0.15em; }
 
 .back {
   font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em;

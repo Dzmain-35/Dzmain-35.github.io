@@ -16,12 +16,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import sys
 from dataclasses import dataclass, field
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from typing import Any
 
@@ -340,6 +341,29 @@ def render_feed(site: dict[str, Any], families: list[Family]) -> str:
     )
 
 
+def render_search_index(families: list[Family]) -> str:
+    """Full-text index for the family library's search box.
+
+    Carries each entry's whole body, so a string buried in it — a mutex, a build
+    path, a C2 host — finds the family. Text stays defanged as published; the
+    page's script tolerates fanged and defanged queries alike.
+    """
+    entries = []
+    for f in families:
+        text = unescape(re.sub(r"<[^>]+>", " ", f.body_html))
+        entries.append({
+            "url": f.url,
+            "title": f.title,
+            "aliases": f.aliases,
+            "category": str(f.meta.get("category") or ""),
+            "platform": str(f.meta.get("platform") or ""),
+            "summary": defang(str(f.meta.get("summary") or "")),
+            "hashes": [str(h[k]) for h in f.hashes for k in ("sha256", "md5") if h.get(k)],
+            "text": re.sub(r"\s+", " ", text).strip(),
+        })
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+
+
 def render_robots(site: dict[str, Any]) -> str:
     base = str(site.get("url", "")).rstrip("/")
     # Keep the generator's own source out of search results; the repo is public
@@ -391,6 +415,7 @@ def build() -> None:
         tpl = env.get_template("family.html")
         for fam in families:
             write(OUT_FAMILIES / fam.slug / "index.html", tpl.render(family=fam, page_url=fam.url, **ctx))
+        write(OUT_FAMILIES / "search.json", render_search_index(families))
     prune(OUT_FAMILIES, {f.slug for f in families})
 
     if rules:
