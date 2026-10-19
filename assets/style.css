@@ -58,10 +58,11 @@ code, pre, .mono { font-family: var(--mono); }
   display: flex; align-items: center; gap: 0.55rem;
 }
 .brand-mark {
-  height: 1.6rem; width: 1.6rem; display: block;
-  border-radius: 5px; flex: none;
+  height: 2.1rem; width: 2.1rem; display: block;
+  border-radius: 7px; flex: none;
+  transition: opacity 0.18s ease;
 }
-.brand .dot { color: var(--accent); }
+.brand:hover .brand-mark { opacity: 0.8; }
 .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .nav-links a {
   font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
