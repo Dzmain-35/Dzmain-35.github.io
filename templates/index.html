@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}{{ site.name }} — {{ site.role }}{% endblock %}
+
+{% block body %}
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.role }}</p>
+    <h1>{{ site.first_name }} <span class="accent">{{ site.last_name }}</span></h1>
+    <p class="lede">{{ site.tagline }}</p>
+    <div class="cta-row">
+      <a class="btn solid" href="#projects">View My Work</a>
+      <a class="btn" href="/families/">Malware Families</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+    <div class="stats">
+      {% for s in site.stats %}
+      <div class="stat">
+        <div class="v">{{ s.value }}</div>
+        <div class="l">{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">About Me</p>
+    <h2 class="section-title">Stopping threats <span style="color:var(--accent)">before they become incidents.</span></h2>
+    <div class="read">
+      {% for para in site.about %}
+      <p class="muted">{{ para }}</p>
+      {% endfor %}
+      <p style="margin-top:1.5rem"><a href="#contact">Get in Touch &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Expertise</p>
+    <h2 class="section-title">Skills &amp; Specialties</h2>
+    <div class="grid grid-4">
+      {% for group in site.skills %}
+      <div class="card">
+        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">{{ group.category }}</h3>
+        <ul style="list-style:none;padding:0;margin:0">
+          {% for item in group["items"] %}
+          <li class="muted small" style="padding:0.2rem 0">{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h2 class="section-title">Projects &amp; Tools</h2>
+    <div class="grid grid-2">
+      {% for p in site.projects %}
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:1rem;align-items:start">
+          <h3 style="margin:0 0 0.6rem;font-size:1.05rem">{{ p.name }}</h3>
+          {% if p.tag %}<span class="tag">{{ p.tag }}</span>{% endif %}
+        </div>
+        <p class="muted small" style="margin:0">{{ p.description }}</p>
+        {% if p.tech %}
+        <div class="tech">
+          {% for t in p.tech %}<span>{{ t }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if families %}
+<section id="families">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2 class="section-title">Malware Family Library</h2>
+    <div class="listing">
+      {% for f in families[:3] %}
+      <a class="row" href="{{ f.url }}">
+        <div class="row-top">
+          <h3>{{ f.title }}</h3>
+          <span class="conf {{ f.identification[1] }}">{{ f.identification[0] }}</span>
+        </div>
+        {% if f.meta.get('summary') %}<p class="muted small" style="margin:0.5rem 0 0">{{ f.meta.get('summary') }}</p>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <p style="margin-top:1.5rem"><a href="/families/">All {{ families|length }} famil{{ 'y' if families|length == 1 else 'ies' }} &rarr;</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Career</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="read">
+      {% for r in site.experience %}
+      <div class="role">
+        <div class="when">{{ r.period }}</div>
+        <h3>{{ r.role }}</h3>
+        <div class="co">{{ r.company }}</div>
+        <ul>
+          {% for b in r.bullets %}<li class="small">{{ b }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card" style="margin-top:2rem;max-width:var(--readw)">
+      <h3 style="margin:0 0 0.3rem;font-size:1rem">{{ site.education.degree }}</h3>
+      <div class="muted small">{{ site.education.school }}</div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <p class="eyebrow">Writing</p>
+    <h2 class="section-title">Published Research</h2>
+    <div class="grid grid-3">
+      {% for a in site.writing %}
+      <div class="card">
+        {% if a.tag %}<span class="tag">{{ a.tag }}</span>{% endif %}
+        <h3 style="margin:0.8rem 0 0.5rem;font-size:1rem">{{ a.title }}</h3>
+        <p class="muted small">{{ a.description }}</p>
+        <a class="small" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">Read on {{ a.publisher }} &rarr;</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Get In Touch</p>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="grid grid-2">
+      <div>
+        <p class="muted">{{ site.contact_blurb }}</p>
+        <p class="muted small" style="margin-top:1.5rem"><strong style="color:var(--text)">Open to:</strong> {{ site.open_to }}</p>
+        <p style="margin-top:1.5rem">
+          <a class="btn" href="mailto:{{ site.email }}">Email Me</a>
+        </p>
+      </div>
+      <div>
+        <div class="card">
+          <p class="muted small" style="margin:0 0 1rem">Prefer a form? This opens your mail client with the message prefilled.</p>
+          <form onsubmit="event.preventDefault();var n=encodeURIComponent('Portfolio Contact from '+this.n.value);var b=encodeURIComponent('Name: '+this.n.value+'\nEmail: '+this.e.value+'\n\n'+this.m.value);window.location.href='mailto:{{ site.email }}?subject='+n+'&body='+b;">
+            <label class="f" for="cn">Name</label>
+            <input class="f" id="cn" name="n" type="text" required placeholder="Jane Smith">
+            <label class="f" for="ce">Email</label>
+            <input class="f" id="ce" name="e" type="email" required placeholder="jane@example.com">
+            <label class="f" for="cm">Message</label>
+            <textarea class="f" id="cm" name="m" rows="4" required placeholder="What's on your mind?"></textarea>
+            <button class="btn solid" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

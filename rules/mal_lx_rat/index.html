@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mal_LX_RAT — YARA — Dylan Main</title>
+<meta name="description" content="Identifies LX RAT client components by internal identifiers, with crypter and infrastructure branding treated as corroborating evidence only.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZTYzOTQ2IiBkPSJNMCAwaDEwMHYxMDBIMFoiLz48L3N2Zz4=">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="Mal_LX_RAT — YARA — Dylan Main">
+<meta property="og:description" content="Identifies LX RAT client components by internal identifiers, with crypter and infrastructure branding treated as corroborating evidence only.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">DMain<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">Mal_LX_RAT</h1>
+      <p class="muted">Identifies LX RAT client components by internal identifiers, with crypter and infrastructure branding treated as corroborating evidence only.</p>
+
+      <dl class="meta-grid">
+<div><dt>Family</dt><dd>LX RAT</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-10-19</dd></div><div><dt>Reference</dt><dd>/families/lx-rat/</dd></div>      </dl>
+
+      <div class="prose">
+        <pre><code>/*
+    name: Mal_LX_RAT
+    family: LX RAT
+    author: Dylan Main
+    date: 2026-10-19
+    description: Identifies LX RAT client components by internal identifiers, with crypter and infrastructure branding treated as corroborating evidence only.
+    reference: /families/lx-rat/
+*/
+
+rule Mal_LX_RAT
+{
+    meta:
+        author      = &#34;Dylan&#34;
+        description = &#34;Identifies common strings for LX RAT&#34;
+        confidence  = &#34;medium&#34;
+        note        = &#34;Validate against malicious and benign corpora before deploying.&#34;
+
+    strings:
+        // Strong: internal identifiers unique to the LX client
+        $s1 = &#34;LxClient&#34;                  ascii wide
+        $s2 = &#34;LX2-EMBED-HKDF&#34;            ascii wide
+        $s3 = &#34;LegacyLx2Pbkdf2Iterations&#34; ascii wide
+        $s4 = &#34;RmrlxPluginDll&#34;            ascii wide
+        $s5 = &#34;LX-CLIENT.app&#34;             ascii wide
+
+        // Weak: infrastructure and crypter branding, shared with other families
+        $w1 = &#34;LX-SERVER&#34;                 ascii wide
+        $w2 = &#34;LX Protector&#34;              ascii wide
+
+    condition:
+        2 of ($s*) or (any of ($s*) and any of ($w*))
+}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:Dylanmain25@yahoo.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

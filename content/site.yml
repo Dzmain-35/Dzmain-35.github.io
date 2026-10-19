@@ -1,0 +1,171 @@
+# Site-wide content. Edit this file to change the homepage — no code changes needed.
+
+name: Dylan Main
+first_name: Dylan
+last_name: Main
+brand: DMain
+role: Senior Cybersecurity Leader
+tagline: >-
+  Threat intelligence analyst, malware researcher, and tooling engineer —
+  building systems that help security teams detect and respond faster.
+
+email: Dylanmain25@yahoo.com
+github: https://github.com/Dzmain-35
+linkedin: https://www.linkedin.com/in/dylan-main-5b1000116/
+
+stats:
+  - value: "7+"
+    label: Years in Security
+  - value: "60+"
+    label: Enterprise Clients
+  - value: "2"
+    label: Internal Platforms Built
+  - value: "24x7"
+    label: Operations Led
+
+about:
+  - >-
+    I'm a Senior Cybersecurity Leader at Cofense, where I lead 24x7 enterprise
+    Managed Phishing Detection and Response operations and serve as the primary
+    escalation point for complex phishing, malware, and BEC investigations across
+    global enterprise clients.
+  - >-
+    Alongside operations leadership, I do deep malware analysis and reverse
+    engineering — with a particular focus on LATAM banking trojans — and build the
+    Python tooling that makes that work repeatable: YARA rule generation, sample
+    retrieval, process monitoring, and analysis VM hardening.
+
+skills:
+  - category: Threat Analysis & Detection
+    items:
+      - Malware Analysis
+      - YARA Rule Engineering
+      - Phishing / BEC Triage
+      - IOC Development
+      - LATAM Threat Families
+  - category: Tooling & Engineering
+    items:
+      - Python
+      - MAD (Malware Analysis Dashboard)
+      - YarWatch
+      - Shell Scripting
+      - "C#"
+  - category: Analysis Tools
+    items:
+      - PEstudio
+      - Wireshark / Fiddler
+      - Process Hacker / ProcMon
+      - OllyDbg
+      - REMnux
+      - MWDB
+  - category: Operations & Leadership
+    items:
+      - 24x7 SOC Management
+      - Analyst Mentorship
+      - Escalation Handling
+      - OKRs / SLOs
+      - Customer Advisory
+
+projects:
+  - name: MAD — Malware Analysis Dashboard
+    tag: Internal Tooling
+    description: >-
+      Full case management and malware analysis platform featuring YARA-based file
+      scanning, PE analysis, live process monitoring with YARA/Sigma highlighting,
+      IOC tracking, string extraction, and hex view. Built from scratch in Python
+      and used daily by my analyst team.
+    tech: [Python, YARA, GUI, Process Monitoring, VirusTotal API]
+  - name: YarWatch
+    tag: Detection Engineering
+    description: >-
+      Real-time process watcher that runs YARA rules against every new PID on the
+      system. Features file scanning, IOC lookups via threat intelligence feeds,
+      daily malware sample downloads, and automated PDF report generation.
+    tech: [Python, YARA, psutil, Threat Intelligence]
+  - name: YARA Typosquat Rule Generator
+    tag: Detection Research
+    description: >-
+      Python CLI tool that auto-generates YARA rules for typosquatting detection
+      using six techniques, including ASCII and Unicode homoglyph substitution —
+      designed to catch malicious lookalike domains and filenames.
+    tech: [Python, YARA, Unicode Homoglyphs, CLI]
+  - name: VM Hardening / Fingerprint Spoof Script
+    tag: Red Team Tooling
+    description: >-
+      Python script using winreg and advapi32.RegRenameKey via ctypes to build
+      hardware-spoofing profiles for VMware guest VMs — defeating fingerprinting
+      and evasion techniques used by LATAM banking trojans.
+    tech: [Python, ctypes, winreg, VMware]
+  - name: Malware Sample Retriever
+    tag: Research Tooling
+    description: >-
+      Playwright + requests-based tool that defeats multi-layer fingerprint gates
+      (IP geolocation + browser timezone matching) to download LATAM-targeted
+      malware samples, with a --region CLI flag supporting regional timezone profiles.
+    tech: [Python, Playwright, Geolocation Bypass, CLI]
+
+experience:
+  - role: Senior Manager, Threat Analysts
+    company: Cofense — Phishing Defense Center
+    period: June 2025 – Present
+    bullets:
+      - Strategic and operational leadership for U.S. MPDR operations in a 24x7 enterprise environment.
+      - Primary escalation point for complex phishing, malware, and BEC investigations.
+      - Subject matter expert for customers, internal stakeholders, and sales on campaign trends and IR.
+  - role: Manager, Threat Analysts
+    company: Cofense — Phishing Defense Center
+    period: Jan. 2021 – June 2025
+    bullets:
+      - Led U.S. MPDR team handling 60+ enterprise clients across multiple regions and industries.
+      - Built MAD — an internal malware analysis and YARA-based detection platform used to accelerate triage.
+      - Owned OKRs, SLOs, and analyst performance reviews to ensure investigation quality.
+  - role: Senior Threat Analyst / Team Lead
+    company: Cofense
+    period: Dec. 2020 – Jan. 2021
+    bullets:
+      - Directed analyst workflows for high-volume phishing and malware intake environments.
+      - Reviewed QA metrics; developed and delivered training programs to streamline onboarding.
+  - role: Researcher
+    company: UAB Cyber Forensic Research Lab
+    period: June 2018 – Aug. 2018
+    bullets:
+      - Static and dynamic malware analysis on Windows families using industry-standard tools.
+      - Co-authored FBI reports on Facebook money group fraud and a DreamBot malware variant.
+
+education:
+  degree: B.S. Applied Computer Science
+  school: Birmingham-Southern College | Birmingham, AL
+
+writing:
+  - title: "Weaponized Trust: Microsoft's Logo as a Gateway to Tech Support Scams"
+    tag: Phishing Analysis
+    publisher: Cofense
+    url: https://cofense.com/Blog/Weaponized-Trust-Microsoft-s-Logo-as-a-Gateway-to-Tech-Support-Scams
+    description: >-
+      An analysis of phishing campaigns leveraging Microsoft branding to lend
+      legitimacy to tech support scam operations, tricking victims into handing
+      over remote access.
+  - title: "Missing URL Structure: Mistake or a Masterfully Effective Tactic?"
+    tag: Threat Research
+    publisher: Cofense
+    url: https://cofense.com/Blog/Missing-URL-Structure-Mistake-or-a-Masterfully-Effective-Tactic
+    description: >-
+      A deep-dive into phishing campaigns that deliberately omit standard URL
+      structures — exploring whether this is operator error or an intentional
+      evasion technique to defeat URL-inspection tools.
+  - title: QakBot Campaign Attempts to Revive Old Emails to Gain the Upper Hand
+    tag: Malware Research
+    publisher: Cofense
+    url: https://cofense.com/Blog/qakbot-campaign-attempts-to-revive-old-emails-to-gain-the-upper-hand-2
+    description: >-
+      Research into QakBot operators hijacking legitimate email threads to inject
+      malicious payloads — exploiting trust in pre-existing conversations to bypass
+      suspicion and deliver malware.
+
+contact_blurb: >-
+  Whether you have a security question, want to discuss threat intelligence, or
+  just want to say hi — my inbox is open.
+
+open_to: >-
+  Speaking engagements, threat intel consulting, tool collaboration, and
+  interesting security research conversations.

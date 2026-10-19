@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ family.title }} — {{ site.name }}{% endblock %}
+{% block description %}{{ family.meta.get('summary') or (family.title ~ ' analysis notes, host artifacts, indicators and detection guidance.') }}{% endblock %}
+
+{% block body %}
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">{{ family.title }}</h1>
+        <span class="conf {{ family.identification[1] }}">{{ family.identification[0] }}</span>
+      </div>
+
+      <dl class="meta-grid">
+        {% if family.aliases %}
+        <div><dt>Aliases</dt><dd>{{ family.aliases|join(', ') }}</dd></div>
+        {% endif %}
+        {% if family.meta.get('category') %}
+        <div><dt>Category</dt><dd>{{ family.meta.get('category') }}</dd></div>
+        {% endif %}
+        {% if family.meta.get('platform') %}
+        <div><dt>Platform</dt><dd>{{ family.meta.get('platform') }}</dd></div>
+        {% endif %}
+        {% if family.analysis_date %}
+        <div><dt>Analysis date</dt><dd>{{ family.analysis_date }}</dd></div>
+        {% endif %}
+      </dl>
+
+      {% if family.hashes %}
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        {% for h in family.hashes %}
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">{{ h.get('role', 'Sample') }}</span>
+            {% if h.get('ext') %}<code class="sample-ext">{{ h.get('ext') }}</code>{% endif %}
+            {% if h.get('size') %}<span class="sample-size">{{ h.get('size')|filesize }}</span>{% endif %}
+          </div>
+          <dl class="hash-list">
+            {% if h.get('sha256') %}
+            <dt>SHA-256</dt><dd><code>{{ h.get('sha256') }}</code></dd>
+            {% endif %}
+            {% if h.get('md5') %}
+            <dt>MD5</dt><dd><code>{{ h.get('md5') }}</code></dd>
+            {% endif %}
+          </dl>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="prose">
+        {{ family.body_html|safe }}
+      </div>
+
+      {% if family.meta.get('yara') %}
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        {% for slug in family.meta.get('yara') %}
+        {% set r = rules_by_slug.get(slug) %}
+        <a class="row" href="/rules/{{ slug }}/">
+          <h3 class="mono" style="font-size:0.95rem">{{ r.name if r else slug }}</h3>
+          {% if r and r.meta.get('description') %}
+          <p class="muted small" style="margin:0.5rem 0 0">{{ r.meta.get('description') }}</p>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}YARA Rules — {{ site.name }}{% endblock %}
+{% block description %}Browsable index of YARA detection rules published by {{ site.name }}.{% endblock %}
+
+{% block body %}
+<section>
+  <div class="wrap">
+    <a class="back" href="/">&larr; Back to home</a>
+    <p class="eyebrow">Detection</p>
+    <h1 class="section-title" style="margin-bottom:1rem">YARA Rules</h1>
+    <p class="muted read" style="margin-bottom:2.5rem">
+      Detection rules I've written and am comfortable publishing. Each is research- or
+      sample-derived and should be validated against your own corpus before deployment —
+      published rules are readable by the people they detect.
+    </p>
+
+    <div class="listing">
+      {% for r in rules %}
+      <a class="row" href="{{ r.url }}">
+        <div class="row-top">
+          <h3 class="mono" style="font-size:1rem">{{ r.name }}</h3>
+          {% if r.meta.get('family') %}<span class="tag">{{ r.meta.get('family') }}</span>{% endif %}
+        </div>
+        {% if r.meta.get('description') %}
+        <p class="muted small" style="margin:0.5rem 0 0">{{ r.meta.get('description') }}</p>
+        {% endif %}
+        {% if r.meta.get('date') %}
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">{{ r.meta.get('date') }}</p>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
