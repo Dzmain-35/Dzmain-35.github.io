@@ -39,7 +39,7 @@ historical.
 | Stage | Observed activity |
 | --- | --- |
 | Lure | Contract-review email ("our agreement") with a download link. |
-| Delivery | `install.msi` (~1.8 MB) served from an Apache open directory on a raw IP. Following the link sometimes errored, so the file was retrieved directly from the directory. |
+| Delivery | An `.msi` (~1.8 MB) served from an Apache open directory on a raw IP. Following the link sometimes errored, so the file was retrieved directly from the directory. |
 | Decoy | Running the MSI under `msiexec.exe` displayed a fake "Windows cannot find 'msedge'" error. |
 | Second stage | Meanwhile, the installer downloaded a `.cab` archive containing one executable. |
 | Padding | The extracted executable was about **686 MB**, far larger than its code, which defeats scanners and sandboxes with upload or file-size limits. |

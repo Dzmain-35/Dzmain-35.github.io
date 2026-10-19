@@ -31,7 +31,7 @@ re-validated since.
 | --- | --- |
 | Lure | French-language unpaid-invoice reminder ("Relance - Facture impayée") spoofing a repair company, with a PDF attachment. |
 | Landing page | An Adobe-branded page with an error graphic and a button reading "Click here to install **Adobe OptiTune**", an invented product name that borrows Adobe's brand. |
-| Delivery | A `Setup.exe` with an Adobe icon. |
+| Delivery | A setup `.exe` with an Adobe icon. |
 | Installation | The setup installed the OptiTune service client under `Program Files (x86)\Bravura\OptiTune\ServiceClient\`. |
 | Service | `OTService.exe /runservice` ran as a SYSTEM service under `services.exe`. |
 | C2 | The service connected to the OptiTune management service on 443 and to several cloud and CDN addresses. |

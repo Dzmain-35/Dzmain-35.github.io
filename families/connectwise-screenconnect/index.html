@@ -95,14 +95,14 @@
   <!-- delivery -->
   <text class="cw-stage" x="10" y="62">DELIVERY</text>
   <rect class="cw-box" x="10" y="70" width="600" height="56" rx="3"/>
-  <text class="cw-lbl" x="26" y="94">DocViewer.exe · 160 KB</text>
+  <text class="cw-lbl" x="26" y="94">Delivery .exe · 160 KB</text>
   <text class="cw-sub" x="26" y="112">document-viewer disguise · original lure not available</text>
   <path class="cw-line" d="M 310 126 L 310 152"/>
 
   <!-- staging -->
   <text class="cw-stage" x="10" y="148">STAGING</text>
   <rect class="cw-box" x="10" y="154" width="600" height="74" rx="3"/>
-  <text class="cw-lbl" x="26" y="178">NewJobRMM.msi &#8594; %LOCALAPPDATA%\Temp\rimaRMM\</text>
+  <text class="cw-lbl" x="26" y="178">.msi &#8594; new subfolder of %LOCALAPPDATA%\Temp\</text>
   <text class="cw-sub" x="26" y="196">fetched from a Cloudflare R2 public bucket · ~15 MB written</text>
   <text class="cw-sub" x="26" y="214">pub-a4c7e05db2eb470188a5d4dd6f97b936[.]r2[.]dev</text>
   <path class="cw-line" d="M 310 228 L 310 256"/>
@@ -110,8 +110,8 @@
   <!-- install -->
   <text class="cw-stage" x="10" y="252">SILENT INSTALL</text>
   <rect class="cw-box" x="10" y="258" width="600" height="56" rx="3"/>
-  <text class="cw-lbl" x="26" y="282">msiexec.exe /i NewJobRMM.msi /qn /norestart</text>
-  <text class="cw-sub" x="26" y="300">no UI · staged MSI deleted afterwards · install.log written</text>
+  <text class="cw-lbl" x="26" y="282">msiexec.exe /i &lt;staged .msi&gt; /qn /norestart</text>
+  <text class="cw-sub" x="26" y="300">no UI · staged MSI deleted afterwards · installer .log written</text>
   <path class="cw-line" d="M 310 314 L 310 342"/>
 
   <!-- service -->
@@ -192,9 +192,11 @@ used ConnectWise cloud instances, are summarized at the end.</p>
 installation is malicious. This entry records its deployment and misuse in these
 cases.</p>
 <h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
-<p>A <code>DocViewer.exe</code> dropper staged an MSI and installed ScreenConnect with no user
-interface. The document-viewer name is consistent with a disguise. The original
-delivery message and the content shown to the user were not available.</p>
+<p>A dropper executable named as a document viewer staged an MSI and installed
+ScreenConnect with no user interface. The name is consistent with a disguise. The
+original delivery message and the content shown to the user were not available.
+Staged filenames and the staging folder were operator-chosen, so they are referenced
+below by extension and role.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -206,22 +208,22 @@ delivery message and the content shown to the user were not available.</p>
 <tbody>
 <tr>
 <td>Sample launch</td>
-<td><code>DocViewer.exe</code> started under the analysis harness</td>
+<td>Delivery <code>.exe</code> started under the analysis harness</td>
 <td>The harness ancestry is not part of the original delivery chain.</td>
 </tr>
 <tr>
 <td>Installer staging</td>
-<td><code>%LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi</code> created</td>
+<td><code>.msi</code> created in a new subfolder of <code>%LOCALAPPDATA%\Temp\</code></td>
 <td>15,249,356 bytes reported written.</td>
 </tr>
 <tr>
 <td>Silent installation</td>
-<td><code>msiexec.exe /i %LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi /qn /norestart</code></td>
+<td><code>msiexec.exe /i &lt;staged .msi&gt; /qn /norestart</code></td>
 <td>Installed with no UI and no restart prompt.</td>
 </tr>
 <tr>
 <td>Installer cleanup</td>
-<td><code>NewJobRMM.msi</code> deleted</td>
+<td>Staged <code>.msi</code> deleted</td>
 <td>Removing the staged installer does not remove the installed agent.</td>
 </tr>
 <tr>
@@ -284,18 +286,6 @@ operator:</p>
 <td>Custom-property value "New Job". Possible campaign context, not proof of a job-themed lure.</td>
 </tr>
 <tr>
-<td><code>rimaRMM</code></td>
-<td>Distinctive staging-directory name.</td>
-</tr>
-<tr>
-<td><code>NewJobRMM.msi</code></td>
-<td>Installer filename; useful alongside the directory and download host.</td>
-</tr>
-<tr>
-<td><code>DocViewer.exe</code></td>
-<td>Delivery filename; generic enough to need corroboration.</td>
-</tr>
-<tr>
 <td><code>RunRole</code></td>
 <td>Normal ScreenConnect client argument; marks execution, not intent.</td>
 </tr>
@@ -309,12 +299,28 @@ ScreenConnect server. ConnectWise cloud instances relay through
 tenant controls, so the relay IP is a meaningful block here.</p>
 <h2 id="host-artifacts-and-persistence">Host Artifacts and Persistence</h2>
 <p><strong>Installer artifacts</strong></p>
-<pre><code class="language-text">%LOCALAPPDATA%\Temp\rimaRMM\
-%LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi
-%LOCALAPPDATA%\Temp\rimaRMM\install.log
-</code></pre>
-<p><code>install.log</code> received 866 bytes. Its contents were not preserved, and it may
-record the download, installation and cleanup results.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New subfolder of <code>%LOCALAPPDATA%\Temp\</code></td>
+<td><code>.msi</code></td>
+<td>ScreenConnect installer; deleted after installation</td>
+</tr>
+<tr>
+<td>Same folder</td>
+<td><code>.log</code></td>
+<td>Installer log; 866 bytes written, contents not preserved</td>
+</tr>
+</tbody>
+</table></div>
+<p>The log may record the download, installation and cleanup results.</p>
 <p><strong>Installed components</strong></p>
 <pre><code class="language-text">C:\Program Files (x86)\ScreenConnect Client (3745b540fd2a042f)\
     ScreenConnect.ClientService.exe
@@ -375,8 +381,9 @@ confirmed remote-desktop session, command execution or data theft.</p>
 resolution: the same capture contains returned addresses and matching connections.</p>
 <h2 id="detection-priorities">Detection Priorities</h2>
 <ol>
-<li><strong>Case chain:</strong> <code>DocViewer.exe</code> execution, <code>rimaRMM\NewJobRMM.msi</code> creation and a
-   silent <code>msiexec /qn</code> install, in sequence.</li>
+<li><strong>Install pattern:</strong> an unsigned executable writing an <code>.msi</code> and a <code>.log</code> into a
+   new <code>%LOCALAPPDATA%\Temp\</code> subfolder, then a silent <code>msiexec /qn /norestart</code> of that
+   MSI, in sequence.</li>
 <li><strong>Server association:</strong> service names, install paths or configuration containing
    <code>3745b540fd2a042f</code>.</li>
 <li><strong>Relay configuration:</strong> ScreenConnect service command lines with
@@ -397,7 +404,7 @@ Software</strong>.</p>
 <li>No credential theft, keylogging, lateral movement, operator commands or exfiltration
   is demonstrated.</li>
 </ul>
-<p><strong>Evidence still worth recovering:</strong> <code>install.log</code>, the MSI if available, the
+<p><strong>Evidence still worth recovering:</strong> the installer log, the MSI if available, the
 service's full configuration and start type, ScreenConnect's own logs, and signature
 and version details of the executables. Above all, look for anything that separates
 agent registration from an actual operator connection.</p>
@@ -479,8 +486,7 @@ reported to ConnectWise:</p>
 <p>The 2026 evidence supports a document-named dropper that stages an MSI from a
 Cloudflare R2 bucket, silently installs ScreenConnect, and leaves a service-backed
 agent communicating with a self-hosted relay. The most useful pivots are
-<strong><code>3745b540fd2a042f</code></strong>, <strong><code>rimaRMM</code></strong> / <strong><code>NewJobRMM.msi</code></strong>, the <strong>R2 delivery
-hostname</strong>, and <strong>135[.]136[.]132[.]243:8041</strong>.</p>
+<strong><code>3745b540fd2a042f</code></strong>, the <strong>R2 delivery hostname</strong>, and <strong>135[.]136[.]132[.]243:8041</strong>.</p>
 <p>Across all cases the software is genuine. In environments that do not use
 ScreenConnect, any <code>ScreenConnect Client</code> service install is worth investigating.
 Where it is used, compare the thumbprint and relay against the organization's own

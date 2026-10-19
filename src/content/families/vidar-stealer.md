@@ -49,7 +49,7 @@ Earlier chains:
   configured from a paste site and pointed at a public mining pool. The stealer
   and the miner were delivered together.
 - **2023-07:** Telegram dead drop → C2 on a high port, followed by a download of a
-  `pack.zip` of supporting libraries.
+  `.zip` of supporting libraries.
 
 ## Dead-Drop Resolution
 

@@ -45,7 +45,7 @@ established.
 
 | Location | Artifact | Role |
 | --- | --- | --- |
-| `%TEMP%\` | `archive.htm` | Local credential-phishing page |
+| `%TEMP%\` | `.htm` | Local credential-phishing page |
 | `%TEMP%\` | `muckpasswords.txt` | Stolen browser passwords |
 | `%TEMP%\` | `muckparsedcookies.txt` | Stolen cookies |
 | `%TEMP%\` | `muckautofill.txt` | Stolen autofill entries |

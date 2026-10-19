@@ -33,14 +33,14 @@
   <!-- delivery -->
   <text class="cw-stage" x="10" y="62">DELIVERY</text>
   <rect class="cw-box" x="10" y="70" width="600" height="56" rx="3"/>
-  <text class="cw-lbl" x="26" y="94">DocViewer.exe · 160 KB</text>
+  <text class="cw-lbl" x="26" y="94">Delivery .exe · 160 KB</text>
   <text class="cw-sub" x="26" y="112">document-viewer disguise · original lure not available</text>
   <path class="cw-line" d="M 310 126 L 310 152"/>
 
   <!-- staging -->
   <text class="cw-stage" x="10" y="148">STAGING</text>
   <rect class="cw-box" x="10" y="154" width="600" height="74" rx="3"/>
-  <text class="cw-lbl" x="26" y="178">NewJobRMM.msi &#8594; %LOCALAPPDATA%\Temp\rimaRMM\</text>
+  <text class="cw-lbl" x="26" y="178">.msi &#8594; new subfolder of %LOCALAPPDATA%\Temp\</text>
   <text class="cw-sub" x="26" y="196">fetched from a Cloudflare R2 public bucket · ~15 MB written</text>
   <text class="cw-sub" x="26" y="214">pub-a4c7e05db2eb470188a5d4dd6f97b936[.]r2[.]dev</text>
   <path class="cw-line" d="M 310 228 L 310 256"/>
@@ -48,8 +48,8 @@
   <!-- install -->
   <text class="cw-stage" x="10" y="252">SILENT INSTALL</text>
   <rect class="cw-box" x="10" y="258" width="600" height="56" rx="3"/>
-  <text class="cw-lbl" x="26" y="282">msiexec.exe /i NewJobRMM.msi /qn /norestart</text>
-  <text class="cw-sub" x="26" y="300">no UI · staged MSI deleted afterwards · install.log written</text>
+  <text class="cw-lbl" x="26" y="282">msiexec.exe /i &lt;staged .msi&gt; /qn /norestart</text>
+  <text class="cw-sub" x="26" y="300">no UI · staged MSI deleted afterwards · installer .log written</text>
   <path class="cw-line" d="M 310 314 L 310 342"/>
 
   <!-- service -->

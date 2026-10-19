@@ -37,7 +37,7 @@ re-validated since.
 | Delivery | A `.zip` from a Dropbox user-content URL, containing a single `.url` internet shortcut named like an invoice reference. |
 | Stage 1 | The shortcut's target is a `file://` path to a WebDAV share. Opening it lists a `.js` and a `.bat`. |
 | Stage 2 | The batch file fetches a ~42 MB `.zip` from a **second** WebDAV share on a different tunnel. |
-| Payload kit | The archive unpacks to a portable Python 3.12 install, a small `load.py`, a loader `.bin`, and three encrypted payload `.bin` files. |
+| Payload kit | The archive unpacks to a portable Python 3.12 install, a small Python loader script (`.py`), a loader `.bin`, and three encrypted payload `.bin` files. |
 | Injection | The loader's own console output reported launching a sacrificial `explorer.exe` with a **spoofed parent process**, then injecting shellcode via an **Early Bird APC queue**. |
 | Payloads | One `.bin` each for **DCRat**, **XWorm** and **VenomRAT**; the RAT ran inside the injected `explorer.exe` (`notepad.exe` is also used). |
 

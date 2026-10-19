@@ -48,16 +48,18 @@ cases.
 
 ## Observed Execution and Behavior
 
-A `DocViewer.exe` dropper staged an MSI and installed ScreenConnect with no user
-interface. The document-viewer name is consistent with a disguise. The original
-delivery message and the content shown to the user were not available.
+A dropper executable named as a document viewer staged an MSI and installed
+ScreenConnect with no user interface. The name is consistent with a disguise. The
+original delivery message and the content shown to the user were not available.
+Staged filenames and the staging folder were operator-chosen, so they are referenced
+below by extension and role.
 
 | Stage | Observed evidence | Interpretation |
 | --- | --- | --- |
-| Sample launch | `DocViewer.exe` started under the analysis harness | The harness ancestry is not part of the original delivery chain. |
-| Installer staging | `%LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi` created | 15,249,356 bytes reported written. |
-| Silent installation | `msiexec.exe /i %LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi /qn /norestart` | Installed with no UI and no restart prompt. |
-| Installer cleanup | `NewJobRMM.msi` deleted | Removing the staged installer does not remove the installed agent. |
+| Sample launch | Delivery `.exe` started under the analysis harness | The harness ancestry is not part of the original delivery chain. |
+| Installer staging | `.msi` created in a new subfolder of `%LOCALAPPDATA%\Temp\` | 15,249,356 bytes reported written. |
+| Silent installation | `msiexec.exe /i <staged .msi> /qn /norestart` | Installed with no UI and no restart prompt. |
+| Installer cleanup | Staged `.msi` deleted | Removing the staged installer does not remove the installed agent. |
 | Service execution | `wininit.exe → services.exe → ScreenConnect.ClientService.exe` | Agent running under the Windows service manager. |
 | Client components | `ScreenConnect.WindowsClient.exe RunRole … User` and `… System` | User- and system-role client processes. These alone do not prove an interactive operator session. |
 | Relay traffic | 135[.]136[.]132[.]243:8041 | Matches the relay host and port configured in the service command line. |
@@ -84,9 +86,6 @@ operator:
 | `k=BgIAAACkAABSU0Ex…` | Encoded server **public** key (truncated here). Not a password or private key. |
 | `e=Access&y=Guest` | Unattended-access session, with the endpoint as the guest client. |
 | `c=New%20Job` | Custom-property value "New Job". Possible campaign context, not proof of a job-themed lure. |
-| `rimaRMM` | Distinctive staging-directory name. |
-| `NewJobRMM.msi` | Installer filename; useful alongside the directory and download host. |
-| `DocViewer.exe` | Delivery filename; generic enough to need corroboration. |
 | `RunRole` | Normal ScreenConnect client argument; marks execution, not intent. |
 
 **Port 8041 means self-hosted.** 8041 is the default relay port of an on-premises
@@ -100,14 +99,12 @@ tenant controls, so the relay IP is a meaningful block here.
 
 **Installer artifacts**
 
-```text
-%LOCALAPPDATA%\Temp\rimaRMM\
-%LOCALAPPDATA%\Temp\rimaRMM\NewJobRMM.msi
-%LOCALAPPDATA%\Temp\rimaRMM\install.log
-```
+| Location | Type | Role |
+| --- | --- | --- |
+| New subfolder of `%LOCALAPPDATA%\Temp\` | `.msi` | ScreenConnect installer; deleted after installation |
+| Same folder | `.log` | Installer log; 866 bytes written, contents not preserved |
 
-`install.log` received 866 bytes. Its contents were not preserved, and it may
-record the download, installation and cleanup results.
+The log may record the download, installation and cleanup results.
 
 **Installed components**
 
@@ -160,8 +157,9 @@ resolution: the same capture contains returned addresses and matching connection
 
 ## Detection Priorities
 
-1. **Case chain:** `DocViewer.exe` execution, `rimaRMM\NewJobRMM.msi` creation and a
-   silent `msiexec /qn` install, in sequence.
+1. **Install pattern:** an unsigned executable writing an `.msi` and a `.log` into a
+   new `%LOCALAPPDATA%\Temp\` subfolder, then a silent `msiexec /qn /norestart` of that
+   MSI, in sequence.
 2. **Server association:** service names, install paths or configuration containing
    `3745b540fd2a042f`.
 3. **Relay configuration:** ScreenConnect service command lines with
@@ -183,7 +181,7 @@ Software**.
 - No credential theft, keylogging, lateral movement, operator commands or exfiltration
   is demonstrated.
 
-**Evidence still worth recovering:** `install.log`, the MSI if available, the
+**Evidence still worth recovering:** the installer log, the MSI if available, the
 service's full configuration and start type, ScreenConnect's own logs, and signature
 and version details of the executables. Above all, look for anything that separates
 agent registration from an actual operator connection.
@@ -220,8 +218,7 @@ reported to ConnectWise:
 The 2026 evidence supports a document-named dropper that stages an MSI from a
 Cloudflare R2 bucket, silently installs ScreenConnect, and leaves a service-backed
 agent communicating with a self-hosted relay. The most useful pivots are
-**`3745b540fd2a042f`**, **`rimaRMM`** / **`NewJobRMM.msi`**, the **R2 delivery
-hostname**, and **135[.]136[.]132[.]243:8041**.
+**`3745b540fd2a042f`**, the **R2 delivery hostname**, and **135[.]136[.]132[.]243:8041**.
 
 Across all cases the software is genuine. In environments that do not use
 ScreenConnect, any `ScreenConnect Client` service install is worth investigating.

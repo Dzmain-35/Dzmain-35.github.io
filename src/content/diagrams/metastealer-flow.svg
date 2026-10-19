@@ -31,7 +31,7 @@
   <!-- delivery -->
   <text class="ms-stage" x="10" y="62">DELIVERY</text>
   <rect class="ms-box" x="10" y="70" width="600" height="74" rx="3"/>
-  <text class="ms-lbl" x="26" y="94">Contract lure &#8594; install.msi · ~1.8 MB</text>
+  <text class="ms-lbl" x="26" y="94">Contract lure &#8594; .msi · ~1.8 MB</text>
   <text class="ms-sub" x="26" y="112">Apache open directory on a raw IP</text>
   <text class="ms-sub" x="26" y="130">147[.]45[.]37[.]25/ram/</text>
   <path class="ms-line" d="M 310 144 L 310 172"/>

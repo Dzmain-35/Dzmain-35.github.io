@@ -55,7 +55,7 @@
   <!-- payload kit -->
   <text class="pl-stage" x="10" y="356">PAYLOAD KIT</text>
   <rect class="pl-box" x="10" y="362" width="600" height="56" rx="3"/>
-  <text class="pl-lbl" x="26" y="386">Portable Python 3.12 + load.py + loader .bin</text>
+  <text class="pl-lbl" x="26" y="386">Portable Python 3.12 + loader .py + loader .bin</text>
   <text class="pl-sub" x="26" y="404">three encrypted payload .bin files</text>
 
   <!-- fan out to payloads -->
