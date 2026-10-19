@@ -28,6 +28,13 @@
         {% endif %}
       </dl>
 
+      {% if family.diagram_svg %}
+      <figure class="diagram">
+        {{ family.diagram_svg|safe }}
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+      {% endif %}
+
       {% if family.hashes %}
       <div class="prose">
         <h2>Sample Hashes</h2>

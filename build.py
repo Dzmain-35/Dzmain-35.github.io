@@ -153,6 +153,22 @@ class Family:
         return self.meta.get("analysis_date")
 
     @property
+    def diagram_svg(self) -> str:
+        """Inline SVG for this entry, if one is named in frontmatter.
+
+        Inlined rather than <img>-referenced so it inherits the page's colour
+        tokens and its text stays selectable and searchable.
+        """
+        name = self.meta.get("diagram")
+        if not name:
+            return ""
+        path = CONTENT / "diagrams" / str(name)
+        if not path.is_file():
+            print(f"  warning: {self.slug}.md names a missing diagram: {name}")
+            return ""
+        return path.read_text(encoding="utf-8")
+
+    @property
     def hashes(self) -> list[dict[str, Any]]:
         """Sample hashes — the durable identifier for an entry.
 

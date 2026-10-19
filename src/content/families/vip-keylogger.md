@@ -10,6 +10,7 @@ summary: >-
   archive, using a LuaJIT loader. Credential-recovery templates and the VIP
   Recovery banner were recovered from process memory.
 
+diagram: vip-keylogger-flow.svg
 yara: [mal_vip_keylogger, hunt_luajit_embedded_runtime]
 
 # Listed in delivery order.
@@ -29,8 +30,8 @@ hashes:
     sha256: f5163ecb12e440d916b028faa34758a971f2396f12118ca0b40bdaead1108767
     md5: 879da6ceee140f0900519b58ba2b135d
     size: 31800
-  - role: Extensionless companion file
-    ext: (none)
+  - role: Extensionless companion file (JavaScript content)
+    ext: (none, JS)
     sha256: 74ee5e297ade40974dd72d2b7aca92d92968189d853df4fae890605e28779722
     md5: 485ddc2a3ba357bed3dfba08045a42d9
     size: 785632
@@ -116,7 +117,7 @@ host, or that anything was successfully exfiltrated.
 | --- | --- | --- |
 | Case directory | `.js` | Invoice-themed entry point |
 | `%USERPROFILE%\Documents\` | `.exe` | Running executable; suspected launcher / runtime host |
-| `%USERPROFILE%\Documents\` | extensionless | Input passed to the executable; inspect for script, bytecode, or encoded payload |
+| `%USERPROFILE%\Documents\` | extensionless | JavaScript content despite having no extension; passed to the executable as its sole argument |
 | `%USERPROFILE%\Documents\` | `libluajit.dll` | LuaJIT-named runtime component; verify exports, metadata, and actual loading |
 | `%USERPROFILE%\Documents\` | `vcruntime140.dll` | Visual C++ runtime-named dependency; the filename alone does not establish authenticity |
 | Case directory | `:Zone.Identifier` | Alternate data stream on the `.js`; its three recorded written bytes do not establish meaningful zone content |
@@ -124,13 +125,25 @@ host, or that anything was successfully exfiltrated.
 An executable in Documents alongside a runtime DLL and an extensionless input is a
 stronger hunting combination than any one filename.
 
-Two size observations worth following up. The entry-point script is roughly 5 MB,
-far larger than its function requires, which is consistent with padding or bulk
-obfuscation — and large enough to defeat scanners that skip files over a size
-threshold. The extensionless companion is roughly 785 KB, too large to be a short
-configuration blob and consistent with the compiled-bytecode or packed-payload
-reading of the LuaJIT hypothesis. Neither is established; both are worth measuring
-against further samples.
+The entry-point script is roughly 5 MB, far larger than its function requires,
+which is consistent with padding or bulk obfuscation — and large enough to defeat
+scanners that skip files over a size threshold.
+
+**The companion file is JavaScript, not compiled bytecode**, despite carrying no
+extension — roughly 785 KB of it. That is worth sitting with, because it does not
+sit comfortably alongside the LuaJIT evidence. The staged executable ships with a
+LuaJIT runtime and carries LuaJIT control strings, yet the argument it is handed is
+JavaScript. Possible readings, none established here:
+
+- the executable embeds a script engine that accepts JavaScript, and the LuaJIT
+  runtime serves some other stage or is carried unused
+- the file is JavaScript only at the surface, wrapping encoded or compiled content
+  that the loader extracts
+- the extension-less naming is meant to defeat content-type triage rather than to
+  signal the format
+
+Resolving this is the highest-value next step on this sample: it determines whether
+LuaJIT is the execution path or a decoy.
 
 ## Network Indicators and Roles
 
@@ -178,8 +191,9 @@ rest were **not demonstrated in this sample's events**:
 
 For this case, prioritize:
 
-1. Inspecting the extensionless companion file (hash below) and confirming whether the running
-   process actually loads the adjacent `libluajit.dll`.
+1. Determining how the JavaScript companion file and the LuaJIT runtime relate —
+   whether the executable actually loads the adjacent `libluajit.dll` at runtime,
+   and what consumes the JavaScript.
 2. Recovering the final payload and configuration from the staged files or process
    memory.
 3. Correlating Telegram requests with collected data and the originating process.

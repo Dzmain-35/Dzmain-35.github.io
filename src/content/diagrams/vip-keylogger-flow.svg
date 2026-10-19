@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 980" class="flow" role="img"
+     aria-label="VIP Keylogger execution flow: archive delivery, script execution, component staging, and network activity">
+  <title>VIP Keylogger execution flow</title>
+
+  <defs>
+    <marker id="vk-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .vk-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .vk-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .vk-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .vk-sub    { fill: #8b8fa8; font-size: 11px; }
+    .vk-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .vk-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#vk-arrow); }
+    .vk-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- 1. delivery -->
+  <text class="vk-stage" x="10" y="20">DELIVERY</text>
+  <rect class="vk-box" x="10" y="30" width="270" height="56" rx="3"/>
+  <text class="vk-lbl" x="24" y="54">Compressed archive</text>
+  <text class="vk-sub" x="24" y="72">.7z.bz2 · doubled extension · 1.71 MB</text>
+  <path class="vk-line" d="M 145 86 L 145 118"/>
+
+  <!-- 2. entry point -->
+  <rect class="vk-box" x="10" y="120" width="270" height="56" rx="3"/>
+  <text class="vk-lbl" x="24" y="144">Invoice-themed script</text>
+  <text class="vk-sub" x="24" y="162">.js · 4.85 MB · padded or obfuscated</text>
+  <path class="vk-line" d="M 145 176 L 145 208"/>
+
+  <!-- 3. execution -->
+  <text class="vk-stage" x="10" y="200">EXECUTION</text>
+  <rect class="vk-box" x="10" y="210" width="270" height="44" rx="3"/>
+  <text class="vk-lbl" x="24" y="238">cscript //Nologo</text>
+  <path class="vk-line" d="M 145 254 L 145 276"/>
+
+  <!-- 4. staging -->
+  <text class="vk-stage" x="10" y="290">STAGED TO %USERPROFILE%\Documents\</text>
+  <rect class="vk-box-hi" x="10" y="292" width="600" height="150" rx="3"/>
+
+  <rect class="vk-box" x="26" y="310" width="275" height="54" rx="3"/>
+  <text class="vk-lbl" x="38" y="332">Executable</text>
+  <text class="vk-sub" x="38" y="350">.exe · 31 KB · suspected launcher</text>
+
+  <rect class="vk-box" x="319" y="310" width="275" height="54" rx="3"/>
+  <text class="vk-lbl" x="331" y="332">Companion file</text>
+  <text class="vk-sub" x="331" y="350">no extension · JavaScript · 767 KB</text>
+
+  <rect class="vk-box" x="26" y="374" width="275" height="54" rx="3"/>
+  <text class="vk-lbl" x="38" y="396">libluajit.dll</text>
+  <text class="vk-sub" x="38" y="414">442 KB · LuaJIT runtime</text>
+
+  <rect class="vk-box" x="319" y="374" width="275" height="54" rx="3"/>
+  <text class="vk-lbl" x="331" y="396">vcruntime140.dll</text>
+  <text class="vk-sub" x="331" y="414">121 KB · name not authenticated</text>
+
+  <!-- executable takes companion as argument -->
+  <path class="vk-line" d="M 301 337 L 313 337"/>
+  <text class="vk-tag" x="150" y="462">EXE RUNS WITH COMPANION AS ITS ONLY ARGUMENT</text>
+  <path class="vk-line" d="M 310 470 L 310 506"/>
+
+  <!-- 5. in-memory -->
+  <text class="vk-stage" x="10" y="498">IN MEMORY</text>
+  <rect class="vk-box-hi" x="10" y="508" width="600" height="88" rx="3"/>
+  <text class="vk-lbl" x="26" y="532">Recovered strings (UTF-16)</text>
+  <text class="vk-sub" x="26" y="552">"VIP Recovery" · "Recovered From:" · "OutlookURL:" · "IMAP Password"</text>
+  <text class="vk-sub" x="26" y="570">"Perform LuaJIT control command" · "libluajit.dll"</text>
+  <text class="vk-tag" x="26" y="588">CONFIRMS FAMILY · CONFIRMS LUAJIT LOADER</text>
+  <path class="vk-line" d="M 310 596 L 310 632"/>
+
+  <!-- 6. network -->
+  <text class="vk-stage" x="10" y="624">NETWORK</text>
+  <rect class="vk-box" x="10" y="634" width="600" height="190" rx="3"/>
+
+  <rect class="vk-box" x="26" y="652" width="568" height="48" rx="3"/>
+  <text class="vk-lbl" x="38" y="672">Public-IP discovery</text>
+  <text class="vk-sub" x="38" y="690">checkip[.]dyndns[.]org · port 80 · 4,374 bytes</text>
+
+  <rect class="vk-box" x="26" y="708" width="568" height="48" rx="3"/>
+  <text class="vk-lbl" x="38" y="728">Geolocation lookup</text>
+  <text class="vk-sub" x="38" y="746">reallyfreegeoip[.]org · port 443 · 78,582 bytes</text>
+
+  <rect class="vk-box" x="26" y="764" width="568" height="48" rx="3"/>
+  <text class="vk-lbl" x="38" y="784">Telegram API</text>
+  <text class="vk-sub" x="38" y="802">api[.]telegram[.]org · port 443 · 5,677 bytes</text>
+
+  <!-- caveat -->
+  <rect x="10" y="844" width="600" height="56" rx="3" fill="#0d0d14" stroke="#1e1e2e" stroke-width="1.5"/>
+  <text class="vk-sub" x="26" y="866">All three network endpoints are legitimate shared services,</text>
+  <text class="vk-sub" x="26" y="884">not dedicated attacker infrastructure. Do not alert on them alone.</text>
+
+  <text class="vk-sub" x="10" y="930">Unverified: keystroke capture · persistence · injection · successful exfiltration</text>
+  <text class="vk-sub" x="10" y="950">Open question: a LuaJIT runtime shipped alongside a JavaScript argument</text>
+</svg>
