@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 730" class="flow" role="img"
+     aria-label="ScreenConnect abuse flow: document-viewer dropper, MSI staged from a Cloudflare R2 bucket, silent msiexec install, ScreenConnect client service, client roles, and self-hosted relay">
+  <title>ConnectWise ScreenConnect abuse flow (October 2026)</title>
+
+  <defs>
+    <marker id="cw-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .cw-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .cw-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .cw-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .cw-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .cw-sub    { fill: #8b8fa8; font-size: 11px; }
+    .cw-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .cw-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .cw-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#cw-arrow); }
+    .cw-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="cw-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="cw-sub" x="110" y="23">observed</text>
+  <rect class="cw-box-sus" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="cw-sub" x="300" y="23">not established</text>
+  <rect class="cw-box-hi" x="420" y="8" width="90" height="22" rx="3"/>
+  <text class="cw-sub" x="520" y="23">key pivot</text>
+
+  <!-- delivery -->
+  <text class="cw-stage" x="10" y="62">DELIVERY</text>
+  <rect class="cw-box" x="10" y="70" width="600" height="56" rx="3"/>
+  <text class="cw-lbl" x="26" y="94">DocViewer.exe · 160 KB</text>
+  <text class="cw-sub" x="26" y="112">document-viewer disguise · original lure not available</text>
+  <path class="cw-line" d="M 310 126 L 310 152"/>
+
+  <!-- staging -->
+  <text class="cw-stage" x="10" y="148">STAGING</text>
+  <rect class="cw-box" x="10" y="154" width="600" height="74" rx="3"/>
+  <text class="cw-lbl" x="26" y="178">NewJobRMM.msi &#8594; %LOCALAPPDATA%\Temp\rimaRMM\</text>
+  <text class="cw-sub" x="26" y="196">fetched from a Cloudflare R2 public bucket · ~15 MB written</text>
+  <text class="cw-sub" x="26" y="214">pub-a4c7e05db2eb470188a5d4dd6f97b936[.]r2[.]dev</text>
+  <path class="cw-line" d="M 310 228 L 310 256"/>
+
+  <!-- install -->
+  <text class="cw-stage" x="10" y="252">SILENT INSTALL</text>
+  <rect class="cw-box" x="10" y="258" width="600" height="56" rx="3"/>
+  <text class="cw-lbl" x="26" y="282">msiexec.exe /i NewJobRMM.msi /qn /norestart</text>
+  <text class="cw-sub" x="26" y="300">no UI · staged MSI deleted afterwards · install.log written</text>
+  <path class="cw-line" d="M 310 314 L 310 342"/>
+
+  <!-- service -->
+  <text class="cw-stage" x="10" y="338">SERVICE</text>
+  <rect class="cw-box" x="10" y="344" width="600" height="74" rx="3"/>
+  <text class="cw-lbl" x="26" y="368">services.exe &#8594; ScreenConnect.ClientService.exe</text>
+  <text class="cw-sub" x="26" y="386">service "ScreenConnect Client (3745b540fd2a042f)"</text>
+  <text class="cw-sus" x="26" y="406">START TYPE NOT CAPTURED · REBOOT PERSISTENCE UNVERIFIED</text>
+  <path class="cw-line" d="M 310 418 L 310 446"/>
+
+  <!-- client roles -->
+  <text class="cw-stage" x="10" y="442">CLIENT</text>
+  <rect class="cw-box-sus" x="10" y="448" width="600" height="60" rx="3"/>
+  <text class="cw-lbl" x="26" y="472">ScreenConnect.WindowsClient.exe RunRole User / System</text>
+  <text class="cw-sus" x="26" y="494">OPERATOR SESSION NOT CONFIRMED</text>
+  <path class="cw-line" d="M 310 508 L 310 536"/>
+
+  <!-- network -->
+  <text class="cw-stage" x="10" y="532">NETWORK</text>
+  <rect class="cw-box" x="10" y="538" width="600" height="74" rx="3"/>
+  <text class="cw-lbl" x="26" y="562">Self-hosted ScreenConnect relay</text>
+  <text class="cw-sub" x="26" y="580">135[.]136[.]132[.]243 · port 8041 · 7,747 bytes</text>
+  <text class="cw-sub" x="26" y="598">matches h= and p= in the service command line</text>
+
+  <!-- pivot -->
+  <rect class="cw-box-hi" x="10" y="628" width="600" height="92" rx="3"/>
+  <text class="cw-lbl" x="26" y="652">Server public-key thumbprint</text>
+  <text class="cw-sub" x="26" y="672">3745b540fd2a042f · install folder, service name, config path</text>
+  <text class="cw-sub" x="26" y="690">shared by every client bound to the same server</text>
+  <text class="cw-tag" x="26" y="710">STRONGEST PIVOT ACROSS INSTALLS</text>
+</svg>

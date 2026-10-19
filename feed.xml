@@ -7,6 +7,14 @@
   <updated>2026-10-19T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
   <entry>
+    <title>ConnectWise ScreenConnect</title>
+    <link href="https://dmain.co/families/connectwise-screenconnect/"/>
+    <id>https://dmain.co/families/connectwise-screenconnect/</id>
+    <updated>2026-10-19T00:00:00Z</updated>
+    <summary>Legitimate remote-support software deployed for unauthorized access. A document-viewer-named dropper silently installed a ScreenConnect client bound to a self-hosted server; earlier cases used cloud instances and ClickOnce installs.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
     <title>LX RAT</title>
     <link href="https://dmain.co/families/lx-rat/"/>
     <id>https://dmain.co/families/lx-rat/</id>
@@ -60,14 +68,6 @@
     <id>https://dmain.co/families/optitune/</id>
     <updated>2024-12-12T00:00:00Z</updated>
     <summary>Legitimate RMM product from Bravura Software, installed by attackers behind a fake &quot;Adobe OptiTune&quot; page and a French-language unpaid-invoice lure. Runs as a SYSTEM service with built-in scripting and remote-control components.</summary>
-    <category term="Abused RMM Software"/>
-  </entry>
-  <entry>
-    <title>ConnectWise ScreenConnect</title>
-    <link href="https://dmain.co/families/connectwise-screenconnect/"/>
-    <id>https://dmain.co/families/connectwise-screenconnect/</id>
-    <updated>2024-12-09T00:00:00Z</updated>
-    <summary>Legitimate remote-support software installed by attackers on cloud-hosted instances. Observed behind US Social Security statement lures, installing through ClickOnce and running as a SYSTEM service.</summary>
     <category term="Abused RMM Software"/>
   </entry>
   <entry>

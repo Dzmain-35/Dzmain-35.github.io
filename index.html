@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0f">
-<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="stylesheet" href="/assets/style.css?v=831a4679aa">
 <link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
 <link rel="canonical" href="https://dmain.co/">
 <meta property="og:title" content="Dylan Main — Senior Cybersecurity Leader">
@@ -190,6 +190,12 @@
     <p class="eyebrow">Research</p>
     <h2 class="section-title">Malware Family Library</h2>
     <div class="listing">
+      <a class="row" href="/families/connectwise-screenconnect/">
+        <div class="row-top">
+          <h3>ConnectWise ScreenConnect</h3>
+          <span class="conf conf-confirmed">Confirmed</span>
+        </div>
+<p class="muted small" style="margin:0.5rem 0 0">Legitimate remote-support software deployed for unauthorized access. A document-viewer-named dropper silently installed a ScreenConnect client bound to a self-hosted server; earlier cases used cloud instances and ClickOnce installs.</p>      </a>
       <a class="row" href="/families/lx-rat/">
         <div class="row-top">
           <h3>LX RAT</h3>
@@ -202,12 +208,6 @@
           <span class="conf conf-confirmed">Confirmed</span>
         </div>
 <p class="muted small" style="margin:0.5rem 0 0">Information stealer delivered by invoice-themed JavaScript inside a compressed archive, using a LuaJIT loader. Credential-recovery templates and the VIP Recovery banner were recovered from process memory.</p>      </a>
-      <a class="row" href="/families/vidar-stealer/">
-        <div class="row-top">
-          <h3>Vidar Stealer</h3>
-          <span class="conf conf-confirmed">Confirmed</span>
-        </div>
-<p class="muted small" style="margin:0.5rem 0 0">Long-running malware-as-a-service stealer that resolves its C2 through Telegram channels and Steam profiles. Observed injecting into BitLockerToGo.exe after a password-protected archive lure; one 2023 chain also dropped XMRig.</p>      </a>
     </div>
     <p style="margin-top:1.5rem"><a href="/families/">All 18 families &rarr;</a></p>
   </div>
