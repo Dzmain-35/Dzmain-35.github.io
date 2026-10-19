@@ -19,10 +19,20 @@ hashes:
     sha256: ee9471bbec961f8548f0a9ec78d5f28db0b0e9f19ec3d18396dddcede0ba54eb
     md5: 3e0fbcb107e3043c13750c86115d01f5
     size: 1605068
-# Still to add: staged .exe payload, .store companion file, dropped .dll
+  - role: Staged payload
+    ext: .exe
+    sha256: ea048c2811dcf63e5f5a3285d32884233c8abfbb02d585a4105e070700291cbf
+    md5: 4ecb1ff364e28d61719744faf47f7657
+    size: 367264
+  - role: Companion data file
+    ext: .store
+    sha256: 9c9930905af51367424bad9ca66d927241ab951f376b8db10eab3fc77b36acef
+    md5: 05cd0900ff05a8a2d1a82f9dab84d1a4
+    size: 334065
+# Still to add: dropped .dll
 
 # draft: true        # uncomment to keep an entry out of the published build
-# yara: [lx_rat_strings]
+yara: [mal_lx_rat]
 ---
 
 ## Overview
