@@ -18,7 +18,7 @@ linkedin: https://www.linkedin.com/in/dylan-main-5b1000116/
 # Formspree endpoint (https://formspree.io - create a form, paste its URL here).
 # While this is empty the contact form falls back to opening the visitor's
 # mail client, which fails silently for anyone on webmail.
-form_endpoint: ""
+form_endpoint: "https://formspree.io/f/xppqelbg"
 
 
 stats:

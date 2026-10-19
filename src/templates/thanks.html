@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Message sent — {{ site.name }}{% endblock %}
+{% block description %}Your message has been sent.{% endblock %}
+
+{% block body %}
+<section style="padding:7rem 0">
+  <div class="wrap read">
+    <p class="eyebrow">Contact</p>
+    <h1 class="section-title" style="margin-bottom:1rem">Message sent</h1>
+    <p class="muted">
+      Thanks — it's landed in my inbox and I'll get back to you. If it's urgent,
+      you can also reach me directly at
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+    </p>
+    <div class="cta-row">
+      <a class="btn solid" href="/">Back to home</a>
+      <a class="btn ghost" href="/families/">Malware family library</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

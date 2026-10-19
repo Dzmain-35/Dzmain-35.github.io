@@ -40,6 +40,7 @@ OUT_INDEX = ROOT / "index.html"
 OUT_FAMILIES = ROOT / "families"
 OUT_RULES = ROOT / "rules"
 OUT_ASSETS = ROOT / "assets"
+OUT_THANKS = ROOT / "thanks"
 
 MD_EXTENSIONS = ["tables", "fenced_code", "attr_list", "sane_lists", "toc"]
 
@@ -383,6 +384,13 @@ def build() -> None:
             write(OUT_RULES / rule.slug / "index.html", tpl.render(rule=rule, page_url=rule.url, **ctx))
     prune(OUT_RULES, {r.slug for r in rules})
 
+    if site.get("form_endpoint"):
+        write(OUT_THANKS / "index.html",
+              env.get_template("thanks.html").render(page_url="/thanks/", **ctx))
+    elif OUT_THANKS.is_dir():
+        shutil.rmtree(OUT_THANKS)
+        print("  removed thanks/ (no form endpoint)")
+
     if families:
         write(ROOT / "feed.xml", render_feed(site, families))
     write(ROOT / "sitemap.xml", render_sitemap(site, families, rules))
@@ -407,7 +415,7 @@ def build() -> None:
 
 
 def clean() -> None:
-    for p in (OUT_FAMILIES, OUT_RULES, OUT_ASSETS):
+    for p in (OUT_FAMILIES, OUT_RULES, OUT_ASSETS, OUT_THANKS):
         if p.is_dir():
             shutil.rmtree(p)
             print(f"  removed {p.relative_to(ROOT)}/")

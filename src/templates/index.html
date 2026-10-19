@@ -167,6 +167,11 @@
             <label class="f" for="cm">Message</label>
             <textarea class="f" id="cm" name="message" rows="4" required placeholder="What's on your mind?"></textarea>
             <input type="hidden" name="_subject" value="Portfolio contact — {{ site.name }}">
+            {# Return the visitor to our own page rather than Formspree's #}
+            <input type="hidden" name="_next" value="{{ site.url }}/thanks/">
+            {# Honeypot: bots fill hidden fields, people don't #}
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                   aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
             <button class="btn solid" type="submit">Send Message</button>
           </form>
           {% else %}
