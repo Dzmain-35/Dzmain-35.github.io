@@ -40,7 +40,7 @@
         {% endif %}
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
           {% if f.meta.get('platform') %}{{ f.meta.get('platform') }}{% endif %}
-          {% if f.analysis_date %} &middot; analyzed {{ f.analysis_date }}{% endif %}
+          {% if f.analysis_date %} &middot; last analyzed {{ f.analysis_date }}{% endif %}
         </p>
         <p class="hit mono small" hidden></p>
       </a>
