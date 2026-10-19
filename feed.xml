@@ -14,4 +14,12 @@
     <summary>Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.</summary>
     <category term="Remote Access Trojan (RAT)"/>
   </entry>
+  <entry>
+    <title>VIP Keylogger</title>
+    <link href="https://dmain.co/families/vip-keylogger/"/>
+    <id>https://dmain.co/families/vip-keylogger/</id>
+    <updated>2026-10-19T00:00:00Z</updated>
+    <summary>Information stealer delivered by invoice-themed JavaScript, staging an executable alongside a LuaJIT-named runtime DLL and an extensionless companion file. Observed host profiling and Telegram API communication.</summary>
+    <category term="Keylogger / Information Stealer"/>
+  </entry>
 </feed>

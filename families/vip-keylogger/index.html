@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP Keylogger — Dylan Main</title>
+<meta name="description" content="Information stealer delivered by invoice-themed JavaScript, staging an executable alongside a LuaJIT-named runtime DLL and an extensionless companion file. Observed host profiling and Telegram API communication.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/vip-keylogger/">
+<meta property="og:title" content="VIP Keylogger — Dylan Main">
+<meta property="og:description" content="Information stealer delivered by invoice-themed JavaScript, staging an executable alongside a LuaJIT-named runtime DLL and an extensionless companion file. Observed host profiling and Telegram API communication.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/vip-keylogger/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">VIP Keylogger</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>VIPKeylogger, VIPKeyLogger</dd></div>
+        <div><dt>Category</dt><dd>Keylogger / Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2026-10-19</dd></div>
+      </dl>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Invoice-themed entry point</span>
+<code class="sample-ext">.js</code><span class="sample-size">5,089,149 bytes (4.85 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>6cda358178412199443d7745310347f928d81a0a7c22c126e6777b5dcdb205a6</code></dd>
+            <dt>MD5</dt><dd><code>bf820dc54141c1cbd588c4f0f1a7be6d</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Staged executable (suspected launcher)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">31,800 bytes (31.05 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>f5163ecb12e440d916b028faa34758a971f2396f12118ca0b40bdaead1108767</code></dd>
+            <dt>MD5</dt><dd><code>879da6ceee140f0900519b58ba2b135d</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">LuaJIT-named runtime component</span>
+<code class="sample-ext">.dll</code><span class="sample-size">452,152 bytes (441.55 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>6b53c5c6890c47de35244d5fba9c33501caa9e4fe2590699ef343d272064f710</code></dd>
+            <dt>MD5</dt><dd><code>82b9edd1c7e4411b10eb84b4a5b79b53</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>VIP Keylogger is an information-stealing family associated with keystroke capture,
+credential theft, clipboard collection, screenshots, and host profiling. Public
+reporting documents Telegram-based exfiltration alongside other delivery and
+communication mechanisms. These are family capabilities; their execution must be
+established separately for each sample.</p>
+<p>This sample used an invoice-themed JavaScript file to stage an executable, an
+extensionless companion file, and runtime DLLs in the user's Documents directory.
+The executable launched with the companion file as its argument. Subsequent traffic
+included public-IP discovery, geolocation lookup, and Telegram API communication.</p>
+<p>The combination of a <code>libluajit.dll</code> component and the companion-file argument
+supports a <strong>LuaJIT-based loader hypothesis</strong>. It does not establish that VIP
+Keylogger itself is written in Lua, or that DLL sideloading occurred.</p>
+<blockquote>
+<p>Staged filenames in this infection were operator-chosen and randomized, so they
+are referenced below by extension and role. The two library-named DLLs are kept
+by name, since those names are themselves the hunting signal rather than
+per-build noise.</p>
+</blockquote>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial execution</td>
+<td><code>cscript //Nologo</code> executed an invoice-themed <code>.js</code> file from the analysis case directory.</td>
+</tr>
+<tr>
+<td>Analysis launch context</td>
+<td>The process ancestry included the analysis harness itself and should not be attributed to the malware without further evidence.</td>
+</tr>
+<tr>
+<td>Shell activity</td>
+<td><code>cmd.exe</code> and console-host processes appeared; the available events do not establish every parent-child relationship.</td>
+</tr>
+<tr>
+<td>File staging</td>
+<td>Four components were created under <code>%USERPROFILE%\Documents\</code>.</td>
+</tr>
+<tr>
+<td>Continued execution</td>
+<td>The staged <code>.exe</code> remained running, with the extensionless companion file supplied as its sole argument.</td>
+</tr>
+<tr>
+<td>Host profiling</td>
+<td>DNS lookups and connections involved public-IP and geolocation services.</td>
+</tr>
+<tr>
+<td>Telegram communication</td>
+<td>A connection to the Telegram API was recorded over port 443.</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>No persistence mechanism is demonstrated in the available events.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notable naming relationship:</strong> the staged executable's basename is the exact
+reverse of the companion file's basename — both 16-character uppercase strings.
+The relationship is the useful observation, not the literal strings, which differ
+per build. It is not yet validated as a family-wide pattern.</p>
+<h2 id="host-artifacts">Host Artifacts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Type</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case directory</td>
+<td><code>.js</code></td>
+<td>Invoice-themed entry point</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\Documents\</code></td>
+<td><code>.exe</code></td>
+<td>Running executable; suspected launcher / runtime host</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\Documents\</code></td>
+<td>extensionless</td>
+<td>Input passed to the executable; inspect for script, bytecode, or encoded payload</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\Documents\</code></td>
+<td><code>libluajit.dll</code></td>
+<td>LuaJIT-named runtime component; verify exports, metadata, and actual loading</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\Documents\</code></td>
+<td><code>vcruntime140.dll</code></td>
+<td>Visual C++ runtime-named dependency; the filename alone does not establish authenticity</td>
+</tr>
+<tr>
+<td>Case directory</td>
+<td><code>:Zone.Identifier</code></td>
+<td>Alternate data stream on the <code>.js</code>; its three recorded written bytes do not establish meaningful zone content</td>
+</tr>
+</tbody>
+</table></div>
+<p>An executable in Documents alongside a runtime DLL and an extensionless input is a
+stronger hunting combination than any one filename.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Observed destination</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>checkip[.]dyndns[.]org</td>
+<td>193.122.130[.]0:80</td>
+<td>Public-IP discovery; 4,374 bytes recorded</td>
+</tr>
+<tr>
+<td>reallyfreegeoip[.]org</td>
+<td>172.67.177[.]134:443</td>
+<td>Geolocation lookup; nine connections/events and 78,582 bytes recorded</td>
+</tr>
+<tr>
+<td>api[.]telegram[.]org</td>
+<td>149.154.166[.]110:443</td>
+<td>Telegram API communication; 5,677 bytes recorded</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>These are not dedicated attacker infrastructure.</strong> All three are legitimate
+public services, and blocking or alerting on them directly will generate false
+positives. Telegram contact is consistent with an exfiltration channel, but the
+available events do not expose a bot token, chat ID, API method, or transmitted
+content — successful data theft cannot be established from a byte count alone.</p>
+<p>Splunk documents VIP Keylogger querying both the public-IP and geolocation services
+above for host/network profiling. The current telemetry establishes the domains, but
+does not show the specific geolocation URL path that reporting describes.</p>
+<h2 id="anti-analysis-assessment">Anti-Analysis Assessment</h2>
+<p>The reported probes require context before being classified as evasion:</p>
+<ul>
+<li><strong><code>PreferExternalManifest</code> and <code>AssemblyStorageRoots</code></strong> — missing SideBySide
+  registry values alone do not demonstrate anti-analysis.</li>
+<li><strong>Wireshark and Fiddler directories</strong> — the queried basename was the sample's own
+  executable, not <code>Wireshark.exe</code> or <code>Fiddler.exe</code>. This can reflect ordinary
+  executable-search behavior, including PATH traversal. Inspect the originating API,
+  PATH, and surrounding events before labeling these as tool detection.</li>
+<li><strong><code>RASAPI32</code> / <code>RASMANCS</code> tracing keys</strong> — these writes do not independently
+  establish persistence, security-control tampering, or C2.</li>
+<li><strong>DNS "INVALID PARAMETER" labels</strong> — returned addresses and observed connections
+  mean the label should not be treated as proof that resolution failed.</li>
+</ul>
+<h2 id="additional-hunting-leads">Additional Hunting Leads</h2>
+<p>Published VIP Keylogger analysis identifies these follow-up targets, <strong>none of which
+were demonstrated in this sample's events</strong>:</p>
+<ul>
+<li>A <code>VIPREcovery</code> directory under Documents containing screenshot output</li>
+<li>The geolocation service's XML endpoint path</li>
+<li>Browser-data theft, Outlook credential access, Discord-token theft, clipboard
+  manipulation, and Wi-Fi credential collection</li>
+</ul>
+<p>For this case, prioritize:</p>
+<ol>
+<li>Inspecting the extensionless companion file, and confirming whether the running
+   process actually loads the adjacent <code>libluajit.dll</code>.</li>
+<li>Recovering the final payload and configuration from the staged files or process
+   memory.</li>
+<li>Correlating Telegram requests with collected data and the originating process.</li>
+<li>Hunting for JavaScript execution followed by Documents-directory staging, runtime
+   loading, and the same profiling-service sequence.</li>
+</ol>
+<p>The LuaJIT delivery mechanism and the shared Telegram endpoint should remain separate
+from family attribution. Neither establishes a relationship to another RAT or logger.</p>
+<h2 id="assessment">Assessment</h2>
+<p>This sample demonstrates invoice-themed JavaScript execution, suspected LuaJIT-based
+staging, host and network profiling, and Telegram API communication. Keylogging,
+credential collection, persistence, injection, and successful exfiltration remain
+unverified in the available telemetry — the family attribution is analyst-assessed
+rather than established by recovered family strings.</p>
+<p>Note also that recorded <strong>bytes written</strong> differ from the final file sizes above.
+Write totals may include repeated or overlapping writes and should not be read as
+file growth or substituted for final file-size metadata.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.splunk.com/en_us/blog/security/behind-the-code-layered-defense-evasion-vip-keylogger.html">Splunk — Behind the Code: The Layered Defense-Evasion of VIP Keylogger</a></li>
+<li><a href="https://www.forcepoint.com/blog/x-labs/vipkeylogger-infostealer-malware">Forcepoint — VIPKeyLogger Infostealer in the Wild</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
