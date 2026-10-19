@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python RAT Loader — Dylan Main</title>
+<meta name="description" content="Python-based loader that pulls a bundled interpreter and encrypted RAT payloads from WebDAV shares behind TryCloudflare tunnels. One kit carried DCRat, XWorm and VenomRAT, injected into explorer.exe via Early Bird APC.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/python-rat-loader/">
+<meta property="og:title" content="Python RAT Loader — Dylan Main">
+<meta property="og:description" content="Python-based loader that pulls a bundled interpreter and encrypted RAT payloads from WebDAV shares behind TryCloudflare tunnels. One kit carried DCRat, XWorm and VenomRAT, injected into explorer.exe via Early Bird APC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/python-rat-loader/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Python RAT Loader</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>PythonRatLoader</dd></div>
+        <div><dt>Category</dt><dd>Loader</dd></div>
+        <div><dt>Platform</dt><dd>Windows / Python</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-11-27</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 900" class="flow" role="img"
+     aria-label="Python RAT Loader execution flow: lure, Dropbox archive, internet shortcut, two TryCloudflare-hosted WebDAV stages, portable Python payload kit, Early Bird APC injection, and RAT C2">
+  <title>Python RAT Loader execution flow</title>
+
+  <defs>
+    <marker id="pl-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pl-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .pl-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .pl-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .pl-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .pl-sub    { fill: #8b8fa8; font-size: 11px; }
+    .pl-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .pl-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .pl-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#pl-arrow); }
+    .pl-join   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .pl-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="pl-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="pl-sub" x="110" y="23">observed</text>
+  <rect class="pl-box-hi" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="pl-sub" x="300" y="23">identifies payload</text>
+
+  <!-- delivery -->
+  <text class="pl-stage" x="10" y="62">DELIVERY</text>
+  <rect class="pl-box" x="10" y="70" width="600" height="56" rx="3"/>
+  <text class="pl-lbl" x="26" y="94">Payment-receipt lure &#8594; .zip from Dropbox</text>
+  <text class="pl-sub" x="26" y="112">archive holds a single .url internet shortcut</text>
+  <path class="pl-line" d="M 310 126 L 310 152"/>
+
+  <!-- stage 1 -->
+  <text class="pl-stage" x="10" y="148">STAGE 1 · WEBDAV</text>
+  <rect class="pl-box" x="10" y="154" width="600" height="74" rx="3"/>
+  <text class="pl-lbl" x="26" y="178">.url target: file:// path to a WebDAV share</text>
+  <text class="pl-sub" x="26" y="196">broadcast-enquiry-pro-hanging[.]trycloudflare[.]com</text>
+  <text class="pl-sub" x="26" y="214">serves .js + .bat · WsgiDAV 4.3.3</text>
+  <path class="pl-line" d="M 310 228 L 310 256"/>
+
+  <!-- stage 2 -->
+  <text class="pl-stage" x="10" y="252">STAGE 2 · WEBDAV</text>
+  <rect class="pl-box" x="10" y="258" width="600" height="74" rx="3"/>
+  <text class="pl-lbl" x="26" y="282">.bat fetches payload kit from a second tunnel</text>
+  <text class="pl-sub" x="26" y="300">des-ip-catering-viewing[.]trycloudflare[.]com</text>
+  <text class="pl-sub" x="26" y="318">.zip · ~42 MB</text>
+  <path class="pl-line" d="M 310 332 L 310 360"/>
+
+  <!-- payload kit -->
+  <text class="pl-stage" x="10" y="356">PAYLOAD KIT</text>
+  <rect class="pl-box" x="10" y="362" width="600" height="56" rx="3"/>
+  <text class="pl-lbl" x="26" y="386">Portable Python 3.12 + load.py + loader .bin</text>
+  <text class="pl-sub" x="26" y="404">three encrypted payload .bin files</text>
+
+  <!-- fan out to payloads -->
+  <path class="pl-line" d="M 110 418 L 110 456"/>
+  <path class="pl-line" d="M 310 418 L 310 456"/>
+  <path class="pl-line" d="M 510 418 L 510 456"/>
+
+  <rect class="pl-box-hi" x="10" y="458" width="190" height="56" rx="3"/>
+  <text class="pl-lbl" x="26" y="482">.bin &#8594; DCRat</text>
+  <text class="pl-tag" x="26" y="502">DCRAT BANNER</text>
+
+  <rect class="pl-box-hi" x="215" y="458" width="190" height="56" rx="3"/>
+  <text class="pl-lbl" x="231" y="482">.bin &#8594; XWorm</text>
+  <text class="pl-tag" x="231" y="502">XWORM BANNER</text>
+
+  <rect class="pl-box-hi" x="420" y="458" width="190" height="56" rx="3"/>
+  <text class="pl-lbl" x="436" y="482">.bin &#8594; VenomRAT</text>
+  <text class="pl-tag" x="436" y="502">VENOMRAT BANNER</text>
+
+  <path class="pl-join" d="M 110 514 L 110 530 L 310 530"/>
+  <path class="pl-line" d="M 310 514 L 310 552"/>
+  <path class="pl-join" d="M 510 514 L 510 530 L 310 530"/>
+
+  <!-- injection -->
+  <text class="pl-stage" x="10" y="548">INJECTION</text>
+  <rect class="pl-box" x="10" y="554" width="600" height="74" rx="3"/>
+  <text class="pl-lbl" x="26" y="578">python.exe &#8594; sacrificial explorer.exe</text>
+  <text class="pl-sub" x="26" y="596">parent process spoofed · Early Bird APC injection</text>
+  <text class="pl-sub" x="26" y="614">reported by the loader's own console output</text>
+  <path class="pl-line" d="M 310 628 L 310 656"/>
+
+  <!-- payload host -->
+  <text class="pl-stage" x="10" y="652">PAYLOAD HOST</text>
+  <rect class="pl-box" x="10" y="658" width="600" height="56" rx="3"/>
+  <text class="pl-lbl" x="26" y="682">RAT runs inside the injected explorer.exe</text>
+  <text class="pl-sub" x="26" y="700">notepad.exe is also used as a host</text>
+  <path class="pl-line" d="M 310 714 L 310 742"/>
+
+  <!-- network -->
+  <text class="pl-stage" x="10" y="738">NETWORK</text>
+  <rect class="pl-box" x="10" y="744" width="600" height="56" rx="3"/>
+  <text class="pl-lbl" x="26" y="768">VenomRAT C2</text>
+  <text class="pl-sub" x="26" y="786">111[.]90[.]143[.]248 · port 3232</text>
+
+  <!-- identification -->
+  <rect class="pl-box-hi" x="10" y="816" width="600" height="74" rx="3"/>
+  <text class="pl-lbl" x="26" y="840">Identification strings</text>
+  <text class="pl-sub" x="26" y="860">VenomRAT Server1 · VenomRAT By qwqdanchun1</text>
+  <text class="pl-tag" x="26" y="880">CONFIRMS PAYLOAD FAMILY</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>This loader delivers commodity .NET RATs (XWorm, VenomRAT, AsyncRAT, DCRat) using
+a chain built almost entirely from legitimate infrastructure. A Windows internet
+shortcut (<code>.url</code>) opens a remote folder over <strong>WebDAV</strong>. The WebDAV server sits
+behind a free <strong>TryCloudflare</strong> tunnel, so the attacker needs no registered domain
+and no exposed server. The second stage downloads a complete, portable Python
+distribution with a small loader script and several encrypted <code>.bin</code> payloads.
+Each payload is decrypted in memory and injected into a Windows process.</p>
+<p>Because the interpreter is shipped with the payload, the chain works on hosts with
+no Python installed, and the Python process tree is the main host-side signal.</p>
+<p>This entry records a single triage from November 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>German-language payment-receipt email ("thank you for your payment") with a download link.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A <code>.zip</code> from a Dropbox user-content URL, containing a single <code>.url</code> internet shortcut named like an invoice reference.</td>
+</tr>
+<tr>
+<td>Stage 1</td>
+<td>The shortcut's target is a <code>file://</code> path to a WebDAV share. Opening it lists a <code>.js</code> and a <code>.bat</code>.</td>
+</tr>
+<tr>
+<td>Stage 2</td>
+<td>The batch file fetches a ~42 MB <code>.zip</code> from a <strong>second</strong> WebDAV share on a different tunnel.</td>
+</tr>
+<tr>
+<td>Payload kit</td>
+<td>The archive unpacks to a portable Python 3.12 install, a small <code>load.py</code>, a loader <code>.bin</code>, and three encrypted payload <code>.bin</code> files.</td>
+</tr>
+<tr>
+<td>Injection</td>
+<td>The loader's own console output reported launching a sacrificial <code>explorer.exe</code> with a <strong>spoofed parent process</strong>, then injecting shellcode via an <strong>Early Bird APC queue</strong>.</td>
+</tr>
+<tr>
+<td>Payloads</td>
+<td>One <code>.bin</code> each for <strong>DCRat</strong>, <strong>XWorm</strong> and <strong>VenomRAT</strong>; the RAT ran inside the injected <code>explorer.exe</code> (<code>notepad.exe</code> is also used).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Getting at the share.</strong> The <code>.url</code> target uses the Windows UNC form for
+WebDAV-over-HTTPS (<code>\\host@SSL\DavWWWRoot\...</code>). Dropping the <code>@SSL</code> suffix and
+browsing to the host over HTTP shows the directory listing directly, which is
+the quickest way to pull the next stage during triage.</p>
+<p>Both WebDAV listings identified the server software as <strong>WsgiDAV 4.3.3</strong>, an
+open-source Python WebDAV server. An open WsgiDAV listing reached through a
+<code>trycloudflare.com</code> subdomain is a strong hunting pivot.</p>
+<h2 id="payload-identification">Payload Identification</h2>
+<p>Strings recovered from the running payloads:</p>
+<ul>
+<li><code>VenomRAT Server1</code></li>
+<li><code>VenomRAT By qwqdanchun1</code>: VenomRAT's DcRat/AsyncRAT lineage shows in the shared
+  author handle</li>
+<li>XWorm and DCRat identified from their own banners (see the <a href="/families/dcrat/">DCRat</a>
+  entry for its strings)</li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>broadcast-enquiry-pro-hanging[.]trycloudflare[.]com</td>
+<td>Stage 1 WebDAV share (<code>.js</code> and <code>.bat</code>)</td>
+</tr>
+<tr>
+<td>des-ip-catering-viewing[.]trycloudflare[.]com</td>
+<td>Stage 2 WebDAV share (payload <code>.zip</code> files)</td>
+</tr>
+<tr>
+<td>111[.]90[.]143[.]248:3232</td>
+<td>VenomRAT C2, recovered from strings</td>
+</tr>
+<tr>
+<td>dl[.]dropboxusercontent[.]com</td>
+<td>Initial archive host; a legitimate service, not an indicator on its own</td>
+</tr>
+</tbody>
+</table></div>
+<p>TryCloudflare subdomains are random, short-lived and free. The parent domain is
+used legitimately, so hunt on <strong>WebDAV access to <code>trycloudflare.com</code> from a <code>.url</code>
+or Explorer context</strong>, not on the domain.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The chain matches public reporting on Python-based loaders that deliver AsyncRAT-family
+payloads through TryCloudflare-hosted WebDAV. The loader's console output, which
+announces parent spoofing and Early Bird APC injection, is unusually candid. It
+makes the injection technique an observed fact, not an inference.</p>
+<p>Useful detections, roughly in order of durability:</p>
+<ol>
+<li><code>.url</code> files whose target is a remote <code>file://</code> or <code>@SSL\DavWWWRoot</code> path</li>
+<li>WebDAV client traffic (the <code>DavWWWRoot</code> path, WebClient service activity) to
+   tunnel providers</li>
+<li>A portable <code>python.exe</code> launched from a user-writable folder, spawning
+   <code>explorer.exe</code> or <code>notepad.exe</code></li>
+<li>Directory listings served by WsgiDAV through tunnel subdomains</li>
+</ol>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.forcepoint.com/blog/x-labs/asyncrat-reloaded-python-trycloudflare-malware">Forcepoint — AsyncRAT Reloaded: Using Python and TryCloudflare for Malware Delivery</a></li>
+<li><a href="https://github.com/mar10/wsgidav">WsgiDAV project</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

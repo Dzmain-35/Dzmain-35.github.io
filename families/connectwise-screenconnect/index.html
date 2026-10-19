@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConnectWise ScreenConnect — Dylan Main</title>
+<meta name="description" content="Legitimate remote-support software installed by attackers on cloud-hosted instances. Observed behind US Social Security statement lures, installing through ClickOnce and running as a SYSTEM service.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/connectwise-screenconnect/">
+<meta property="og:title" content="ConnectWise ScreenConnect — Dylan Main">
+<meta property="og:description" content="Legitimate remote-support software installed by attackers on cloud-hosted instances. Observed behind US Social Security statement lures, installing through ClickOnce and running as a SYSTEM service.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/connectwise-screenconnect/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">ConnectWise ScreenConnect</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>ScreenConnect, ConnectWise Control, ConnectWise RAT</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-09</dd></div>
+      </dl>
+
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Reference sample (VirusTotal)</span>
+          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>cbef0ba226ab9524cac6cc0bb740f325324c9f6724ab9567bbe6ea223353e5fe</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p><strong>ScreenConnect is legitimate commercial software</strong> from ConnectWise. MITRE
+tracks its abuse as S0591. Threat actors have used it since at least 2016 for
+initial access, hands-on-keyboard intrusion and refund or tech-support scams. The
+usual pattern: register a trial or cloud instance, generate a client installer bound
+to it, and deliver that installer by phishing.</p>
+<p>The client binaries are signed and genuine. The malicious part is the <strong>instance</strong>
+the client connects to.</p>
+<p>This entry collects triage notes from December 2022 to December 2024. The
+indicators are historical.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Email impersonating the US Social Security Administration ("your updated statement is available") with a "view your statement" link.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>An executable named like a Windows Update package.</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>The executable invoked <strong><code>dfsvc.exe</code></strong>, the .NET ClickOnce service, which downloaded and installed the ScreenConnect client.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td><code>ScreenConnect.ClientService.exe</code> ran as a SYSTEM service, spawning <code>ScreenConnect.WindowsClient.exe</code> instances.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The client held a connection to the instance relay.</td>
+</tr>
+</tbody>
+</table></div>
+<p>ClickOnce installation is worth noting: <code>dfsvc.exe</code> fetching an application from
+the internet, not an MSI or setup executable, is how ScreenConnect's own
+"ClientSetup" links work, and it slips past controls that only watch for MSI installs.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>ScreenConnect</code>, <code>ScreenConnect.Core</code>, <code>ScreenConnect.Client</code>,
+  <code>ScreenConnect.ClientService</code>, <code>ScreenConnect Service</code></li>
+<li><code>screenconnect.client.dll</code>, <code>screenconnect.clientservice.dll</code>, <code>ScreenConnect.Core.dll</code></li>
+<li><code>ConnectWiseControl</code>, <code>ConnectWise, LLC</code>: also present in <code>Documents\ConnectWiseControl\</code>
+  paths created by the client</li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<p><strong>Instance identifiers are the useful indicators.</strong> Each <code>instance-&lt;id&gt;-relay</code>
+hostname identifies one ScreenConnect cloud tenant. Reporting it to ConnectWise is
+how to get it shut down.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Date</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>instance-j2wu1g-relay[.]screenconnect[.]com</td>
+<td>2022-12 · 2023-01</td>
+<td>Attacker instance relay</td>
+</tr>
+<tr>
+<td>instance-h0n6ir-relay[.]screenconnect[.]com</td>
+<td>2023-04</td>
+<td>Attacker instance relay</td>
+</tr>
+<tr>
+<td>instance-v3meop-relay[.]screenconnect[.]com</td>
+<td>2023-04</td>
+<td>Attacker instance relay</td>
+</tr>
+<tr>
+<td>hxxps[://]life-span[.]screenconnect[.]com/Bin/Cancellation-form[.]ClientSetup[.]exe?e=Access&amp;y=Guest</td>
+<td>2024-05</td>
+<td>Installer link on an attacker-named instance</td>
+</tr>
+<tr>
+<td>104[.]168[.]134[.]232</td>
+<td>2024-12</td>
+<td>Relay connection from the installed client</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Shared hosting. Do not treat these as attacker-owned:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>145[.]40[.]105[.]152 · 136[.]144[.]57[.]184 · 147[.]28[.]129[.]8 · 147[.]75[.]84[.]236</td>
+<td>Addresses resolving ScreenConnect cloud relays; shared by many legitimate tenants</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>The software is genuine, and its abuse is about who controls the instance. In
+environments that do not use ScreenConnect, any <code>ScreenConnect.ClientService</code> install
+is worth investigating. Where it is used, compare the instance ID against the
+organization's own.</p>
+<p>Hunting leads:</p>
+<ol>
+<li><code>dfsvc.exe</code> installing applications shortly after a browser download</li>
+<li>New <code>ScreenConnect Client (&lt;id&gt;)</code> services, where the ID does not match a
+   sanctioned instance</li>
+<li>Executables named as Windows updates that are not signed by Microsoft</li>
+</ol>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://attack.mitre.org/software/S0591/">MITRE ATT&amp;CK — ConnectWise (S0591)</a></li>
+<li><a href="https://threats.kaspersky.com/en/threat/RemoteAdmin.Win32.ConnectWise/">Kaspersky — RemoteAdmin.Win32.ConnectWise</a></li>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a">CISA — Protecting Against Malicious Use of Remote Monitoring and Management Software (AA23-025A)</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

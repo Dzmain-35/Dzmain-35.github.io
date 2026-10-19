@@ -14,7 +14,6 @@ hashes:
   - role: Sample from triage notes (role not recorded; likely the MSI)
     sha256: 764dd7bd12467b9da5f0dc8eef020376d4cd8b3a0cfc2c42d2902453ebdd1c1b
 
-draft: true
 ---
 
 ## Overview

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gooxion — Dylan Main</title>
+<meta name="description" content="Chinese remote-desktop management software delivered by a Chinese tax-audit phishing lure. Installs into a non-standard folder under C:\Windows, ships a kernel driver, and runs as SYSTEM.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/gooxion/">
+<meta property="og:title" content="Gooxion — Dylan Main">
+<meta property="og:description" content="Chinese remote-desktop management software delivered by a Chinese tax-audit phishing lure. Installs into a non-standard folder under C:\Windows, ships a kernel driver, and runs as SYSTEM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/gooxion/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Gooxion</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Gooxion RAT</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-13</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Gooxion presents itself as commercial remote-desktop and endpoint-management
+software from a Chinese vendor (<code>gooxion[.]com</code>). No public security reporting on its
+abuse was found, so this entry rests only on the triage observations below.</p>
+<p>Chinese-language tax-authority lures that deliver remote-control tools are a
+well-worn pattern in campaigns aimed at Chinese-speaking organizations. This sample
+fits that pattern, but no attribution is made here.</p>
+<p>This entry records a single triage from December 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>A Chinese-language image styled as a State Taxation Administration "tax inspection notice", directing the recipient to download "tax materials" from a link before a deadline.</td>
+</tr>
+<tr>
+<td>Evasion advice</td>
+<td>The lure tells recipients to <strong>disable antivirus</strong> first, claiming security software may block the "client".</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>The link served <code>client_setup_&lt;number&gt;_.exe</code>. The numeric component may identify the enrolling account and is worth recording.</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>The installer placed the Gooxion components under a non-standard folder beneath <code>C:\Windows\</code>.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td><code>poda32.exe</code> started <code>poda64.exe</code>, both running as SYSTEM.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The processes connected out to raw IPs and awaited commands.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An instruction to turn off antivirus is a strong sign of malicious intent in its
+own right. A legitimate deployment has no reason to include it.</p>
+<h2 id="host-artifacts">Host Artifacts</h2>
+<p>Components observed in the install folder:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>poda32.exe</code>, <code>poda64.exe</code></td>
+<td>Main agent processes</td>
+</tr>
+<tr>
+<td><code>pobus64.exe</code></td>
+<td>Agent component</td>
+</tr>
+<tr>
+<td><code>patch32.dll</code>, <code>patch64.dll</code>, <code>odipus64.dll</code></td>
+<td>Agent libraries</td>
+</tr>
+<tr>
+<td><code>podumper32.dll</code>, <code>podumper64.dll</code></td>
+<td>Dump / diagnostics libraries</td>
+</tr>
+<tr>
+<td><code>poflt64.sys</code></td>
+<td><strong>Kernel driver</strong> (name read from a screenshot; <code>l</code>/<code>I</code> ambiguous)</td>
+</tr>
+<tr>
+<td><code>assists.exe</code>, <code>assisths.exe</code></td>
+<td>Additional executables referenced in strings</td>
+</tr>
+</tbody>
+</table></div>
+<p>A kernel driver bundled with a remote-management client gives the operator a far
+deeper foothold than typical RMM abuse. The driver was not analysed, and its
+function (filtering, protection, input capture) is unknown.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>Gooxion</code></li>
+<li><code>@gooxion.com</code></li>
+<li><code>poda32</code>, <code>pobus64.exe</code>, <code>assists.exe</code>, <code>assisths.exe</code></li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxxps[://]kkfpomm[.]cn/</td>
+<td>Download page named in the lure</td>
+</tr>
+<tr>
+<td>125[.]64[.]108[.]3</td>
+<td>Outbound connection from the agent</td>
+</tr>
+<tr>
+<td>69[.]176[.]89[.]135</td>
+<td>Outbound connection from the agent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whether these addresses belong to the vendor's service or to attacker-run
+infrastructure was not established.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The software is identified by its own strings and file set. The lure's
+impersonation of a tax authority and its instruction to disable antivirus mark this
+deployment as malicious, whatever the product's legitimate uses. The bundled kernel
+driver is the main open question.</p>
+<h2 id="references">References</h2>
+<p>No public analysis of Gooxion abuse was found at the time of writing.</p>
+<ul>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a">CISA — Protecting Against Malicious Use of Remote Monitoring and Management Software (AA23-025A)</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

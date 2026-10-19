@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blank Grabber — Dylan Main</title>
+<meta name="description" content="Open-source Python information stealer. Delivered via a file-sharing link to a tiny archive holding a folder-disguised shortcut, with payloads pulled from GitHub releases and a ComputerDefaults.exe UAC bypass.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/blank-grabber/">
+<meta property="og:title" content="Blank Grabber — Dylan Main">
+<meta property="og:description" content="Open-source Python information stealer. Delivered via a file-sharing link to a tiny archive holding a folder-disguised shortcut, with payloads pulled from GitHub releases and a ComputerDefaults.exe UAC bypass.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/blank-grabber/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Blank Grabber</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>BlankGrabber</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows / Python</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-02</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 802" class="flow" role="img"
+     aria-label="Blank Grabber execution flow: file-share lure, archive with folder-disguised shortcut, GitHub-hosted first stage and decoy, second GitHub download, ComputerDefaults UAC bypass, and stealer">
+  <title>Blank Grabber execution flow</title>
+
+  <defs>
+    <marker id="bg-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .bg-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .bg-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .bg-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .bg-sub    { fill: #8b8fa8; font-size: 11px; }
+    .bg-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .bg-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#bg-arrow); }
+    .bg-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="bg-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="bg-sub" x="110" y="23">observed</text>
+  <rect class="bg-box-hi" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="bg-sub" x="300" y="23">key behaviour / identifies family</text>
+
+  <!-- delivery -->
+  <text class="bg-stage" x="10" y="62">DELIVERY</text>
+  <rect class="bg-box" x="10" y="70" width="600" height="56" rx="3"/>
+  <text class="bg-lbl" x="26" y="94">SendGB file-share lure &#8594; .rar · ~1 KB</text>
+  <text class="bg-sub" x="26" y="112">holds only a shortcut</text>
+  <path class="bg-line" d="M 310 126 L 310 152"/>
+
+  <!-- execution -->
+  <text class="bg-stage" x="10" y="148">EXECUTION</text>
+  <rect class="bg-box" x="10" y="154" width="600" height="74" rx="3"/>
+  <text class="bg-lbl" x="26" y="178">.lnk with folder icon &#8594; cmd.exe &#8594; powershell.exe</text>
+  <text class="bg-sub" x="26" y="196">hidden window · downloads first .exe into %TEMP%</text>
+  <text class="bg-sub" x="26" y="214">github[.]com/newpro008/hb09 (release asset)</text>
+  <path class="bg-line" d="M 310 228 L 310 256"/>
+
+  <!-- decoy -->
+  <text class="bg-stage" x="10" y="252">DECOY</text>
+  <rect class="bg-box" x="10" y="258" width="600" height="56" rx="3"/>
+  <text class="bg-lbl" x="26" y="282">First .exe opens a fake invoice image</text>
+  <text class="bg-sub" x="26" y="300">closing it releases the next stage</text>
+  <path class="bg-line" d="M 310 314 L 310 342"/>
+
+  <!-- second stage -->
+  <text class="bg-stage" x="10" y="338">SECOND STAGE</text>
+  <rect class="bg-box" x="10" y="344" width="600" height="74" rx="3"/>
+  <text class="bg-lbl" x="26" y="368">.bat + final .exe downloaded</text>
+  <text class="bg-sub" x="26" y="386">github[.]com/newpro008/poh21 (release asset)</text>
+  <text class="bg-sub" x="26" y="404">final .exe relaunches itself as a child</text>
+  <path class="bg-line" d="M 310 418 L 310 446"/>
+
+  <!-- uac bypass -->
+  <text class="bg-stage" x="10" y="442">PRIVILEGE ESCALATION</text>
+  <rect class="bg-box-hi" x="10" y="448" width="600" height="74" rx="3"/>
+  <text class="bg-lbl" x="26" y="472">cmd.exe &#8594; ComputerDefaults.exe</text>
+  <text class="bg-sub" x="26" y="490">runs at High integrity · ms-settings UAC bypass</text>
+  <text class="bg-tag" x="26" y="510">NOT A DECOY</text>
+  <path class="bg-line" d="M 310 522 L 310 550"/>
+
+  <!-- collection -->
+  <text class="bg-stage" x="10" y="546">COLLECTION</text>
+  <rect class="bg-box" x="10" y="552" width="600" height="74" rx="3"/>
+  <text class="bg-lbl" x="26" y="576">Browsers · Discord tokens · wallets · games</text>
+  <text class="bg-sub" x="26" y="594">Wi-Fi passwords · clipboard · screenshots · task list</text>
+  <text class="bg-sub" x="26" y="612">exfiltration channel set at build time (webhook / bot)</text>
+  <path class="bg-line" d="M 310 626 L 310 654"/>
+
+  <!-- identification -->
+  <rect class="bg-box-hi" x="10" y="656" width="600" height="92" rx="3"/>
+  <text class="bg-lbl" x="26" y="680">Identification strings</text>
+  <text class="bg-sub" x="26" y="700">BlankGrabber.StealWallets · BlankGrabber.GetWifiPasswords</text>
+  <text class="bg-sub" x="26" y="718">BlankGrabber.TakeScreenshot · Discord.SafeStorageSteal</text>
+  <text class="bg-tag" x="26" y="738">CONFIRMS FAMILY</text>
+
+  <text class="bg-sub" x="10" y="790">Filenames in this chain are operator-chosen and referenced by role.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Blank Grabber is an open-source information stealer written in Python and
+published on GitHub with a point-and-click builder. It is packaged with PyInstaller
+and steals browser credentials and cookies, Discord tokens, crypto-wallet
+extension data, gaming-platform sessions (Minecraft, Roblox, Growtopia, Steam),
+Wi-Fi passwords, clipboard contents and screenshots. Exfiltration goes to a Discord
+webhook or Telegram bot set at build time.</p>
+<p>Free availability means many low-skill operators run it, and builds differ mostly
+in configuration.</p>
+<p>This entry records a single triage from December 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>File-transfer notification from the SendGB service, impersonating a medical accreditation body and asking the recipient to review "guidelines".</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A <code>.rar</code> of about 1 KB, small enough to hold only a shortcut.</td>
+</tr>
+<tr>
+<td>Initial execution</td>
+<td>The archive's <code>.lnk</code> uses a folder icon. Opening it runs <code>cmd.exe</code>, which starts a hidden PowerShell download of the first executable from a GitHub release URL into <code>%TEMP%</code>.</td>
+</tr>
+<tr>
+<td>Decoy</td>
+<td>The first executable opens a fake invoice image to occupy the user.</td>
+</tr>
+<tr>
+<td>Second stage</td>
+<td>Closing the decoy triggers a second download from a different GitHub release: a <code>.bat</code> followed by the final executable.</td>
+</tr>
+<tr>
+<td>Privilege escalation</td>
+<td>The final executable spawned <code>cmd.exe</code> → <code>ComputerDefaults.exe</code>, which ran at <strong>High</strong> integrity. This matches the documented <code>ComputerDefaults.exe</code> / <code>ms-settings</code> auto-elevation UAC bypass that Blank Grabber implements. <code>calc.exe</code> was also launched.</td>
+</tr>
+<tr>
+<td>Stealer</td>
+<td>The second instance of the final executable carried the Blank Grabber code.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Correction to earlier notes:</strong> <code>ComputerDefaults.exe</code> had been recorded as a
+decoy. Its elevated integrity level and its position in the tree show it is the
+UAC bypass, not a distraction.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<p>Recovered from the unpacked stealer. The <code>BlankGrabber.*</code> method names are the
+family identifiers:</p>
+<ul>
+<li><code>BlankGrabber.StealCommonFiles</code>, <code>BlankGrabber.StealWallets</code>,
+  <code>BlankGrabber.StealSystemInfo</code>, <code>BlankGrabber.StealRobloxCookies</code>,
+  <code>BlankGrabber.StealMinecraft</code>, <code>BlankGrabber.StealGrowtopia</code></li>
+<li><code>BlankGrabber.GetClipboard</code>, <code>BlankGrabber.GetAntivirus</code>,
+  <code>BlankGrabber.GetTaskList</code>, <code>BlankGrabber.GetWifiPasswords</code>,
+  <code>BlankGrabber.GetDirectoryTree</code>, <code>BlankGrabber.TakeScreenshot</code></li>
+<li><code>Discord.GetTokens</code>, <code>Discord.SafeStorageSteal</code></li>
+<li><code>%WEBHOOKHEREBASE64ENCODED%</code>: builder placeholder for the exfiltration webhook</li>
+<li><code>Stealing system information</code>, <code>Stealing Minecraft related files</code>,
+  <code>Stealing Growtopia session</code>: log messages</li>
+<li><code>ejbalbakoplchlghecdalmeeeajnimhm</code>, <code>nkbihfbeogaeaoehlefnkodbefgpgknn</code>: MetaMask
+  extension IDs (Edge and Chrome) targeted for wallet theft</li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxxps[://]github[.]com/newpro008/hb09/releases/download/on1/note[.]exe</td>
+<td>First-stage executable (decoy launcher)</td>
+</tr>
+<tr>
+<td>hxxps[://]github[.]com/newpro008/poh21/releases/download/hu23/chost[.]exe</td>
+<td>Final stealer executable</td>
+</tr>
+<tr>
+<td>github[.]com/newpro008</td>
+<td>Attacker-controlled GitHub account hosting both releases</td>
+</tr>
+<tr>
+<td>sendgb[.]com/UKEngkZGmu</td>
+<td>File-share link delivering the archive</td>
+</tr>
+<tr>
+<td>discord[.]com/api/v9/users/@me</td>
+<td>Discord token validation; legitimate API, not an indicator by itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>GitHub release hosting and SendGB are legitimate services. The specific account
+and share paths are the indicators.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The <code>BlankGrabber.*</code> method names in the unpacked payload confirm the family. The
+delivery is more deliberate than the stealer itself. A folder-iconed shortcut in a
+near-empty archive, payloads on GitHub releases, and a decoy that gates the second
+stage all work against single-snapshot sandbox runs.</p>
+<p>Hunting leads:</p>
+<ol>
+<li><code>.lnk</code> executing <code>cmd.exe</code> → hidden <code>powershell.exe</code> with a GitHub release URL</li>
+<li><code>ComputerDefaults.exe</code> spawned by <code>cmd.exe</code> from a user-writable process
+   (combined with <code>HKCU\Software\Classes\ms-settings</code> writes, a reliable UAC-bypass detection)</li>
+<li>PyInstaller-unpacked <code>_MEI*</code> folders under <code>%TEMP%</code> from an unsigned executable</li>
+</ol>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.imperva.com/blog/blank-grabber-malware-in-pypi-package/">Imperva — Blank Grabber malware in a PyPI package</a></li>
+<li><a href="https://any.run/malware-trends/blankgrabber/">ANY.RUN — Blank Grabber malware trends</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

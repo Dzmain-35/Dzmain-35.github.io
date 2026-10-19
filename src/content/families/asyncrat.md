@@ -10,7 +10,6 @@ summary: >-
   lures, delivered in password-protected archives and run inside InstallUtil.exe or
   MSBuild.exe, with dynamic-DNS C2.
 
-draft: true
 ---
 
 ## Overview

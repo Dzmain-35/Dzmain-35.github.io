@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaStealer — Dylan Main</title>
+<meta name="description" content="Information stealer delivered as an MSI from an open directory. The installer shows a fake error, pulls a cabinet with a heavily padded executable, and the payload beacons to many generated .xyz domains at /api/client_hello.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/metastealer/">
+<meta property="og:title" content="MetaStealer — Dylan Main">
+<meta property="og:description" content="Information stealer delivered as an MSI from an open directory. The installer shows a fake error, pulls a cabinet with a heavily padded executable, and the payload beacons to many generated .xyz domains at /api/client_hello.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/metastealer/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">MetaStealer</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Meta Stealer</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-11-27</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 656" class="flow" role="img"
+     aria-label="MetaStealer execution flow: contract lure, MSI from an open directory, fake error decoy, cabinet download, padded executable, and generated .xyz C2 domains">
+  <title>MetaStealer execution flow</title>
+
+  <defs>
+    <marker id="ms-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ms-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .ms-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .ms-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ms-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .ms-sub    { fill: #8b8fa8; font-size: 11px; }
+    .ms-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .ms-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .ms-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#ms-arrow); }
+    .ms-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="ms-box" x="10" y="8" width="90" height="22" rx="3"/>
+  <text class="ms-sub" x="110" y="23">observed</text>
+  <rect class="ms-box-sus" x="200" y="8" width="90" height="22" rx="3"/>
+  <text class="ms-sub" x="300" y="23">suspected / unconfirmed</text>
+
+  <!-- delivery -->
+  <text class="ms-stage" x="10" y="62">DELIVERY</text>
+  <rect class="ms-box" x="10" y="70" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="94">Contract lure &#8594; install.msi · ~1.8 MB</text>
+  <text class="ms-sub" x="26" y="112">Apache open directory on a raw IP</text>
+  <text class="ms-sub" x="26" y="130">147[.]45[.]37[.]25/ram/</text>
+  <path class="ms-line" d="M 310 144 L 310 172"/>
+
+  <!-- decoy -->
+  <text class="ms-stage" x="10" y="168">EXECUTION</text>
+  <rect class="ms-box" x="10" y="174" width="600" height="56" rx="3"/>
+  <text class="ms-lbl" x="26" y="198">msiexec.exe shows a fake error</text>
+  <text class="ms-sub" x="26" y="216">"Windows cannot find 'msedge'" · decoy only</text>
+  <path class="ms-line" d="M 310 230 L 310 258"/>
+
+  <!-- cab -->
+  <text class="ms-stage" x="10" y="254">SECOND STAGE</text>
+  <rect class="ms-box" x="10" y="260" width="600" height="56" rx="3"/>
+  <text class="ms-lbl" x="26" y="284">.cab downloaded in the background</text>
+  <text class="ms-sub" x="26" y="302">contains a single .exe</text>
+  <path class="ms-line" d="M 310 316 L 310 344"/>
+
+  <!-- padding -->
+  <text class="ms-stage" x="10" y="340">PAYLOAD</text>
+  <rect class="ms-box-hi" x="10" y="346" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="370">Extracted .exe · ~686 MB</text>
+  <text class="ms-sub" x="26" y="388">padded far beyond its code size</text>
+  <text class="ms-tag" x="26" y="408">DEFEATS SIZE-LIMITED SCANNING</text>
+  <path class="ms-line" d="M 310 420 L 310 448"/>
+
+  <!-- c2 -->
+  <text class="ms-stage" x="10" y="444">NETWORK</text>
+  <rect class="ms-box" x="10" y="450" width="600" height="74" rx="3"/>
+  <text class="ms-lbl" x="26" y="474">Generated C2 domains · /api/client_hello</text>
+  <text class="ms-sub" x="26" y="492">16 lowercase letters + .xyz · cycled in sequence</text>
+  <text class="ms-sub" x="26" y="510">e.g. qiqueqokwqqgwwci[.]xyz · oekcyqqggaegsesm[.]xyz</text>
+  <path class="ms-line" d="M 310 524 L 310 552"/>
+
+  <!-- identification -->
+  <rect class="ms-box-sus" x="10" y="554" width="600" height="92" rx="3"/>
+  <text class="ms-lbl" x="26" y="578">Identification strings</text>
+  <text class="ms-sub" x="26" y="598">C:\130823\notbotnet\client\stealer</text>
+  <text class="ms-sub" x="26" y="616">ChromeBrowser@stealer · FirefoxBrowser@stealer</text>
+  <text class="ms-sus" x="26" y="636">NO SELF-IDENTIFYING FAMILY NAME</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Reference sample (MalwareBazaar)</span>
+          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>d66bdcb1c0a4f2e5452c852e24e001d153a9c9de1d7a692cb5f1ede5e056f1fa</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>"MetaStealer" has been applied to more than one codebase. The best-known is a 2022
+Windows stealer marketed as an improved RedLine, sharing much of RedLine's design
+and panel. The name has since been reused for unrelated stealers, including a macOS
+family. Public reporting on the Windows line describes credential, cookie,
+autofill and crypto-wallet theft, sold on a monthly subscription.</p>
+<p>The samples here match the MSI-based delivery that public analysis attributes to
+MetaStealer. The binary itself does not name the family (see
+<a href="#identification-strings">Identification</a>), which is why this entry is marked
+suspected.</p>
+<p>This entry records triage from July 2023 and November 2024. The indicators are
+historical.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Contract-review email ("our agreement") with a download link.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>install.msi</code> (~1.8 MB) served from an Apache open directory on a raw IP. Following the link sometimes errored, so the file was retrieved directly from the directory.</td>
+</tr>
+<tr>
+<td>Decoy</td>
+<td>Running the MSI under <code>msiexec.exe</code> displayed a fake "Windows cannot find 'msedge'" error.</td>
+</tr>
+<tr>
+<td>Second stage</td>
+<td>Meanwhile, the installer downloaded a <code>.cab</code> archive containing one executable.</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>The extracted executable was about <strong>686 MB</strong>, far larger than its code, which defeats scanners and sandboxes with upload or file-size limits.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The executable cycled through many generated <code>.xyz</code> domains, requesting <code>/api/client_hello</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An earlier chain (July 2023) used <code>.url</code> → <code>.zip</code> → <code>.msi</code> → <code>.cab</code> → <code>.exe</code>, the same
+MSI-and-cabinet pattern.</p>
+<p><strong>Triage tip:</strong> filtering captured traffic or memory strings on <code>.xyz</code> or
+<code>api/client_hello</code> surfaces the full C2 list quickly.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>C:\130823\notbotnet\client\stealer</code>: build path (ASCII and UTF-16)</li>
+<li><code>rat\client\stealer</code></li>
+<li><code>IBrowserBase@stealer</code>, <code>ChromeBrowser@stealer</code>, <code>EdgeBrowser@stealer</code>,
+  <code>FirefoxBrowser@stealer</code>: browser-module class names</li>
+<li><code>stealertest.dll</code></li>
+<li><code>api/client_hello</code>: C2 check-in path</li>
+</ul>
+<p>None of these names a family. They describe a project called "stealer" built
+from a dated folder. Attribution to MetaStealer rests on the MSI delivery pattern
+and public reporting, not on a self-identifying string.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Date</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxxp[://]147[.]45[.]37[.]25/ram/install[.]msi</td>
+<td>2024-11</td>
+<td>MSI in an Apache open directory</td>
+</tr>
+<tr>
+<td>89[.]191[.]234[.]14</td>
+<td>2024</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>ssqsmisuowqcwsqo[.]xyz</td>
+<td>2024</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>ywcuqkkmmqioiwqk[.]xyz</td>
+<td>2024</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>95[.]214[.]11[.]198</td>
+<td>2024</td>
+<td>Infrastructure tagged on related MalwareBazaar samples</td>
+</tr>
+<tr>
+<td>hxxp[://]45[.]95[.]203[.]6/share/install[.]zip</td>
+<td>2023-07</td>
+<td>Payload archive</td>
+</tr>
+<tr>
+<td>wgcuwcgociewewoo[.]xyz</td>
+<td>2023-07</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>185[.]172[.]129[.]192</td>
+<td>2023-07</td>
+<td>Resolved C2 address</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Generated C2 domains (2024).</strong> All are 16 lowercase letters under <code>.xyz</code>. These
+were transcribed from a screenshot of memory strings, so verify characters before
+blocking. The <strong>pattern</strong> is the durable indicator:</p>
+<p>oekcyqqggaegsesm · qiqueqokwqqgwwci · wockoyekyageakcg · muiccguyaeaqwweg ·
+uyygagweoagcuqky · ososokqeakgguwsq · aqgmgoqcoqqkguyk · uygmgoymcwcgkios ·
+omasqkwqyskcagwi · smwsugycuuckemue · ymseciekayuweoww · suwkomiqcykeyako ·
+omgooecquoweeomo · qcoysaaooaiccqyu · aqaqgemescmwsqks · wuuiumemmigyyauq ·
+oywgqkusocouysua · mismuqiygyeysaoo · uecouukwkuceyuwg · aqiwocaywcswuwsq ·
+oyocwswugeiqqyoo · smoswyoekkccyuga · qigcqiaomwieqwka (each under <code>.xyz</code>)</p>
+<p>A process requesting <code>/api/client_hello</code> on a 16-letter <code>.xyz</code> domain is a more
+reliable detection than any single domain.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The delivery pattern is consistent and well suited to hunting: an MSI from an open
+directory, a fake missing-browser error, a cabinet download, a padded executable,
+and a burst of generated <code>.xyz</code> lookups. Family attribution is weaker. Nothing in
+the binary names MetaStealer, and the name itself is overloaded across vendors.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://forensicitguy.github.io/analyzing-stealer-msi-using-msitools/">ForensicITGuy — Analyzing a Stealer MSI using msitools</a></li>
+<li><a href="https://www.secureblink.com/threat-research/meta-stealer-malware-an-improved-version-of-red-line-actively-distributed-via-malspam-campaign">SecureBlink — MetaStealer: an improved version of RedLine distributed via malspam</a></li>
+<li><a href="https://research.nccgroup.com/2022/05/20/metastealer-filling-the-racoon-void/">NCC Group — MetaStealer: filling the Raccoon void</a></li>
+<li><a href="https://www.malwarebytes.com/blog/threat-intelligence/2023/12/new-metastealer-malvertising-campaigns">Malwarebytes — New MetaStealer malvertising campaigns</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

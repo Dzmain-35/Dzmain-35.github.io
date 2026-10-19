@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remcos — Dylan Main</title>
+<meta name="description" content="Commercially sold &#34;remote administration&#34; tool abused as a RAT at scale. Recorded across two years of campaigns using GuLoader, DBatLoader and ModiLoader delivery, with geoplugin lookups and dynamic-DNS C2.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/remcos/">
+<meta property="og:title" content="Remcos — Dylan Main">
+<meta property="og:description" content="Commercially sold &#34;remote administration&#34; tool abused as a RAT at scale. Recorded across two years of campaigns using GuLoader, DBatLoader and ModiLoader delivery, with geoplugin lookups and dynamic-DNS C2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/remcos/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Remcos</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Remcos RAT, Remote Control and Surveillance</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-03</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Remcos is sold by Breaking Security as legitimate remote-administration software.
+In practice it is one of the most heavily abused commodity RATs, with keylogging,
+screen and webcam capture, credential theft and remote shell. It is usually
+delivered by a separate loader: GuLoader, DBatLoader/ModiLoader and various script
+droppers recur throughout the chains below.</p>
+<p>Remcos is among the easiest families to identify during triage. The final payload
+almost always carries its own name in plaintext, and the C2 configuration is
+recoverable from strings.</p>
+<p>This entry collects triage notes from December 2022 to December 2024. The
+indicators are historical.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<p>Every chain ends the same way: a loader drops or injects the Remcos payload into a
+legitimate executable, and that process holds the C2 connection.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Chain</th>
+<th>Loader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-12</td>
+<td><code>.pdf</code> → <code>.gz</code> → <code>.tar</code> → <code>.exe</code> → <code>.pif</code> → legitimate <code>.exe</code> → C2</td>
+<td>ModiLoader / DBatLoader</td>
+</tr>
+<tr>
+<td>2024-02</td>
+<td><code>.7z</code> → <code>.tar</code> → <code>.exe</code> → <code>SndVol.exe</code> as host</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-07</td>
+<td><code>.uue</code> → <code>.js</code> → <code>.exe</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-05</td>
+<td><code>.xls</code> → <code>.dat</code> → <code>RegAsm.exe</code> (Remcos) and <code>InstallUtil.exe</code> (Agent Tesla)</td>
+<td>GuLoader</td>
+</tr>
+<tr>
+<td>2023-04</td>
+<td><code>.tar.lz</code> → <code>.exe</code> → <code>.lnk</code> → <code>.pif</code></td>
+<td>DBatLoader</td>
+</tr>
+<tr>
+<td>2023-04</td>
+<td><code>.7z</code> → <code>.exe</code> → <code>.pif</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-03</td>
+<td><code>.lzh</code> → <code>.exe</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-03</td>
+<td><code>.lha</code> → <code>.scr</code> → <code>.exe</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-02</td>
+<td><code>.rar</code> → <code>.vbe</code> → <code>.exe</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2023-01</td>
+<td><code>.pdf</code> → <code>.vbs</code> → <code>.exe</code></td>
+<td>GuLoader</td>
+</tr>
+<tr>
+<td>2023-01</td>
+<td>cloud-storage link → <code>.tar</code> → <code>.exe</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2022-12</td>
+<td><code>.vbs</code> → <code>.exe</code> (payload downloaded with a <code>.txt</code> extension)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The May 2023 chain is notable. A single GuLoader stage delivered <strong>two</strong> families at
+once, running Remcos inside <code>RegAsm.exe</code> and Agent Tesla inside <code>InstallUtil.exe</code>
+(alongside an AveMaria C2 in the same configuration set).</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>Remcos</code> / <code>remcos</code>: plaintext in the payload</li>
+<li><code>XWinRemcoso</code></li>
+<li><code>72 65 6d 63 6f 73</code>: "remcos" as a hex byte sequence, useful when the string is not
+  aligned as text</li>
+</ul>
+<p>The C2 host list is stored in the configuration and usually appears in strings.
+Searching memory for <code>duckdns</code> or the C2 port is often the fastest route to it.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<p><strong>Not attacker infrastructure. Do not block on these:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>178[.]237[.]33[.]50</td>
+<td>geoplugin[.]net, a public IP-geolocation service queried by Remcos on start-up. It appears in almost every chain above. Useful as a behavioural signal from a non-browser process, useless as a block.</td>
+</tr>
+<tr>
+<td>x1[.]c[.]lencr[.]org</td>
+<td>Let's Encrypt CRL distribution point; ordinary certificate-validation traffic.</td>
+</tr>
+<tr>
+<td>185[.]199[.]108[.]153</td>
+<td>GitHub Pages address range.</td>
+</tr>
+<tr>
+<td>192[.]229[.]211[.]108</td>
+<td>CDN address associated with certificate (OCSP) traffic.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>C2 and payload hosting:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Date</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>allonsy[.]hopto[.]org</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>rnnfibiteammony[.]duckdns[.]org</td>
+<td>2023-07</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>180[.]214[.]236[.]46</td>
+<td>2023-07</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>141[.]95[.]136[.]82</td>
+<td>2024-02</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>213[.]152[.]161[.]181</td>
+<td>2024-02</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>212[.]193[.]30[.]230</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>95[.]214[.]27[.]6</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>181[.]131[.]217[.]242</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>181[.]131[.]217[.]190</td>
+<td>2023-01</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>177[.]255[.]90[.]190</td>
+<td>2022-12</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>91[.]213[.]50[.]74</td>
+<td>2022-12</td>
+<td>C2 and payload host</td>
+</tr>
+<tr>
+<td>hxxp[://]91[.]213[.]50[.]74/GREEN/RXWER/dllf3[.]txt</td>
+<td>2022-12</td>
+<td>Payload served as <code>.txt</code></td>
+</tr>
+<tr>
+<td>84[.]21[.]172[.]49</td>
+<td>2023-01</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>79[.]134[.]225[.]9</td>
+<td>2023-03</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>186[.]169[.]34[.]227</td>
+<td>2023-03</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>5[.]255[.]110[.]224</td>
+<td>2023-03</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>185[.]206[.]225[.]51</td>
+<td>2023-03</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>172[.]111[.]253[.]15</td>
+<td>2023-04</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>109[.]206[.]243[.]174</td>
+<td>2023-04</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>95[.]173[.]189[.]182</td>
+<td>2023-04</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>181[.]141[.]3[.]90</td>
+<td>2023-04</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>51[.]38[.]109[.]150</td>
+<td>2023-07</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>hxxps[://]jcdistribuidora[.]live/[.]new/17/panel/uploads/Idnigsivodj[.]dat</td>
+<td>2023-05</td>
+<td>GuLoader payload</td>
+</tr>
+<tr>
+<td>173[.]231[.]16[.]76</td>
+<td>2023-05</td>
+<td>Agent Tesla C2 (same campaign)</td>
+</tr>
+<tr>
+<td>198[.]54[.]116[.]140</td>
+<td>2023-05</td>
+<td>Agent Tesla C2 (same campaign)</td>
+</tr>
+<tr>
+<td>38[.]117[.]65[.]122</td>
+<td>2023-05</td>
+<td>AveMaria C2 (same campaign)</td>
+</tr>
+<tr>
+<td>hxxp[://]194[.]55[.]224[.]183/kng/Persuasive[.]inf</td>
+<td>2023-06</td>
+<td>Staging</td>
+</tr>
+<tr>
+<td>hxxp[://]194[.]55[.]224[.]183/kng/DtEIjJvibmBIjb254[.]bin</td>
+<td>2023-06</td>
+<td>GuLoader-style encrypted payload</td>
+</tr>
+<tr>
+<td>hxxp[://]group-prof[.]ru/[.]well-known/Bsnin[.]asd</td>
+<td>2023-07</td>
+<td>Payload</td>
+</tr>
+<tr>
+<td>hxxps[://]tasstrading[.]com/Testra_Fileshare/Documents[.]7</td>
+<td>2024-02</td>
+<td>Payload on a likely compromised site</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several chains also staged payloads on legitimate file-sharing services (Google
+Drive, pCloud, MEGA, WeTransfer, Adobe Acrobat shared links). Those share links are
+long dead, and the services themselves are not indicators.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Identification is straightforward, because the payload names itself. The value of
+this entry is in the delivery history. Remcos is loader-agnostic, so the loader in
+each chain (GuLoader, DBatLoader) is the more useful thing to track and detect. A
+geoplugin request from a process that is not a browser is a cheap, durable
+behavioural signal across all of these chains.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://any.run/malware-trends/remcos">ANY.RUN — Remcos malware trends</a></li>
+<li><a href="https://www.joesandbox.com/analysis/393794/0/pdf">Joe Sandbox — Remcos analysis</a></li>
+<li><a href="https://bazaar.abuse.ch/browse/tag/remcos/">MalwareBazaar — Remcos samples</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

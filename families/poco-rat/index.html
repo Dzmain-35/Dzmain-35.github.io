@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poco RAT — Dylan Main</title>
+<meta name="description" content="C++ backdoor built on the open-source POCO libraries and aimed at Spanish-speaking targets in Latin America. Observed delivered through a Blogger landing page and a .rev archive, spawning a renamed process for C2.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/poco-rat/">
+<meta property="og:title" content="Poco RAT — Dylan Main">
+<meta property="og:description" content="C++ backdoor built on the open-source POCO libraries and aimed at Spanish-speaking targets in Latin America. Observed delivered through a Blogger landing page and a .rev archive, spawning a renamed process for C2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/poco-rat/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Poco RAT</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>PocoRAT</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows / C++</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-05</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Poco RAT is a C++ remote access trojan named after the
+<a href="https://pocoproject.org/">POCO C++ Libraries</a> it is built on. Public reporting
+describes a lightweight backdoor whose custom code concentrates on anti-analysis,
+C2 communication, and downloading and running further files, with little built-in
+credential harvesting. The campaigns target Spanish speakers in Latin America,
+weighted towards mining, manufacturing, utilities and hospitality. A 2025 report
+attributes Poco RAT activity to the Dark Caracal threat actor.</p>
+<p>This entry records a single triage from December 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Spanish-language payment-confirmation email impersonating a customs broker, with a single "view document" link.</td>
+</tr>
+<tr>
+<td>Redirect</td>
+<td>A URL shortener leading to a Blogger page styled as a PDF download ("your PDF is downloading, wait 5 seconds").</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A <code>.rev</code> file, an archive with an uncommon extension, containing one executable.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>The executable spawned two <code>dllhost.exe</code> processes, then a renamed child process that carried the RAT.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Outbound connection to a raw IP.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>.rev</code> extension is chosen to slip past attachment and download filters that
+key on common archive types. 7-Zip opens it normally.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>Poco</code></li>
+<li><code>x:\poco-1.12.4-all\foundation\include\poco</code>: a build path left in the binary</li>
+</ul>
+<p><strong>Caution:</strong> both strings come from the POCO library, not from the malware's own
+code. Any legitimate program built with POCO 1.12.4 from a similar build path would
+carry the same strings. The identification therefore rests on the combination of
+library artifact, delivery pattern and Spanish-language targeting matching public
+reporting. That combination is why the entry is marked suspected rather than
+confirmed.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>94[.]131[.]119[.]126</td>
+<td>Suspected C2 contacted by the spawned process</td>
+</tr>
+<tr>
+<td>193[.]233[.]203[.]63</td>
+<td>Connection recorded in the execution flow</td>
+</tr>
+<tr>
+<td>hxxps[://]ja[.]cat/DOC8496955</td>
+<td>URL shortener used for the first redirect</td>
+</tr>
+<tr>
+<td>hxxps[://]546849856[.]blogspot[.]com/2024/12/zoo-su-archivo-pdf-se-esta-descargando[.]html</td>
+<td>Blogger landing page serving the archive</td>
+</tr>
+</tbody>
+</table></div>
+<p>Blogger and URL-shortener domains are legitimate services. Only the specific paths
+are indicators.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Behaviour and targeting are consistent with published Poco RAT reporting. The
+in-binary strings are a library artifact and cannot identify the family on their
+own. Hunt on the delivery pattern instead: Spanish-language financial lure, then a
+shortener, a Blogger download page, an archive with an unusual extension, and a
+single executable.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://thehackernews.com/2025/03/dark-caracal-uses-poco-rat-to-target.html">The Hacker News — Dark Caracal Uses Poco RAT to Target Spanish-Speaking Enterprises</a></li>
+<li><a href="https://securityboulevard.com/2024/07/spanish-speaking-victims-targeted-in-poco-rat-attacks/">Security Boulevard — Spanish-Speaking Victims Targeted in Poco RAT Attacks</a></li>
+<li><a href="https://www.securitymagazine.com/articles/100843-malware-campaign-targets-spanish-speaking-individuals">Security Magazine — Malware campaign targets Spanish-speaking individuals</a></li>
+<li><a href="https://bazaar.abuse.ch/browse/tag/PocoRAT/">MalwareBazaar — PocoRAT samples</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -10,7 +10,6 @@ summary: >-
   across two years of campaigns using GuLoader, DBatLoader and ModiLoader delivery,
   with geoplugin lookups and dynamic-DNS C2.
 
-draft: true
 ---
 
 ## Overview

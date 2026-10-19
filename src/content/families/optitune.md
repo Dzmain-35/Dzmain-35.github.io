@@ -10,7 +10,6 @@ summary: >-
   "Adobe OptiTune" page and a French-language unpaid-invoice lure. Runs as a SYSTEM
   service with built-in scripting and remote-control components.
 
-draft: true
 ---
 
 ## Overview

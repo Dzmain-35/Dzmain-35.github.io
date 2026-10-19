@@ -22,4 +22,132 @@
     <summary>Information stealer delivered by invoice-themed JavaScript inside a compressed archive, using a LuaJIT loader. Credential-recovery templates and the VIP Recovery banner were recovered from process memory.</summary>
     <category term="Keylogger / Information Stealer"/>
   </entry>
+  <entry>
+    <title>Vidar Stealer</title>
+    <link href="https://dmain.co/families/vidar-stealer/"/>
+    <id>https://dmain.co/families/vidar-stealer/</id>
+    <updated>2025-01-29T00:00:00Z</updated>
+    <summary>Long-running malware-as-a-service stealer that resolves its C2 through Telegram channels and Steam profiles. Observed injecting into BitLockerToGo.exe after a password-protected archive lure; one 2023 chain also dropped XMRig.</summary>
+    <category term="Information Stealer"/>
+  </entry>
+  <entry>
+    <title>Expiro</title>
+    <link href="https://dmain.co/families/expiro/"/>
+    <id>https://dmain.co/families/expiro/</id>
+    <updated>2024-12-13T00:00:00Z</updated>
+    <summary>Decade-old file infector with info-stealing capability. A December 2024 sample attributed to it used .cmd/.pif staging in a Libraries folder and generated .biz domains. The attribution is unresolved and the staging resembles DBatLoader.</summary>
+    <category term="File Infector / Information Stealer"/>
+  </entry>
+  <entry>
+    <title>Gooxion</title>
+    <link href="https://dmain.co/families/gooxion/"/>
+    <id>https://dmain.co/families/gooxion/</id>
+    <updated>2024-12-13T00:00:00Z</updated>
+    <summary>Chinese remote-desktop management software delivered by a Chinese tax-audit phishing lure. Installs into a non-standard folder under C:\Windows, ships a kernel driver, and runs as SYSTEM.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
+    <title>Muck Stealer</title>
+    <link href="https://dmain.co/families/muck-stealer/"/>
+    <id>https://dmain.co/families/muck-stealer/</id>
+    <updated>2024-12-12T00:00:00Z</updated>
+    <summary>Python information stealer paired with a credential-phishing page. Delivered via a file-share link, a double-extension executable and GitHub-hosted payloads, with phished credentials logged to a Google Apps Script endpoint.</summary>
+    <category term="Information Stealer"/>
+  </entry>
+  <entry>
+    <title>OptiTune</title>
+    <link href="https://dmain.co/families/optitune/"/>
+    <id>https://dmain.co/families/optitune/</id>
+    <updated>2024-12-12T00:00:00Z</updated>
+    <summary>Legitimate RMM product from Bravura Software, installed by attackers behind a fake &quot;Adobe OptiTune&quot; page and a French-language unpaid-invoice lure. Runs as a SYSTEM service with built-in scripting and remote-control components.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
+    <title>ConnectWise ScreenConnect</title>
+    <link href="https://dmain.co/families/connectwise-screenconnect/"/>
+    <id>https://dmain.co/families/connectwise-screenconnect/</id>
+    <updated>2024-12-09T00:00:00Z</updated>
+    <summary>Legitimate remote-support software installed by attackers on cloud-hosted instances. Observed behind US Social Security statement lures, installing through ClickOnce and running as a SYSTEM service.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
+    <title>DCRat</title>
+    <link href="https://dmain.co/families/dcrat/"/>
+    <id>https://dmain.co/families/dcrat/</id>
+    <updated>2024-12-09T00:00:00Z</updated>
+    <summary>Commodity .NET RAT sold and forked widely. Observed in Spanish-language judicial lures and as a payload of the Python RAT Loader, running inside csc.exe, aspnet_compiler.exe or InstallUtil.exe.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+  <entry>
+    <title>Poco RAT</title>
+    <link href="https://dmain.co/families/poco-rat/"/>
+    <id>https://dmain.co/families/poco-rat/</id>
+    <updated>2024-12-05T00:00:00Z</updated>
+    <summary>C++ backdoor built on the open-source POCO libraries and aimed at Spanish-speaking targets in Latin America. Observed delivered through a Blogger landing page and a .rev archive, spawning a renamed process for C2.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+  <entry>
+    <title>Remcos</title>
+    <link href="https://dmain.co/families/remcos/"/>
+    <id>https://dmain.co/families/remcos/</id>
+    <updated>2024-12-03T00:00:00Z</updated>
+    <summary>Commercially sold &quot;remote administration&quot; tool abused as a RAT at scale. Recorded across two years of campaigns using GuLoader, DBatLoader and ModiLoader delivery, with geoplugin lookups and dynamic-DNS C2.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+  <entry>
+    <title>Blank Grabber</title>
+    <link href="https://dmain.co/families/blank-grabber/"/>
+    <id>https://dmain.co/families/blank-grabber/</id>
+    <updated>2024-12-02T00:00:00Z</updated>
+    <summary>Open-source Python information stealer. Delivered via a file-sharing link to a tiny archive holding a folder-disguised shortcut, with payloads pulled from GitHub releases and a ComputerDefaults.exe UAC bypass.</summary>
+    <category term="Information Stealer"/>
+  </entry>
+  <entry>
+    <title>SpyAgent</title>
+    <link href="https://dmain.co/families/spyagent/"/>
+    <id>https://dmain.co/families/spyagent/</id>
+    <updated>2024-12-02T00:00:00Z</updated>
+    <summary>Long-running family that turns legitimate remote-access tools into a RAT through DLL sideloading. This sample shipped a Safib Assistant bundle with one out-of-place DLL, delivered by a Russian-language hotel-invoice lure.</summary>
+    <category term="Remote Access Trojan (RAT) / Abused remote-access software"/>
+  </entry>
+  <entry>
+    <title>AsyncRAT</title>
+    <link href="https://dmain.co/families/asyncrat/"/>
+    <id>https://dmain.co/families/asyncrat/</id>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <summary>Open-source .NET remote access trojan. Observed in Spanish-language legal-notice lures, delivered in password-protected archives and run inside InstallUtil.exe or MSBuild.exe, with dynamic-DNS C2.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+  <entry>
+    <title>Atera Agent</title>
+    <link href="https://dmain.co/families/atera-agent/"/>
+    <id>https://dmain.co/families/atera-agent/</id>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <summary>Legitimate remote monitoring and management agent installed by attackers for persistent remote access. Delivered as an invoice-named MSI behind a Brazilian electronic-invoice lure; all traffic goes to Atera&#x27;s own cloud.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
+    <title>Byakugan</title>
+    <link href="https://dmain.co/families/byakugan/"/>
+    <id>https://dmain.co/families/byakugan/</id>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <summary>Node.js-based malware aimed at Portuguese-speaking users in Brazil. Delivered by a bank-transfer receipt PDF that pushes a fake Adobe Reader update; C2 panels on port 8080 identify themselves on their login page.</summary>
+    <category term="Information Stealer / Backdoor"/>
+  </entry>
+  <entry>
+    <title>MetaStealer</title>
+    <link href="https://dmain.co/families/metastealer/"/>
+    <id>https://dmain.co/families/metastealer/</id>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <summary>Information stealer delivered as an MSI from an open directory. The installer shows a fake error, pulls a cabinet with a heavily padded executable, and the payload beacons to many generated .xyz domains at /api/client_hello.</summary>
+    <category term="Information Stealer"/>
+  </entry>
+  <entry>
+    <title>Python RAT Loader</title>
+    <link href="https://dmain.co/families/python-rat-loader/"/>
+    <id>https://dmain.co/families/python-rat-loader/</id>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <summary>Python-based loader that pulls a bundled interpreter and encrypted RAT payloads from WebDAV shares behind TryCloudflare tunnels. One kit carried DCRat, XWorm and VenomRAT, injected into explorer.exe via Early Bird APC.</summary>
+    <category term="Loader"/>
+  </entry>
 </feed>

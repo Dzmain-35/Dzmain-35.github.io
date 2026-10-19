@@ -11,7 +11,6 @@ summary: >-
   VenomRAT, injected into explorer.exe via Early Bird APC.
 
 diagram: python-rat-loader-flow.svg
-draft: true
 ---
 
 ## Overview

@@ -10,7 +10,6 @@ summary: >-
   DLL sideloading. This sample shipped a Safib Assistant bundle with one out-of-place
   DLL, delivered by a Russian-language hotel-invoice lure.
 
-draft: true
 ---
 
 ## Overview

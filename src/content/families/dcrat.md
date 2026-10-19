@@ -10,7 +10,6 @@ summary: >-
   lures and as a payload of the Python RAT Loader, running inside csc.exe,
   aspnet_compiler.exe or InstallUtil.exe.
 
-draft: true
 ---
 
 ## Overview

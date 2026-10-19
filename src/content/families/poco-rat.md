@@ -10,7 +10,6 @@ summary: >-
   targets in Latin America. Observed delivered through a Blogger landing page and a
   .rev archive, spawning a renamed process for C2.
 
-draft: true
 ---
 
 ## Overview

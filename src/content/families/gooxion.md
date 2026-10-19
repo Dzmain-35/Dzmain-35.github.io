@@ -10,7 +10,6 @@ summary: >-
   phishing lure. Installs into a non-standard folder under C:\Windows, ships a kernel
   driver, and runs as SYSTEM.
 
-draft: true
 ---
 
 ## Overview

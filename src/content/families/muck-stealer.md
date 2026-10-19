@@ -10,7 +10,6 @@ summary: >-
   file-share link, a double-extension executable and GitHub-hosted payloads, with
   phished credentials logged to a Google Apps Script endpoint.
 
-draft: true
 ---
 
 ## Overview

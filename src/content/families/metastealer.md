@@ -16,7 +16,6 @@ hashes:
   - role: Reference sample (MalwareBazaar)
     sha256: d66bdcb1c0a4f2e5452c852e24e001d153a9c9de1d7a692cb5f1ede5e056f1fa
 
-draft: true
 ---
 
 ## Overview

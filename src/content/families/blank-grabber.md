@@ -12,7 +12,6 @@ summary: >-
 
 diagram: blank-grabber-flow.svg
 
-draft: true
 ---
 
 ## Overview

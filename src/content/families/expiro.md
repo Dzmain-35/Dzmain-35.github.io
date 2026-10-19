@@ -10,7 +10,6 @@ summary: >-
   attributed to it used .cmd/.pif staging in a Libraries folder and generated .biz
   domains. The attribution is unresolved and the staging resembles DBatLoader.
 
-draft: true
 ---
 
 ## Overview

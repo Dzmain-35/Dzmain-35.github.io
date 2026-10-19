@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byakugan — Dylan Main</title>
+<meta name="description" content="Node.js-based malware aimed at Portuguese-speaking users in Brazil. Delivered by a bank-transfer receipt PDF that pushes a fake Adobe Reader update; C2 panels on port 8080 identify themselves on their login page.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/byakugan/">
+<meta property="og:title" content="Byakugan — Dylan Main">
+<meta property="og:description" content="Node.js-based malware aimed at Portuguese-speaking users in Brazil. Delivered by a bank-transfer receipt PDF that pushes a fake Adobe Reader update; C2 panels on port 8080 identify themselves on their login page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/byakugan/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Byakugan</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Category</dt><dd>Information Stealer / Backdoor</dd></div>
+        <div><dt>Platform</dt><dd>Windows / Node.js</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-11-27</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Byakugan is a multi-function Windows malware written in Node.js and packaged as an
+executable. Public analysis describes screen and webcam monitoring, keylogging,
+browser credential and cookie theft, crypto-mining and file exfiltration, with
+modules downloaded from its C2 after installation. Campaigns have targeted
+Portuguese-speaking users with Brazilian banking and finance themes.</p>
+<p>This entry records a single triage from November 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Portuguese-language email posing as a bank-transfer (TED) receipt, with a PDF attachment.</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>A blurred receipt with a banner claiming a newer Adobe Reader version is needed, linking to an "update".</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A URL shortener led to a fake Adobe Reader installer.</td>
+</tr>
+<tr>
+<td>Decoy install</td>
+<td>The installer displayed a genuine-looking Adobe Reader download-progress window and did install Reader.</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>Bundled with the real installer were DLLs and commands that fetched Byakugan and connected it to its C2 panel.</td>
+</tr>
+<tr>
+<td>Copy / persistence</td>
+<td>A copy of the Node.js payload executable was dropped; public analysis documents a DLL hijack against <code>msdt.exe</code> for UAC bypass at this stage.</td>
+</tr>
+<tr>
+<td>Browser abuse</td>
+<td>The chain finished by launching <code>chrome.exe</code>, consistent with Byakugan's browser-data collection.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Installing the real application is what makes this chain effective. The user gets
+exactly what they expected, so nothing prompts suspicion.</p>
+<h2 id="c2-panels">C2 Panels</h2>
+<p>Each C2 served a web panel on <strong>TCP 8080</strong> whose login page was titled
+<strong>"Byakugan authentication"</strong>, with an invitation-only sign-up link. Panels
+identifying themselves this plainly make an easy infrastructure pivot: the page
+title and port together fingerprint new servers in internet-scan datasets.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>BYAKUGAN</code></li>
+<li><code>DKNBYAKUGANBYAKUGAN</code></li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>purpleadapter[.]com[.]br</td>
+<td>8080</td>
+<td>C2 panel</td>
+</tr>
+<tr>
+<td>blamefade[.]com[.]br</td>
+<td>8080</td>
+<td>C2 panel</td>
+</tr>
+<tr>
+<td>thinkforce[.]com[.]br</td>
+<td>8080</td>
+<td>C2 panel (also named in public reporting)</td>
+</tr>
+<tr>
+<td>89[.]117[.]72[.]231</td>
+<td>8080</td>
+<td>C2 panel by IP (<code>hxxps[://]89[.]117[.]72[.]231:8080/</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>The self-identifying panel and the <code>BYAKUGAN</code> strings confirm the family. The
+delivery matches the published Byakugan campaign: Brazilian financial lure, a
+PDF demanding a Reader update, and a trojanized but functional installer.</p>
+<p>Hunting leads:</p>
+<ol>
+<li>Adobe Reader installers launched from download folders that spawn a Node.js
+   executable or contact non-Adobe infrastructure</li>
+<li>Outbound connections to TCP 8080 on <code>.com.br</code> domains from user processes</li>
+<li><code>msdt.exe</code> loading a DLL from a non-system path</li>
+</ol>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.fortinet.com/blog/threat-research/byakugan-malware-behind-a-phishing-attack">Fortinet — Byakugan: The Malware Behind a Phishing Attack</a></li>
+<li><a href="https://thehackernews.com/2024/04/from-pdfs-to-payload-bogus-adobe.html">The Hacker News — From PDFs to Payload: Bogus Adobe Acrobat Reader Installers Distribute Byakugan Malware</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

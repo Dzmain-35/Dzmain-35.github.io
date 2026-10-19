@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiTune — Dylan Main</title>
+<meta name="description" content="Legitimate RMM product from Bravura Software, installed by attackers behind a fake &#34;Adobe OptiTune&#34; page and a French-language unpaid-invoice lure. Runs as a SYSTEM service with built-in scripting and remote-control components.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/optitune/">
+<meta property="og:title" content="OptiTune — Dylan Main">
+<meta property="og:description" content="Legitimate RMM product from Bravura Software, installed by attackers behind a fake &#34;Adobe OptiTune&#34; page and a French-language unpaid-invoice lure. Runs as a SYSTEM service with built-in scripting and remote-control components.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/optitune/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">OptiTune</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>OptiTune RAT, Bravura OptiTune</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-12</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p><strong>OptiTune is legitimate commercial software.</strong> Bravura Software sells it as a
+remote monitoring and management product for IT technicians. It provides remote
+control, patching, and script execution as SYSTEM. As with other RMM tools, attackers
+abuse it by enrolling victims into an OptiTune account they control.</p>
+<p>Public reporting on OptiTune abuse is sparse compared with ScreenConnect or Atera.
+This entry is based on the triage observations below.</p>
+<p>This entry records a single triage from December 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>French-language unpaid-invoice reminder ("Relance - Facture impayée") spoofing a repair company, with a PDF attachment.</td>
+</tr>
+<tr>
+<td>Landing page</td>
+<td>An Adobe-branded page with an error graphic and a button reading "Click here to install <strong>Adobe OptiTune</strong>", an invented product name that borrows Adobe's brand.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A <code>Setup.exe</code> with an Adobe icon.</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>The setup installed the OptiTune service client under <code>Program Files (x86)\Bravura\OptiTune\ServiceClient\</code>.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td><code>OTService.exe /runservice</code> ran as a SYSTEM service under <code>services.exe</code>.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The service connected to the OptiTune management service on 443 and to several cloud and CDN addresses.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Correction to earlier notes:</strong> triage described the service as "injecting itself
+into legitimate Microsoft processes". The process tree shows <code>OTService.exe</code> running
+as an ordinary service alongside system processes. No injection was observed.</p>
+<h2 id="host-artifacts">Host Artifacts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path / key</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:\Program Files (x86)\Bravura\OptiTune\ServiceClient\OTService.exe</code></td>
+<td>Agent service</td>
+</tr>
+<tr>
+<td><code>…\ServiceClient\RemoteService.exe</code>, <code>RealtimeAgent.exe</code></td>
+<td>Remote-control components</td>
+</tr>
+<tr>
+<td><code>…\ServiceClient\BVScript.exe</code>, <code>OTPowerShell.exe</code></td>
+<td><strong>Remote script execution as SYSTEM</strong></td>
+</tr>
+<tr>
+<td><code>…\ServiceClient\SupportCenter.exe</code>, <code>SupportCenter.cfg</code>, <code>SupportCenter.chm</code></td>
+<td>End-user support portal and its configuration</td>
+</tr>
+<tr>
+<td><code>HKLM\SOFTWARE\Bravura\OptiTune\ServiceClient</code></td>
+<td>Agent registry configuration</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>OTPowerShell.exe</code> and <code>BVScript.exe</code> make this a ready-made remote PowerShell
+channel. Script execution through them should be expected in an intrusion.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>OptiTune</code>, <code>Bravura</code>, <code>OTService.exe</code>, <code>ServiceClient</code></li>
+<li><code>OptiTune Service Starting...</code></li>
+<li><code>manage.opti-tune.com</code>, <code>vmmanage.opti-tune.com</code></li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manage[.]opti-tune[.]com</td>
+<td>—</td>
+<td>OptiTune management service, <strong>vendor infrastructure</strong></td>
+</tr>
+<tr>
+<td>208[.]115[.]104[.]100</td>
+<td>443</td>
+<td>Management connection from <code>OTService.exe</code>; vendor-hosted</td>
+</tr>
+<tr>
+<td>20[.]97[.]190[.]220 · 20[.]72[.]235[.]82</td>
+<td>80</td>
+<td>Azure addresses contacted by the service; role not established</td>
+</tr>
+<tr>
+<td>95[.]101[.]105[.]8 · 23[.]212[.]153[.]219</td>
+<td>—</td>
+<td>CDN addresses; likely certificate or update traffic</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these addresses is attacker-owned. The account the agent enrolled into is
+the meaningful identifier. It lives in the installer and <code>SupportCenter.cfg</code>, and
+should be reported to Bravura.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The software is identified unambiguously by its install path, registry key and
+strings. The fake "Adobe OptiTune" branding is the clearest sign of abuse:
+legitimate deployments do not arrive behind an Adobe-themed invoice lure.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.bravurasoftware.com/optitune/">Bravura Software — OptiTune</a></li>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a">CISA — Protecting Against Malicious Use of Remote Monitoring and Management Software (AA23-025A)</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

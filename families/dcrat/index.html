@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCRat — Dylan Main</title>
+<meta name="description" content="Commodity .NET RAT sold and forked widely. Observed in Spanish-language judicial lures and as a payload of the Python RAT Loader, running inside csc.exe, aspnet_compiler.exe or InstallUtil.exe.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/dcrat/">
+<meta property="og:title" content="DCRat — Dylan Main">
+<meta property="og:description" content="Commodity .NET RAT sold and forked widely. Observed in Spanish-language judicial lures and as a payload of the Python RAT Loader, running inside csc.exe, aspnet_compiler.exe or InstallUtil.exe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/dcrat/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">DCRat</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>DcRat, Dark Crystal RAT</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-09</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>"DCRat" names two related things. <strong>Dark Crystal RAT</strong> is a commercial Russian-market
+backdoor sold since 2018. <strong>DcRat</strong> is an open-source AsyncRAT fork published on
+GitHub by the developer <code>qwqdanchun</code>. The strings recovered in the samples below
+belong to the open-source <strong>DcRat</strong> lineage. Both are cheap, modular .NET RATs, and
+public reporting often uses the names interchangeably.</p>
+<p>This entry records triage notes from 2023–2024. It has not been re-validated
+since, and the indicators below are historical.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Spanish-language court and criminal-proceedings notices, often with an access code for a protected archive.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>.tar</code> archive containing an executable whose name mimics a tax document.</td>
+</tr>
+<tr>
+<td>Idle period</td>
+<td>The executable waited before acting, then launched a legitimate .NET utility.</td>
+</tr>
+<tr>
+<td>Payload host</td>
+<td><code>csc.exe</code> (also seen: <code>aspnet_compiler.exe</code>, <code>InstallUtil.exe</code>) carried the RAT and held the C2 connection.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>TCP to a raw IP on a high, non-standard port.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other recorded delivery chains:</p>
+<ul>
+<li><code>.uue</code> → <code>.exe</code> → <code>.exe</code> (<code>InstallUtil.exe</code> host), 2024</li>
+<li>password-protected <code>.tbz</code> → <code>.vbs</code> → <code>.dll</code> → <code>.exe</code>, 2023</li>
+<li><code>.exe</code> → <code>.exe</code> with payloads pulled from paste sites, 2023</li>
+<li>As one of the payload <code>.bin</code> files of the <a href="/families/python-rat-loader/">Python RAT Loader</a></li>
+</ul>
+<p>The idle-then-spawn behaviour defeats sandboxes with short timeouts. Allow several
+minutes before concluding a sample is inert.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<p>Recovered from the memory of the running host process:</p>
+<ul>
+<li><code>DcRatByqwqdanchun</code></li>
+<li><code>DcRat By qwqdanchun1</code></li>
+<li><code>DcRatMutex_qwqdanchun</code>: default mutex</li>
+<li><code>DcRat Server1</code></li>
+</ul>
+<p>The author handle and default mutex are builder defaults. They are present in most
+builds observed in the wild, but a deliberate rebuild removes them.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>186[.]169[.]49[.]64</td>
+<td>8854</td>
+<td>C2 connection from <code>csc.exe</code>, 2024</td>
+</tr>
+<tr>
+<td>179[.]13[.]3[.]199</td>
+<td>—</td>
+<td>C2, 2024</td>
+</tr>
+<tr>
+<td>162[.]246[.]186[.]123</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>wins23octok[.]duckdns[.]org</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>87550[.]clmonth[.]nyashteam[.]ru</td>
+<td>—</td>
+<td>C2 and payload host, 2023</td>
+</tr>
+<tr>
+<td>94[.]142[.]138[.]11</td>
+<td>—</td>
+<td>Resolved address of the above</td>
+</tr>
+<tr>
+<td>hxxp[://]87550[.]clmonth[.]nyashteam[.]ru/Eternaltemp[.]php</td>
+<td>—</td>
+<td>Panel / gate endpoint, 2023</td>
+</tr>
+<tr>
+<td>20[.]200[.]63[.]2</td>
+<td>—</td>
+<td>C2, 2023</td>
+</tr>
+<tr>
+<td>hxxps[://]pastebin[.]com/raw/1Lzua1u5</td>
+<td>—</td>
+<td>Payload staging on a paste site, 2023</td>
+</tr>
+<tr>
+<td>hxxps[://]pasteio[.]com/download/xseZCIy7103c</td>
+<td>—</td>
+<td>Payload staging on a paste site, 2023</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paste-site hosts are legitimate services. Only the specific paste paths are
+indicators.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The open-source DcRat author strings, the default mutex and the server banner were
+all recovered from the payload host's memory, which confirms the family. Running in
+a signed .NET compiler or installer binary is the most useful behavioural trait for
+hunting, and it is shared with AsyncRAT and VenomRAT.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.splunk.com/en_us/blog/security/dark-crystal-rat-agent-deep-dive.html">Splunk — Dark Crystal RAT Agent Deep Dive</a></li>
+<li><a href="https://www.mandiant.com/resources/blog/analyzing-dark-crystal-rat-backdoor">Mandiant — Analyzing Dark Crystal RAT, a C# Backdoor</a></li>
+<li><a href="https://malpedia.caad.fkie.fraunhofer.de/details/win.dcrat">Malpedia — win.dcrat</a></li>
+<li><a href="https://bazaar.abuse.ch/browse/tag/DCRat/">MalwareBazaar — DCRat samples</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

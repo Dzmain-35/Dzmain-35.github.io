@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpyAgent — Dylan Main</title>
+<meta name="description" content="Long-running family that turns legitimate remote-access tools into a RAT through DLL sideloading. This sample shipped a Safib Assistant bundle with one out-of-place DLL, delivered by a Russian-language hotel-invoice lure.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/spyagent/">
+<meta property="og:title" content="SpyAgent — Dylan Main">
+<meta property="og:description" content="Long-running family that turns legitimate remote-access tools into a RAT through DLL sideloading. This sample shipped a Safib Assistant bundle with one out-of-place DLL, delivered by a Russian-language hotel-invoice lure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/spyagent/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">SpyAgent</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>TVRAT, TVSpy, TeamSpy, Spy-Agent</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT) / Abused remote-access software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-12-02</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>SpyAgent, also tracked as TVRAT, TVSpy and TeamSpy, has abused legitimate remote-access
+software for more than a decade. Earlier generations hijacked TeamViewer through
+DLL search-order hijacking. The goal was to capture the TeamViewer ID and password,
+hide the application window, and suppress its logging, which left the attacker with
+a fully functional remote-access session the victim could not see. More recent
+variants apply the same technique to <strong>Safib Assistant</strong>, a legitimate
+Russian remote-administration product.</p>
+<p>The strings and file layout in this sample match the Safib Assistant generation.</p>
+<p>This entry records a single triage from December 2024 and has not been
+re-validated since.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Russian-language email about a hotel guest invoice, with a PDF-themed attachment.</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>A folder containing a complete Safib Assistant installation: the main executable (renamed by the operator), its <code>ast*.dll</code> components, language packs and a <code>config.ini</code>.</td>
+</tr>
+<tr>
+<td>Anomaly</td>
+<td>One DLL in the folder, <code>SHFolder.dll</code>, carried a timestamp roughly 16 months newer than every other file in the bundle.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>The renamed main executable ran and held several outbound connections.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Two connections on TCP 44444 and one on TCP 80.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The out-of-place DLL is the finding.</strong> <code>SHFolder.dll</code> is a Windows shell library
+name that an application loads by search order. Placing a copy beside the
+executable is the classic sideloading setup this family is documented to use. The
+rest of the bundle, dated uniformly to the vendor's build, looks genuine. The DLL
+was not reversed during triage, so the sideload is inferred from layout and
+timestamps, not confirmed.</p>
+<h2 id="host-artifacts">Host Artifacts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main executable (operator-renamed)</td>
+<td>Safib Assistant client; legitimate code running under attacker control</td>
+</tr>
+<tr>
+<td><code>astclient.dll</code>, <code>AstCrp.dll</code>, <code>astprint.dll</code>, <code>astrct.dll</code>, <code>aw_sas32.dll</code></td>
+<td>Safib Assistant components</td>
+</tr>
+<tr>
+<td><code>rus.lng</code>, <code>eng.lng</code>, <code>config.ini</code></td>
+<td>Assistant language packs and configuration; the config holds the connection settings</td>
+</tr>
+<tr>
+<td><code>libcrypto-1_1.dll</code>, <code>libssl-1_1.dll</code>, <code>libcurl.dll</code>, <code>libjpeg-turbo-win.dll</code>, <code>opus.dll</code>, <code>sqlite3.dll</code></td>
+<td>Third-party dependencies shipped with Assistant</td>
+</tr>
+<tr>
+<td><code>SHFolder.dll</code></td>
+<td><strong>Suspected sideloaded DLL</strong>: timestamp inconsistent with the bundle</td>
+</tr>
+<tr>
+<td><code>.cfg</code> file created at run time</td>
+<td>Written on first execution; contents not inspected</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="identification-strings">Identification Strings</h2>
+<ul>
+<li><code>_ASSISTANT\04_Clients</code></li>
+<li><code>assistant_spt.exe</code></li>
+<li><code>Assistant system service</code></li>
+<li><code>Teamviewer</code>: present despite the Safib base, consistent with code shared across
+  the family's generations</li>
+</ul>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>46[.]243[.]182[.]51</td>
+<td>44444</td>
+<td>Suspected attacker relay / C2</td>
+</tr>
+<tr>
+<td>46[.]243[.]182[.]25</td>
+<td>44444</td>
+<td>Suspected attacker relay / C2</td>
+</tr>
+<tr>
+<td>91[.]184[.]240[.]196</td>
+<td>80</td>
+<td>Connection from the Assistant process; role not established</td>
+</tr>
+<tr>
+<td>id[.]мойассистент[.]рф (id[.]xn--80akicokc0aablc[.]xn--p1ai)</td>
+<td>—</td>
+<td><strong>Safib vendor ID service</strong>, not attacker infrastructure. Its presence shows the Assistant client is live, not that it is malicious.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>The bundle is unmistakably Safib Assistant, and the strings match the newer SpyAgent
+generation described publicly. What moves this from "a remote-access tool was
+installed" to "SpyAgent" is the anomalous <code>SHFolder.dll</code>. That rests on file
+metadata, not on analysis of the DLL itself, so the entry is marked suspected.</p>
+<p>Unsanctioned Safib Assistant, or any remote-administration client running from a
+user-writable folder, deserves investigation in an environment that does not use it.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.deepinstinct.com/blog/the-russian-spyagent-a-decade-later-and-rat-tools-remain-at-risk">Deep Instinct — The Russian SpyAgent: A Decade Later and RAT Tools Remain at Risk</a></li>
+<li><a href="https://threatresearch.ext.hp.com/investigating-threats-in-hp-sure-controller-4-2/">HP Threat Research — Investigating Threats in HP Sure Controller 4.2: TVRAT</a></li>
+<li><a href="https://www.joesandbox.com/analysis/1558734/0/html">Joe Sandbox — SpyAgent analysis</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

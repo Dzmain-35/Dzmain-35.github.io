@@ -10,7 +10,6 @@ summary: >-
   bank-transfer receipt PDF that pushes a fake Adobe Reader update; C2 panels on
   port 8080 identify themselves on their login page.
 
-draft: true
 ---
 
 ## Overview

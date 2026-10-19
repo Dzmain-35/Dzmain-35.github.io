@@ -14,7 +14,6 @@ hashes:
   - role: Reference sample (VirusTotal)
     sha256: cbef0ba226ab9524cac6cc0bb740f325324c9f6724ab9567bbe6ea223353e5fe
 
-draft: true
 ---
 
 ## Overview

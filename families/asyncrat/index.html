@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncRAT — Dylan Main</title>
+<meta name="description" content="Open-source .NET remote access trojan. Observed in Spanish-language legal-notice lures, delivered in password-protected archives and run inside InstallUtil.exe or MSBuild.exe, with dynamic-DNS C2.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/asyncrat/">
+<meta property="og:title" content="AsyncRAT — Dylan Main">
+<meta property="og:description" content="Open-source .NET remote access trojan. Observed in Spanish-language legal-notice lures, delivered in password-protected archives and run inside InstallUtil.exe or MSBuild.exe, with dynamic-DNS C2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/asyncrat/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">AsyncRAT</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Async RAT</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Analysis date</dt><dd>2024-11-27</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>AsyncRAT is an open-source .NET remote access trojan that has been public on
+GitHub since 2019. That availability makes it one of the most widely forked RAT
+codebases: VenomRAT, DCRat and a long tail of minor variants share its client
+architecture, configuration layout and much of its string table. Capabilities
+include remote shell, file management, keylogging, screen capture, and loading
+additional plugins over a TLS-encrypted C2 channel.</p>
+<p>This entry records triage notes from late 2024 and earlier sightings. It has not
+been re-validated since, and the indicators below are historical.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<p>Two delivery patterns were recorded.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Spanish-language legal and medical-negligence notices with a password-protected archive; the password was given in the email body.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td><code>.rar</code> archive containing a single executable.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>The executable launched a legitimate .NET utility (<code>InstallUtil.exe</code> or <code>MSBuild.exe</code>) as the payload host.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>The host process opened a TCP connection to a dynamic-DNS hostname on a non-standard port.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An older chain followed a longer, script-heavy path:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>PDF linking to a script download.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td><code>.js</code> → <code>.tmp</code> written to the temp folder → <code>.vbs</code> and <code>.ps1</code> plus two supporting files staged under ProgramData.</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>A <code>.dll</code> loaded through <code>regsvr32.exe</code>.</td>
+</tr>
+<tr>
+<td>Staging trick</td>
+<td>A payload was fetched from a URL ending <code>.ico</code> that actually served a script.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Host processes.</strong> AsyncRAT is routinely injected into, or launched as,
+<code>RegAsm.exe</code>, <code>MSBuild.exe</code> or <code>InstallUtil.exe</code>. A .NET Framework utility with an
+outbound connection to a dynamic-DNS host is a stronger hunting signal than any
+single string.</p>
+<p><strong>Anti-analysis.</strong> One sample declined to run while Fiddler was active.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<p>Recovered from the memory of the running host process:</p>
+<ul>
+<li><code>AsyncRAT Server0</code>: repeated many times; certificate subject fragment</li>
+<li><code>CN=AsyncRAT Server</code>: default self-signed certificate subject</li>
+<li><code>AsyncMutex_</code> prefix: the default mutex naming scheme (suffix varies per build)</li>
+<li><code>IDontExist.dll</code>: string present in the client</li>
+<li><code>fdb00e52-a214-4aa1-8fba-4357bb0072ec</code>: plaintext CLSID seen in the staging
+  script, associated with AsyncRAT tooling in public reporting</li>
+</ul>
+<p>The certificate subject and mutex prefix are default builder values. Operators who
+change them evade signatures built on these alone, so treat a hit as strong evidence
+and a miss as no evidence.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Port</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>carlosvalderrama90802[.]duckdns[.]org</td>
+<td>—</td>
+<td>C2, recovered from strings</td>
+</tr>
+<tr>
+<td>179[.]14[.]8[.]215</td>
+<td>5080</td>
+<td>C2 connection from <code>InstallUtil.exe</code></td>
+</tr>
+<tr>
+<td>modsmasync[.]duckdns[.]org</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>envio1206[.]duckdns[.]org</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>19nov2024[.]duckdns[.]org</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>robertocruzandradedomin[.]con-ip[.]com</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>melo2024[.]kozow[.]com</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>dios123[.]kozow[.]com</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>andresrosado218[.]kozow[.]com</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>ancy2024[.]kozow[.]com</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>181[.]131[.]219[.]51</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>45[.]40[.]96[.]97</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>191[.]88[.]249[.]120</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>104[.]156[.]247[.]38</td>
+<td>—</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>103[.]151[.]123[.]121</td>
+<td>—</td>
+<td>C2 (2022 sighting)</td>
+</tr>
+<tr>
+<td>hxxp[://]shakleaw[.]beget[.]tech/jok[.]ico</td>
+<td>—</td>
+<td>Script served under an <code>.ico</code> name</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dynamic-DNS providers</strong> (duckdns, kozow, con-ip) are shared services. The
+specific hostnames are actionable; the parent domains on their own are not.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Family identification rests on the default certificate subject, the server string
+repeated through memory, and the mutex prefix, all recovered from the running host
+process. The delivery chains are consistent with long-running Spanish-language
+AsyncRAT activity aimed at Colombia and the wider region.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://blog.qualys.com/vulnerabilities-threat-research/2022/08/16/asyncrat-c2-framework-overview-technical-analysis-and-detection">Qualys — AsyncRAT C2 Framework: Overview, Technical Analysis &amp; Detection</a></li>
+<li><a href="https://cyware.com/research-and-analysis/asyncrat-the-anatomy-of-a-highly-evasive-malware-fa51">Cyware — AsyncRAT: The Anatomy of a Highly Evasive Malware</a></li>
+<li><a href="https://securitynews.sonicwall.com/xmlpost/asyncrat-variant-includes-cryptostealer-capabilites/">SonicWall — AsyncRAT variant includes cryptostealer capabilities</a></li>
+<li><a href="https://bazaar.abuse.ch/browse/signature/AsyncRAT/">MalwareBazaar — AsyncRAT samples</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
