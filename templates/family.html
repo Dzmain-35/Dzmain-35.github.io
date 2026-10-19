@@ -59,7 +59,13 @@
       <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
       <div class="listing">
         {% for slug in family.meta.get('yara') %}
-        <a class="row" href="/rules/{{ slug }}/"><h3 class="mono" style="font-size:0.95rem">{{ slug }}</h3></a>
+        {% set r = rules_by_slug.get(slug) %}
+        <a class="row" href="/rules/{{ slug }}/">
+          <h3 class="mono" style="font-size:0.95rem">{{ r.name if r else slug }}</h3>
+          {% if r and r.meta.get('description') %}
+          <p class="muted small" style="margin:0.5rem 0 0">{{ r.meta.get('description') }}</p>
+          {% endif %}
+        </a>
         {% endfor %}
       </div>
       {% endif %}

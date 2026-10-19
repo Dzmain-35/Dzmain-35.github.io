@@ -285,6 +285,7 @@ def build() -> None:
         "site": site,
         "families": families,
         "rules": rules,
+        "rules_by_slug": {r.slug: r for r in rules},
         "year": date.today().year,
         "build_date": date.today().isoformat(),
     }
