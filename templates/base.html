@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZTYzOTQ2IiBkPSJNMCAwaDEwMHYxMDBIMFoiLz48L3N2Zz4=">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">{{ site.brand }}<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+      {% if rules %}<a href="/rules/">Rules</a>{% endif %}
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+{% block body %}{% endblock %}
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; {{ year }} {{ site.name }}. Built with precision.</div>
+    <div class="foot-links">
+      <a href="{{ site.github }}">GitHub</a>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

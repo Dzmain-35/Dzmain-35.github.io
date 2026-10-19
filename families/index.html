@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malware Family Library — Dylan Main</title>
+<meta name="description" content="Analysis notes, host artifacts, indicators and detection guidance for malware families analyzed by Dylan Main.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZTYzOTQ2IiBkPSJNMCAwaDEwMHYxMDBIMFoiLz48L3N2Zz4=">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="Malware Family Library — Dylan Main">
+<meta property="og:description" content="Analysis notes, host artifacts, indicators and detection guidance for malware families analyzed by Dylan Main.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">DMain<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section>
+  <div class="wrap">
+    <a class="back" href="/">&larr; Back to home</a>
+    <p class="eyebrow">Research</p>
+    <h1 class="section-title" style="margin-bottom:1rem">Malware Family Library</h1>
+    <p class="muted read" style="margin-bottom:2.5rem">
+      Analysis notes on families I've worked through — execution behavior, host artifacts,
+      identification strings and detection guidance. Confidence is stated per entry;
+      anything not independently verified is labelled as such.
+    </p>
+
+    <div class="listing">
+      <a class="row" href="/families/lx-rat/">
+        <div class="row-top">
+          <h3>LX RAT</h3>
+          <span class="conf conf-confirmed">Confirmed</span>
+<span class="tag">Remote Access Trojan (RAT)</span>        </div>
+        <p class="muted small mono" style="margin:0.5rem 0 0">aka LxBase RAT</p>
+        <p class="muted small" style="margin:0.5rem 0 0">Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.</p>
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">
+Windows / .NET &middot; analyzed 2026-10-19        </p>
+      </a>
+    </div>
+
+    <div class="notice read" style="margin-top:3rem">
+      Indicators on these pages are defanged. They reflect specific analyzed samples and
+      campaigns, not universal family identifiers — validate any signature against
+      additional malicious and benign samples before deploying it.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:Dylanmain25@yahoo.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

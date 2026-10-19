@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LX RAT — Dylan Main</title>
+<meta name="description" content="Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZTYzOTQ2IiBkPSJNMCAwaDEwMHYxMDBIMFoiLz48L3N2Zz4=">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="LX RAT — Dylan Main">
+<meta property="og:description" content="Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">DMain<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">LX RAT</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>LxBase RAT</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Analysis date</dt><dd>2026-10-19</dd></div>
+      </dl>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>LX RAT is a Windows-based .NET remote access trojan distributed commercially alongside
+LX Crypter / LX Protector. Its reported capabilities include remote command execution,
+file and process management, webcam access, proxy functionality, keylogging, and theft
+of browser credentials, session cookies, authentication tokens, and cryptocurrency
+wallet data.</p>
+<p>The analyzed infection used a JavaScript entry point, staged a temporary executable,
+and left <code>CasPol.exe</code> running as the suspected payload host. Activity included Chrome
+credential and cookie database staging, subsequent cleanup, and creation of a dated
+HTML log. Recovered strings contained explicit LX client branding and internal
+namespaces, supporting the confirmed family identification.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial execution</td>
+<td><code>explorer.exe</code> launched <code>wscript.exe</code> to execute <code>C:\Users\REM\Desktop\FontMetrics.js</code>.</td>
+</tr>
+<tr>
+<td>Script staging</td>
+<td>A copy was written to <code>%LOCALAPPDATA%\FontMetrics\FontMetrics.js</code>.</td>
+</tr>
+<tr>
+<td>Suspected persistence</td>
+<td><code>schtasks.exe</code> executed alongside creation of temporary task XML <code>5743127.xml</code>. The task action and trigger require confirmation.</td>
+</tr>
+<tr>
+<td>Payload staging</td>
+<td><code>%TEMP%\audiostreamnkfm.exe</code> and <code>%TEMP%\digestnkfm.store</code> were created and later deleted.</td>
+</tr>
+<tr>
+<td>Suspected payload host</td>
+<td><code>C:\Windows\Microsoft.NET\Framework64\v4.0.30319\CasPol.exe</code> remained running. The exact injection or loading technique was not established.</td>
+</tr>
+<tr>
+<td>Browser-data collection</td>
+<td>Chrome <code>Login Data</code>, <code>Login Data For Account</code>, <code>Network\Cookies</code>, and <code>Local State</code> were staged under a temporary directory.</td>
+</tr>
+<tr>
+<td>Cleanup</td>
+<td>Staged browser data, temporary databases, and supporting files were deleted.</td>
+</tr>
+<tr>
+<td>Potential keylogging</td>
+<td><code>%LOCALAPPDATA%\WindowsTelemetry\Logs\2026-10-19.html</code> was created. Its contents must be inspected to confirm recorded keystrokes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Browser-data staging demonstrates collection activity; successful credential decryption
+and exfiltration were not independently established.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<p>The following strings were recovered from the analyzed material:</p>
+<ul>
+<li><code>LX-CLIENT.app</code></li>
+<li><code>LXBASE.exe</code></li>
+<li><code>LX2-EMBED-HKDF</code></li>
+<li><code>LegacyLx2Pbkdf2Iterations</code></li>
+<li><code>Lx2InfoUtf8</code></li>
+<li><code>LxClient.Program.TaskScheduleData</code></li>
+<li><code>LxClient.RMR.ClDataColumn</code></li>
+<li><code>RmrlxPluginDllNeeded</code></li>
+<li><code>RmrlxPluginDllUpload</code></li>
+<li><code>LX_PYLD_08AFB55C</code></li>
+<li><code>LX_PYLD_08AFB55C.exe</code></li>
+</ul>
+<p>The assembly manifest contained:</p>
+<pre><code class="language-xml">&lt;assemblyIdentity version=&quot;1.0.0.19&quot; name=&quot;LX-CLIENT.app&quot;/&gt;
+</code></pre>
+<p>The manifest version should not be treated as a confirmed product release number.
+The hexadecimal payload suffix may vary between builds.</p>
+<h2 id="host-artifacts">Host Artifacts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%LOCALAPPDATA%\FontMetrics\FontMetrics.js</code></td>
+<td>Staged JavaScript</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\WindowsTelemetry\installed.dat</code></td>
+<td>Possible installation marker</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\WindowsTelemetry\Logs\*.html</code></td>
+<td>Potential keylog output</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\msasn1.dll</code></td>
+<td>Dropped DLL; exact role unconfirmed</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\stub_ver.dat</code></td>
+<td>Possible component version marker</td>
+</tr>
+<tr>
+<td><code>%TEMP%\c376-95cl-adc1-7451\</code></td>
+<td>Temporary browser-data staging directory</td>
+</tr>
+</tbody>
+</table></div>
+<p>The temporary staging directory included <code>.users</code>, <code>.ipc_dbs</code>, <code>.temp</code>, <code>.done</code>,
+<code>.msdata_2f720f60.dat</code>, and <code>.fontcache_6c502e0c.tmp</code>. These names should be treated
+as sample-specific until corroborated across additional infections.</p>
+<h2 id="network-indicators">Network Indicators</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tarxl[.]electronicracks[.]com</td>
+<td>Domain associated with the observed remote address</td>
+</tr>
+<tr>
+<td>207[.]56[.]137[.]196:2683</td>
+<td>Suspected C2 endpoint; 231,371 bytes recorded in the observed telemetry</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are campaign indicators, not universal family identifiers. Process ownership and
+protocol details remain to be confirmed.</p>
+<h2 id="detection-guidance">Detection Guidance</h2>
+<p>Prioritize combinations of distinctive strings such as <code>LX-CLIENT.app</code>, <code>LX2-EMBED-HKDF</code>,
+<code>LegacyLx2Pbkdf2Iterations</code>, and the <code>RmrlxPluginDll*</code> identifiers in unpacked payloads or
+process memory. Search both ASCII and UTF-16 encodings.</p>
+<p>Behavioral hunting opportunities include script execution followed by scheduled-task
+creation, unexpected activity in .NET utility processes, browser database staging in
+temporary directories, and creation of HTML logs under an application-data directory.</p>
+<p>Avoid assigning the family from <code>CasPol.exe</code>, browser theft, or LX Crypter branding alone.
+Validate candidate signatures against additional malicious and benign samples.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>ZeroBEC — Introducing LX RAT: ITR Phishing Targets Finance and Tech</li>
+<li>BI.ZONE — Threat actors target Russian businesses with new malware</li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:Dylanmain25@yahoo.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

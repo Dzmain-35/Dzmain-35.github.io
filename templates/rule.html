@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ rule.name }} — YARA — {{ site.name }}{% endblock %}
+{% block description %}{{ rule.meta.get('description') or ('YARA rule ' ~ rule.name) }}{% endblock %}
+
+{% block body %}
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">{{ rule.name }}</h1>
+      {% if rule.meta.get('description') %}
+      <p class="muted">{{ rule.meta.get('description') }}</p>
+      {% endif %}
+
+      <dl class="meta-grid">
+        {% if rule.meta.get('family') %}<div><dt>Family</dt><dd>{{ rule.meta.get('family') }}</dd></div>{% endif %}
+        {% if rule.meta.get('author') %}<div><dt>Author</dt><dd>{{ rule.meta.get('author') }}</dd></div>{% endif %}
+        {% if rule.meta.get('date') %}<div><dt>Date</dt><dd>{{ rule.meta.get('date') }}</dd></div>{% endif %}
+        {% if rule.meta.get('reference') %}<div><dt>Reference</dt><dd>{{ rule.meta.get('reference') }}</dd></div>{% endif %}
+      </dl>
+
+      <div class="prose">
+        <pre><code>{{ rule.source }}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
