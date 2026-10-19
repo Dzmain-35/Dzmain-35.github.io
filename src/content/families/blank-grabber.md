@@ -12,12 +12,6 @@ summary: >-
 
 diagram: blank-grabber-flow.svg
 
-# Reference sample linked from the original triage notes. The same link was also
-# pasted into two unrelated entries, so confirm it on MalwareBazaar before publishing.
-hashes:
-  - role: Reference sample (MalwareBazaar)
-    sha256: dc21544389191db1ecad74434878d61245f63335550a20af86d799043bfbbbec
-
 draft: true
 ---
 
