@@ -63,6 +63,15 @@
         <h2>Sample Hashes</h2>
         <div class="sample">
           <div class="sample-head">
+            <span class="sample-role">Delivery archive</span>
+<code class="sample-ext">.7z.bz2</code><span class="sample-size">1,791,488 bytes (1.71 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>52318824a68036f235820bdc127bf47de78a99d0d73e4279599a58b6a6d7879b</code></dd>
+            <dt>MD5</dt><dd><code>3b6b05917de7d7198751c51ee2999137</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
             <span class="sample-role">Invoice-themed entry point</span>
 <code class="sample-ext">.js</code><span class="sample-size">5,089,149 bytes (4.85 MB)</span>          </div>
           <dl class="hash-list">
@@ -81,11 +90,29 @@
         </div>
         <div class="sample">
           <div class="sample-head">
+            <span class="sample-role">Extensionless companion file</span>
+<code class="sample-ext">(none)</code><span class="sample-size">785,632 bytes (767.22 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>74ee5e297ade40974dd72d2b7aca92d92968189d853df4fae890605e28779722</code></dd>
+            <dt>MD5</dt><dd><code>485ddc2a3ba357bed3dfba08045a42d9</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
             <span class="sample-role">LuaJIT-named runtime component</span>
-<code class="sample-ext">.dll</code><span class="sample-size">452,152 bytes (441.55 KB)</span>          </div>
+<code class="sample-ext">libluajit.dll</code><span class="sample-size">452,152 bytes (441.55 KB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>6b53c5c6890c47de35244d5fba9c33501caa9e4fe2590699ef343d272064f710</code></dd>
             <dt>MD5</dt><dd><code>82b9edd1c7e4411b10eb84b4a5b79b53</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Visual C++ runtime-named dependency</span>
+<code class="sample-ext">vcruntime140.dll</code><span class="sample-size">123,472 bytes (120.58 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2</code></dd>
+            <dt>MD5</dt><dd><code>0d35c5e99871b4f02c490b9fd9dace34</code></dd>
           </dl>
         </div>
       </div>
@@ -97,10 +124,12 @@ credential theft, clipboard collection, screenshots, and host profiling. Public
 reporting documents Telegram-based exfiltration alongside other delivery and
 communication mechanisms. These are family capabilities; their execution must be
 established separately for each sample.</p>
-<p>This sample used an invoice-themed JavaScript file to stage an executable, an
-extensionless companion file, and runtime DLLs in the user's Documents directory.
-The executable launched with the companion file as its argument. Subsequent traffic
-included public-IP discovery, geolocation lookup, and Telegram API communication.</p>
+<p>This sample arrived as a compressed archive carrying a doubled <code>.7z.bz2</code> extension,
+which unpacked to an invoice-themed JavaScript file. That script staged an
+executable, an extensionless companion file, and runtime DLLs in the user's
+Documents directory. The executable launched with the companion file as its
+argument. Subsequent traffic included public-IP discovery, geolocation lookup, and
+Telegram API communication.</p>
 <p>The combination of a <code>libluajit.dll</code> component and the companion-file argument
 supports a <strong>LuaJIT-based loader hypothesis</strong>. It does not establish that VIP
 Keylogger itself is written in Lua, or that DLL sideloading occurred.</p>
@@ -119,6 +148,10 @@ per-build noise.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Delivery</td>
+<td>A compressed archive with a doubled <code>.7z.bz2</code> extension, containing the invoice-themed script.</td>
+</tr>
 <tr>
 <td>Initial execution</td>
 <td><code>cscript //Nologo</code> executed an invoice-themed <code>.js</code> file from the analysis case directory.</td>
@@ -201,6 +234,13 @@ per build. It is not yet validated as a family-wide pattern.</p>
 </table></div>
 <p>An executable in Documents alongside a runtime DLL and an extensionless input is a
 stronger hunting combination than any one filename.</p>
+<p>Two size observations worth following up. The entry-point script is roughly 5 MB,
+far larger than its function requires, which is consistent with padding or bulk
+obfuscation — and large enough to defeat scanners that skip files over a size
+threshold. The extensionless companion is roughly 785 KB, too large to be a short
+configuration blob and consistent with the compiled-bytecode or packed-payload
+reading of the LuaJIT hypothesis. Neither is established; both are worth measuring
+against further samples.</p>
 <h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -261,7 +301,7 @@ were demonstrated in this sample's events</strong>:</p>
 </ul>
 <p>For this case, prioritize:</p>
 <ol>
-<li>Inspecting the extensionless companion file, and confirming whether the running
+<li>Inspecting the extensionless companion file (hash below) and confirming whether the running
    process actually loads the adjacent <code>libluajit.dll</code>.</li>
 <li>Recovering the final payload and configuration from the staged files or process
    memory.</li>

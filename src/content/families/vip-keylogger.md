@@ -10,7 +10,13 @@ summary: >-
   executable alongside a LuaJIT-named runtime DLL and an extensionless companion
   file. Observed host profiling and Telegram API communication.
 
+# Listed in delivery order.
 hashes:
+  - role: Delivery archive
+    ext: .7z.bz2
+    sha256: 52318824a68036f235820bdc127bf47de78a99d0d73e4279599a58b6a6d7879b
+    md5: 3b6b05917de7d7198751c51ee2999137
+    size: 1791488
   - role: Invoice-themed entry point
     ext: .js
     sha256: 6cda358178412199443d7745310347f928d81a0a7c22c126e6777b5dcdb205a6
@@ -21,12 +27,21 @@ hashes:
     sha256: f5163ecb12e440d916b028faa34758a971f2396f12118ca0b40bdaead1108767
     md5: 879da6ceee140f0900519b58ba2b135d
     size: 31800
+  - role: Extensionless companion file
+    ext: (none)
+    sha256: 74ee5e297ade40974dd72d2b7aca92d92968189d853df4fae890605e28779722
+    md5: 485ddc2a3ba357bed3dfba08045a42d9
+    size: 785632
   - role: LuaJIT-named runtime component
-    ext: .dll
+    ext: libluajit.dll
     sha256: 6b53c5c6890c47de35244d5fba9c33501caa9e4fe2590699ef343d272064f710
     md5: 82b9edd1c7e4411b10eb84b4a5b79b53
     size: 452152
-# Still to add: the extensionless companion file, and the vcruntime140-named DLL
+  - role: Visual C++ runtime-named dependency
+    ext: vcruntime140.dll
+    sha256: 184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2
+    md5: 0d35c5e99871b4f02c490b9fd9dace34
+    size: 123472
 ---
 
 ## Overview
@@ -37,10 +52,12 @@ reporting documents Telegram-based exfiltration alongside other delivery and
 communication mechanisms. These are family capabilities; their execution must be
 established separately for each sample.
 
-This sample used an invoice-themed JavaScript file to stage an executable, an
-extensionless companion file, and runtime DLLs in the user's Documents directory.
-The executable launched with the companion file as its argument. Subsequent traffic
-included public-IP discovery, geolocation lookup, and Telegram API communication.
+This sample arrived as a compressed archive carrying a doubled `.7z.bz2` extension,
+which unpacked to an invoice-themed JavaScript file. That script staged an
+executable, an extensionless companion file, and runtime DLLs in the user's
+Documents directory. The executable launched with the companion file as its
+argument. Subsequent traffic included public-IP discovery, geolocation lookup, and
+Telegram API communication.
 
 The combination of a `libluajit.dll` component and the companion-file argument
 supports a **LuaJIT-based loader hypothesis**. It does not establish that VIP
@@ -55,6 +72,7 @@ Keylogger itself is written in Lua, or that DLL sideloading occurred.
 
 | Stage | Observed activity |
 | --- | --- |
+| Delivery | A compressed archive with a doubled `.7z.bz2` extension, containing the invoice-themed script. |
 | Initial execution | `cscript //Nologo` executed an invoice-themed `.js` file from the analysis case directory. |
 | Analysis launch context | The process ancestry included the analysis harness itself and should not be attributed to the malware without further evidence. |
 | Shell activity | `cmd.exe` and console-host processes appeared; the available events do not establish every parent-child relationship. |
@@ -82,6 +100,14 @@ per build. It is not yet validated as a family-wide pattern.
 
 An executable in Documents alongside a runtime DLL and an extensionless input is a
 stronger hunting combination than any one filename.
+
+Two size observations worth following up. The entry-point script is roughly 5 MB,
+far larger than its function requires, which is consistent with padding or bulk
+obfuscation — and large enough to defeat scanners that skip files over a size
+threshold. The extensionless companion is roughly 785 KB, too large to be a short
+configuration blob and consistent with the compiled-bytecode or packed-payload
+reading of the LuaJIT hypothesis. Neither is established; both are worth measuring
+against further samples.
 
 ## Network Indicators and Roles
 
@@ -128,7 +154,7 @@ were demonstrated in this sample's events**:
 
 For this case, prioritize:
 
-1. Inspecting the extensionless companion file, and confirming whether the running
+1. Inspecting the extensionless companion file (hash below) and confirming whether the running
    process actually loads the adjacent `libluajit.dll`.
 2. Recovering the final payload and configuration from the staged files or process
    memory.
