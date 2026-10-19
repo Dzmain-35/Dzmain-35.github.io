@@ -10,7 +10,7 @@ summary: >-
   archive, using a LuaJIT loader. Credential-recovery templates and the VIP
   Recovery banner were recovered from process memory.
 
-yara: [mal_vip_keylogger]
+yara: [mal_vip_keylogger, hunt_luajit_embedded_runtime]
 
 # Listed in delivery order.
 hashes:

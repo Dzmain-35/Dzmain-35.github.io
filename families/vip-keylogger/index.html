@@ -359,6 +359,10 @@ file growth or substituted for final file-size metadata.</p>
           <h3 class="mono" style="font-size:0.95rem">Mal_VIP_Keylogger</h3>
           <p class="muted small" style="margin:0.5rem 0 0">Identifies VIP Keylogger by its recovery banner and credential-recovery output template. Matched strings appear as UTF-16 in process memory.</p>
         </a>
+        <a class="row" href="/rules/hunt_luajit_embedded_runtime/">
+          <h3 class="mono" style="font-size:0.95rem">Hunt_LuaJIT_Embedded_Runtime</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Flags an embedded LuaJIT runtime. This is NOT a malware signature — LuaJIT is a legitimate, widely embedded scripting runtime, and this rule fires on benign software by design. Use it to surface candidates for review, paired with a family rule for attribution.</p>
+        </a>
       </div>
 
       <div class="notice">
