@@ -91,6 +91,22 @@ def defang_html(html: str) -> str:
     return "".join(out)
 
 
+def filesize(value: Any) -> str:
+    """Render a byte count as e.g. '1,605,068 bytes (1.53 MB)'."""
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return str(value)
+    out = f"{n:,} bytes"
+    if n >= 1024:
+        size = float(n)
+        for unit in ("KB", "MB", "GB"):
+            size /= 1024
+            if size < 1024:
+                return f"{out} ({size:.2f} {unit})"
+    return out
+
+
 def wrap_tables(html: str) -> str:
     """Wrap tables in a scroll container so long paths don't break narrow viewports."""
     return re.sub(
@@ -263,6 +279,7 @@ def build() -> None:
         autoescape=True,
     )
     env.filters["defang"] = defang
+    env.filters["filesize"] = filesize
 
     ctx = {
         "site": site,

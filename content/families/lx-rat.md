@@ -10,16 +10,16 @@ summary: >-
   wallet theft capability. Analyzed infection used a JavaScript entry point and
   left CasPol.exe running as the suspected payload host.
 
-# Sample hashes are the durable identifier for this entry — fill these in.
+# Sample hashes are the durable identifier for this entry.
 # Operator-chosen filenames vary per build and campaign, so they are referenced
 # by extension and role in the body rather than by name.
-hashes: []
-#  - sha256: "<64 hex chars>"
-#    role: Initial script
-#    ext: .js
-#  - sha256: "<64 hex chars>"
-#    role: Staged payload
-#    ext: .exe
+hashes:
+  - role: Initial script
+    ext: .js
+    sha256: ee9471bbec961f8548f0a9ec78d5f28db0b0e9f19ec3d18396dddcede0ba54eb
+    md5: 3e0fbcb107e3043c13750c86115d01f5
+    size: 1605068
+# Still to add: staged .exe payload, .store companion file, dropped .dll
 
 # draft: true        # uncomment to keep an entry out of the published build
 # yara: [lx_rat_strings]

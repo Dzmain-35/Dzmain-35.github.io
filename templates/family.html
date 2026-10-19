@@ -31,20 +31,23 @@
       {% if family.hashes %}
       <div class="prose">
         <h2>Sample Hashes</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>SHA-256</th><th>Type</th><th>Ext</th></tr></thead>
-            <tbody>
-              {% for h in family.hashes %}
-              <tr>
-                <td><code style="font-size:0.78em">{{ h.get('sha256', '—') }}</code></td>
-                <td>{{ h.get('role', '—') }}</td>
-                <td><code>{{ h.get('ext', '—') }}</code></td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+        {% for h in family.hashes %}
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">{{ h.get('role', 'Sample') }}</span>
+            {% if h.get('ext') %}<code class="sample-ext">{{ h.get('ext') }}</code>{% endif %}
+            {% if h.get('size') %}<span class="sample-size">{{ h.get('size')|filesize }}</span>{% endif %}
+          </div>
+          <dl class="hash-list">
+            {% if h.get('sha256') %}
+            <dt>SHA-256</dt><dd><code>{{ h.get('sha256') }}</code></dd>
+            {% endif %}
+            {% if h.get('md5') %}
+            <dt>MD5</dt><dd><code>{{ h.get('md5') }}</code></dd>
+            {% endif %}
+          </dl>
         </div>
+        {% endfor %}
       </div>
       {% endif %}
 
