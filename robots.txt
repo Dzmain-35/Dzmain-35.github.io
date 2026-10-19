@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /templates/
-Disallow: /content/
-Disallow: /static/
+Disallow: /src/
 
 Sitemap: https://dmain.co/sitemap.xml

@@ -116,9 +116,13 @@
       </div>
       {% endfor %}
     </div>
-    <div class="card" style="margin-top:2rem;max-width:var(--readw)">
-      <h3 style="margin:0 0 0.3rem;font-size:1rem">{{ site.education.degree }}</h3>
-      <div class="muted small">{{ site.education.school }}</div>
+    <div class="card" style="margin-top:2rem;max-width:var(--readw);display:flex;
+                             gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0 0 0.3rem;font-size:1rem">{{ site.education.degree }}</h3>
+        <div class="muted small">{{ site.education.school }}</div>
+      </div>
+      <a class="btn" href="mailto:{{ site.email }}?subject={{ 'Resume request' | urlencode }}">&darr; Request Resume</a>
     </div>
   </div>
 </section>
@@ -154,7 +158,22 @@
       </div>
       <div>
         <div class="card">
-          <p class="muted small" style="margin:0 0 1rem">Prefer a form? This opens your mail client with the message prefilled.</p>
+          {% if site.form_endpoint %}
+          <form action="{{ site.form_endpoint }}" method="POST">
+            <label class="f" for="cn">Name</label>
+            <input class="f" id="cn" name="name" type="text" required placeholder="Jane Smith">
+            <label class="f" for="ce">Email</label>
+            <input class="f" id="ce" name="email" type="email" required placeholder="jane@example.com">
+            <label class="f" for="cm">Message</label>
+            <textarea class="f" id="cm" name="message" rows="4" required placeholder="What's on your mind?"></textarea>
+            <input type="hidden" name="_subject" value="Portfolio contact — {{ site.name }}">
+            <button class="btn solid" type="submit">Send Message</button>
+          </form>
+          {% else %}
+          <p class="muted small" style="margin:0 0 1rem">
+            This opens your mail client with the message prefilled. If that doesn't
+            work, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> directly.
+          </p>
           <form onsubmit="event.preventDefault();var n=encodeURIComponent('Portfolio Contact from '+this.n.value);var b=encodeURIComponent('Name: '+this.n.value+'\nEmail: '+this.e.value+'\n\n'+this.m.value);window.location.href='mailto:{{ site.email }}?subject='+n+'&body='+b;">
             <label class="f" for="cn">Name</label>
             <input class="f" id="cn" name="n" type="text" required placeholder="Jane Smith">
@@ -164,6 +183,7 @@
             <textarea class="f" id="cm" name="m" rows="4" required placeholder="What's on your mind?"></textarea>
             <button class="btn solid" type="submit">Send Message</button>
           </form>
+          {% endif %}
         </div>
       </div>
     </div>

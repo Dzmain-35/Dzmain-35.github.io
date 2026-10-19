@@ -21,6 +21,7 @@ import shutil
 import sys
 from dataclasses import dataclass, field
 from datetime import date
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -29,9 +30,10 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).parent.resolve()
-CONTENT = ROOT / "content"
-TEMPLATES = ROOT / "templates"
-STATIC = ROOT / "static"
+SRC = ROOT / "src"
+CONTENT = SRC / "content"
+TEMPLATES = SRC / "templates"
+STATIC = SRC / "static"
 
 # Generated paths, tracked so --clean knows what it owns.
 OUT_INDEX = ROOT / "index.html"
@@ -284,6 +286,43 @@ def render_sitemap(site: dict[str, Any], families: list[Family], rules: list[Rul
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
+def render_feed(site: dict[str, Any], families: list[Family]) -> str:
+    """Atom feed for the family library — how threat-intel people follow research."""
+    base = str(site.get("url", "")).rstrip("/")
+    author = site.get("name", "")
+
+    def iso(d: Any) -> str:
+        return f"{d}T00:00:00Z" if d else f"{date.today().isoformat()}T00:00:00Z"
+
+    newest = families[0].analysis_date if families else None
+    entries = []
+    for f in families:
+        summary = escape(str(f.meta.get("summary") or f.title))
+        entries.append(
+            f"  <entry>\n"
+            f"    <title>{escape(f.title)}</title>\n"
+            f"    <link href=\"{base}{f.url}\"/>\n"
+            f"    <id>{base}{f.url}</id>\n"
+            f"    <updated>{iso(f.analysis_date)}</updated>\n"
+            f"    <summary>{summary}</summary>\n"
+            f"    <category term=\"{escape(str(f.meta.get('category', 'Malware')))}\"/>\n"
+            f"  </entry>"
+        )
+    body = "\n".join(entries)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <title>{escape(author)} — Malware Family Library</title>\n"
+        f'  <link href="{base}/families/"/>\n'
+        f'  <link rel="self" href="{base}/feed.xml"/>\n'
+        f"  <id>{base}/families/</id>\n"
+        f"  <updated>{iso(newest)}</updated>\n"
+        f"  <author><name>{escape(author)}</name></author>\n"
+        f"{body}\n"
+        "</feed>\n"
+    )
+
+
 def render_robots(site: dict[str, Any]) -> str:
     base = str(site.get("url", "")).rstrip("/")
     # Keep the generator's own source out of search results; the repo is public
@@ -291,9 +330,7 @@ def render_robots(site: dict[str, Any]) -> str:
     return (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /templates/\n"
-        "Disallow: /content/\n"
-        "Disallow: /static/\n\n"
+        "Disallow: /src/\n\n"
         f"Sitemap: {base}/sitemap.xml\n"
     )
 
@@ -346,6 +383,8 @@ def build() -> None:
             write(OUT_RULES / rule.slug / "index.html", tpl.render(rule=rule, page_url=rule.url, **ctx))
     prune(OUT_RULES, {r.slug for r in rules})
 
+    if families:
+        write(ROOT / "feed.xml", render_feed(site, families))
     write(ROOT / "sitemap.xml", render_sitemap(site, families, rules))
     write(ROOT / "robots.txt", render_robots(site))
 
@@ -372,7 +411,7 @@ def clean() -> None:
         if p.is_dir():
             shutil.rmtree(p)
             print(f"  removed {p.relative_to(ROOT)}/")
-    for f in (OUT_INDEX, ROOT / "sitemap.xml", ROOT / "robots.txt"):
+    for f in (OUT_INDEX, ROOT / "sitemap.xml", ROOT / "robots.txt", ROOT / "feed.xml"):
         if f.exists():
             f.unlink()
             print(f"  removed {f.name}")

@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
 <link rel="canonical" href="https://dmain.co/">
 <meta property="og:title" content="Dylan Main — Senior Cybersecurity Leader">
 <meta property="og:description" content="Threat intelligence analyst, malware researcher, and tooling engineer — building systems that help security teams detect and respond faster.">
@@ -234,9 +235,13 @@
 <li class="small">Static and dynamic malware analysis on Windows families using industry-standard tools.</li><li class="small">Co-authored FBI reports on Facebook money group fraud and a DreamBot malware variant.</li>        </ul>
       </div>
     </div>
-    <div class="card" style="margin-top:2rem;max-width:var(--readw)">
-      <h3 style="margin:0 0 0.3rem;font-size:1rem">B.S. Applied Computer Science</h3>
-      <div class="muted small">Birmingham-Southern College | Birmingham, AL</div>
+    <div class="card" style="margin-top:2rem;max-width:var(--readw);display:flex;
+                             gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0 0 0.3rem;font-size:1rem">B.S. Applied Computer Science</h3>
+        <div class="muted small">Birmingham-Southern College | Birmingham, AL</div>
+      </div>
+      <a class="btn" href="mailto:dylan@dmain.co?subject=Resume%20request">&darr; Request Resume</a>
     </div>
   </div>
 </section>
@@ -274,13 +279,16 @@
         <p class="muted">Whether you have a security question, want to discuss threat intelligence, or just want to say hi — my inbox is open.</p>
         <p class="muted small" style="margin-top:1.5rem"><strong style="color:var(--text)">Open to:</strong> Speaking engagements, threat intel consulting, tool collaboration, and interesting security research conversations.</p>
         <p style="margin-top:1.5rem">
-          <a class="btn" href="mailto:Dylanmain25@yahoo.com">Email Me</a>
+          <a class="btn" href="mailto:dylan@dmain.co">Email Me</a>
         </p>
       </div>
       <div>
         <div class="card">
-          <p class="muted small" style="margin:0 0 1rem">Prefer a form? This opens your mail client with the message prefilled.</p>
-          <form onsubmit="event.preventDefault();var n=encodeURIComponent('Portfolio Contact from '+this.n.value);var b=encodeURIComponent('Name: '+this.n.value+'\nEmail: '+this.e.value+'\n\n'+this.m.value);window.location.href='mailto:Dylanmain25@yahoo.com?subject='+n+'&body='+b;">
+          <p class="muted small" style="margin:0 0 1rem">
+            This opens your mail client with the message prefilled. If that doesn't
+            work, write to <a href="mailto:dylan@dmain.co">dylan@dmain.co</a> directly.
+          </p>
+          <form onsubmit="event.preventDefault();var n=encodeURIComponent('Portfolio Contact from '+this.n.value);var b=encodeURIComponent('Name: '+this.n.value+'\nEmail: '+this.e.value+'\n\n'+this.m.value);window.location.href='mailto:dylan@dmain.co?subject='+n+'&body='+b;">
             <label class="f" for="cn">Name</label>
             <input class="f" id="cn" name="n" type="text" required placeholder="Jane Smith">
             <label class="f" for="ce">Email</label>
@@ -303,7 +311,7 @@
     <div class="foot-links">
       <a href="https://github.com/Dzmain-35">GitHub</a>
       <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
-      <a href="mailto:Dylanmain25@yahoo.com">Email</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
     </div>
   </div>
 </footer>

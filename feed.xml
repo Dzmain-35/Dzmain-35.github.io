@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Dylan Main — Malware Family Library</title>
+  <link href="https://dmain.co/families/"/>
+  <link rel="self" href="https://dmain.co/feed.xml"/>
+  <id>https://dmain.co/families/</id>
+  <updated>2026-10-19T00:00:00Z</updated>
+  <author><name>Dylan Main</name></author>
+  <entry>
+    <title>LX RAT</title>
+    <link href="https://dmain.co/families/lx-rat/"/>
+    <id>https://dmain.co/families/lx-rat/</id>
+    <updated>2026-10-19T00:00:00Z</updated>
+    <summary>Commercially distributed .NET remote access trojan with credential, cookie and wallet theft capability. Analyzed infection used a JavaScript entry point and left CasPol.exe running as the suspected payload host.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+</feed>

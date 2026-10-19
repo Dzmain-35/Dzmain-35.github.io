@@ -10,23 +10,29 @@ which is what GitHub Pages serves.
 ## Layout
 
 ```
-build.py              the generator (~250 lines, no magic)
+build.py              the generator (~350 lines, no magic)
 requirements.txt      Jinja2, Markdown, PyYAML
-content/
-  site.yml            homepage content — bio, skills, projects, experience, writing
-  families/*.md       one Markdown file per malware family
-  rules/*.yar         YARA rules, rendered into a browsable index
-templates/*.html      Jinja2 templates
-static/style.css      all styling (design tokens at the top)
+src/
+  content/
+    site.yml          homepage content — bio, skills, projects, experience, writing
+    families/*.md     one Markdown file per malware family
+    rules/*.yar       YARA rules, rendered into a browsable index
+  templates/*.html    Jinja2 templates
+  static/style.css    all styling (design tokens at the top)
+  static/*.png        logo and favicons
 
 index.html            GENERATED — do not edit
 families/             GENERATED
 rules/                GENERATED
 assets/               GENERATED
+sitemap.xml           GENERATED
+robots.txt            GENERATED
+feed.xml              GENERATED — Atom feed of the family library
 ```
 
-Anything marked GENERATED is overwritten on every build. Edit `content/`,
-`templates/` or `static/` instead.
+Anything marked GENERATED is overwritten on every build. Edit under `src/`
+instead. Deleting a family or rule from `src/content/` also removes its
+published page on the next build.
 
 ## Building
 
@@ -43,7 +49,7 @@ the result — both work.
 
 ## Adding a malware family
 
-Create `content/families/<slug>.md`:
+Create `src/content/families/<slug>.md`:
 
 ```markdown
 ---
@@ -59,7 +65,7 @@ hashes:
     role: Initial script
     ext: .js
 # draft: true                 # uncomment to exclude from the build
-# yara: [example_rat_strings] # link to rules in content/rules/
+# yara: [example_rat_strings] # link to rules in src/content/rules/
 ---
 
 ## Overview
@@ -94,7 +100,7 @@ so writing them already-defanged in the source is fine too.
 
 ## Adding a YARA rule
 
-Drop a `.yar` file in `content/rules/`. A leading block comment supplies metadata
+Drop a `.yar` file in `src/content/rules/`. A leading block comment supplies metadata
 for the index page:
 
 ```
@@ -121,3 +127,9 @@ Two things worth checking on every family entry:
    detection logic internal.
 
 The `draft: true` frontmatter flag keeps an entry out of the build while you work on it.
+
+## Contact form
+
+`form_endpoint` in `src/content/site.yml` takes a [Formspree](https://formspree.io)
+URL. While it's empty the form falls back to opening the visitor's mail client,
+which fails silently for anyone on webmail — so set it.
