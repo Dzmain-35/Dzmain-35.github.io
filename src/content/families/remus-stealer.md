@@ -57,13 +57,18 @@ plausible statement open in their PDF reader and nothing else.
 
 | Stage | Observed activity |
 | --- | --- |
-| Delivery | A healthcare-benefits-themed `.exe` was downloaded and executed from the user's Desktop. |
+| Delivery | A healthcare-benefits-themed `.exe` was executed from the user's Desktop. The initial access vector is not established — see below. |
 | Decoy | The loader wrote a statement-themed `.pdf` into a `ViewCache` directory under `%LOCALAPPDATA%` and opened it with `ShellExecuteA`. |
 | Decoy rendering | `Acrobat.exe` opened the decoy, spawning the normal `AcroCEF.exe` browser-engine children. This subtree is legitimate Adobe Reader activity and carries no malicious signal. |
 | Payload decryption | An embedded stage was RC4-decrypted in memory. The decrypted stage is a separate PE, recorded in frontmatter by hash. |
 | Injection | `notepad.exe` was created from `System32` and written to via `WriteProcessMemory`, then resumed with `ResumeThread` — process hollowing. |
 | Collection | The hollowed `notepad.exe` is the process that carried out collection and network activity. |
 | Exfiltration | `notepad.exe` connected outbound to the C2 on TCP 8312 and posted to a `/reports` path. |
+
+**Initial access is not documented here.** How the loader reached the host — the
+delivery URL, the lure vehicle, and whether it arrived by mail, link or download —
+is outside what this entry can source publicly, and is deliberately omitted rather
+than guessed. Anyone reproducing this analysis starts from the loader hash.
 
 The injected process is the pivot that makes this detectable. A `notepad.exe` that
 was never handed a file path, that holds credential-stealer code in memory, and that
@@ -125,7 +130,6 @@ report this sample as having interacted with that address.
 | File SHA-256 | `91b3c1e1d2d4cf8c7d769ea8b74357cbca5c9cd5404f416355e3dbbd29fc0af5` | Delivery loader |
 | File SHA-256 | `b727dc5ee206aa9cd6be2c74171040595f12835fe7f6005fd912fed0138982dd` | RC4-decrypted embedded stage |
 | File SHA-256 | `5c99fe2bd139ef91b1f03d91ac4427bc4a01948e4101b32b15684088b0df1563` | Decoy document; independently decoded, exact match to the dropped file |
-| Delivery URL | hxxps[://]assets[.]apollo247[.]in/k/payloads/Apollo_HealthPass_Benefits_Kit[.]exe | Stage 1 download location. Recorded outside the sandbox run, which analyzed a submitted file and therefore could not observe the download. Whether this host is operator-controlled, abused legitimate infrastructure, or a lookalike of the Indian healthcare provider of a similar name was **not** established in this analysis — do not infer a compromise of that provider from this entry. |
 | Domain | darcy19[.]my | C2 destination |
 | IP address | 134.122.94[.]188 | C2 resolution; destination of the `notepad.exe` connection |
 | Network endpoint | 134.122.94[.]188:8312 | Observed outbound TCP destination |
