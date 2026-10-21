@@ -54,6 +54,7 @@ MD_EXTENSIONS = ["tables", "fenced_code", "attr_list", "sane_lists", "toc"]
 # Order matters: URLs scheme first, then domains, then IPs.
 _IPV4 = re.compile(r"\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\b")
 _SCHEME = re.compile(r"\b(https?|ftp)://", re.I)
+_SCHEME_DEFANGED = {"http": "hxxp", "https": "hxxps", "ftp": "fxp"}
 _DOMAIN = re.compile(
     r"\b([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
     r"(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)"
@@ -70,7 +71,7 @@ def defang(text: str) -> str:
     """
     if not text:
         return text
-    text = _SCHEME.sub(lambda m: m.group(1).lower().replace("tp", "xxp") + "[://]", text)
+    text = _SCHEME.sub(lambda m: _SCHEME_DEFANGED[m.group(1).lower()] + "[://]", text)
     text = _IPV4.sub(lambda m: "[.]".join(m.groups()), text)
     text = _DOMAIN.sub(lambda m: f"{m.group(1)}[.]{m.group(2)}", text)
     return text
