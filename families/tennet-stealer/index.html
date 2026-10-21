@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennet Stealer — Dylan Main</title>
+<meta name="description" content="Self-branded information stealer delivered through a shortcut-based chain and a Gitea-hosted payload, reporting to a Telegram bot. Family identification rests on explicit TENNET STEALER branding and TennetExtractor identifiers; in the observed run every collection category returned zero items.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/tennet-stealer/">
+<meta property="og:title" content="Tennet Stealer — Dylan Main">
+<meta property="og:description" content="Self-branded information stealer delivered through a shortcut-based chain and a Gitea-hosted payload, reporting to a Telegram bot. Family identification rests on explicit TENNET STEALER branding and TennetExtractor identifiers; in the observed run every collection category returned zero items.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/tennet-stealer/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Tennet Stealer</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Tennet</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-10-21</dd></div>
+      </dl>
+
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Shortcut using a PDF-style double extension (tax-notice lure)</span>
+<code class="sample-ext">.lnk</code><span class="sample-size">2,307 bytes (2.25 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>cd7dd9282bb26bf41a3328e4355f67f8ad126e2f1db937545ec46ed136b509b7</code></dd>
+            <dt>MD5</dt><dd><code>23400916a692e529b0109aff1a2ff31f</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Component invoked via cmd.exe; .docx-named, actual format unconfirmed</span>
+<code class="sample-ext">.docx (name only)</code><span class="sample-size">78,856 bytes (77.01 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>792595a6c803073d6d6df2d6c9e377b9c3ba78a51e1b72f7d46076f9b13cac38</code></dd>
+            <dt>MD5</dt><dd><code>6d3422d33c22d77e6fc2e1313e3ba4ee</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Associated batch script; contents and role unconfirmed</span>
+<code class="sample-ext">.bat</code><span class="sample-size">169 bytes</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>30a9b769a14a7b983dd68e1c667ca54664a61875e90b744fc5bbc64bbc88f064</code></dd>
+            <dt>MD5</dt><dd><code>38a8afd710405c468a7b305e2d229065</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Associated companion artifact; purpose unconfirmed</span>
+<code class="sample-ext">.f</code><span class="sample-size">32 bytes</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>2e340d2b9ced6ad419c031400fb974feed427cfabd0c167dea26ec732d8579be</code></dd>
+            <dt>MD5</dt><dd><code>d406619e40f52369e12ae4671b16a11a</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Associated companion artifact; purpose unconfirmed</span>
+<code class="sample-ext">.t</code><span class="sample-size">3 bytes</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04</code></dd>
+            <dt>MD5</dt><dd><code>a5ea0ad9260b1550a14cc58d2c39b03d</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Final payload, retrieved from a Gitea release; presents as an uninstaller</span>
+<code class="sample-ext">.exe</code><span class="sample-size">20,560,600 bytes (19.61 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>29d913ab19db5edd1266a9ac885c05fcccf2123b38e7a25b1578f67d37f28e53</code></dd>
+            <dt>MD5</dt><dd><code>3c692a71ac0e5341a8bc20842823bb51</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Tennet Stealer is an information-stealing family identified by its own branding. The
+payload labels itself <code>TENNET STEALER</code> in the reports it generates and carries
+<code>TennetExtractor</code> identifiers internally, which is what this entry tracks it by —
+the family name is the operator's, not an analyst coinage.</p>
+<p>This entry records a single Windows detonation. It is worth separating two things
+that are easy to conflate:</p>
+<ul>
+<li><strong>Identification is confirmed.</strong> Explicit self-branding plus internal extractor
+  identifiers plus a working Telegram reporting channel is unambiguous.</li>
+<li><strong>Stealer capability was not demonstrated.</strong> Every collection category in the
+  observed run reported zero items. The malware successfully told its operator it
+  had found nothing.</li>
+</ul>
+<p>That second point is the most interesting thing about this sample and is treated as
+a finding below rather than smoothed over.</p>
+<blockquote>
+<p>The shortcut names, the <code>.docx</code>-style filename, the companion artifact names and
+the Gitea release path are all operator-chosen and will differ between builds.
+They are referenced below by role and extension; the hashes in frontmatter are the
+durable identifiers.</p>
+</blockquote>
+<h2 id="delivery-and-execution">Delivery and Execution</h2>
+<p>The reported sequence runs:</p>
+<pre><code class="language-text">initial .lnk
+  -&gt; ZIP archive download
+  -&gt; second .lnk
+  -&gt; cmd.exe
+  -&gt; .docx-named component
+  -&gt; .exe payload (Gitea release)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial access</td>
+<td>A <code>.lnk</code> shortcut retrieves a ZIP archive containing a second <code>.lnk</code>.</td>
+</tr>
+<tr>
+<td>Shortcut execution</td>
+<td>The second shortcut invokes <code>cmd.exe</code> — a legitimate Windows binary, and the behavioral pivot in this chain.</td>
+</tr>
+<tr>
+<td>Staged component</td>
+<td><code>cmd.exe</code> runs a <code>.docx</code>-named file of 78,856 bytes. Its actual format and execution mechanism are <strong>unconfirmed</strong>.</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>A <code>.exe</code> of roughly 20.5 MB, presenting as an uninstaller, is executed. It is retrievable from a public Gitea release path.</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>The payload posts HTML-formatted reports to the Telegram Bot API.</td>
+</tr>
+</tbody>
+</table></div>
+<p>One shortcut in the chain uses a PDF-style double extension with a
+Department-of-Justice tax-notice theme, so it presents as a document in Explorer.
+<strong>Which position it occupies — initial or second — is not established</strong> by the
+available evidence, and is recorded by hash rather than assigned a stage.</p>
+<p>A <code>.bat</code> script and two very small companion artifacts (32 bytes and 3 bytes) were
+recovered alongside the chain. Their contents were not available, so their roles are
+unconfirmed; they are recorded by hash only.</p>
+<p><strong>The <code>.docx</code> filename does not establish Word or macro involvement.</strong> A 78,856-byte
+file invoked directly by <code>cmd.exe</code> is not being opened as a Word document by that
+command. The format is an open question, not a known quantity.</p>
+<h2 id="observed-behavior">Observed Behavior</h2>
+<p>Confirmed in the run:</p>
+<ul>
+<li>Collected and transmitted the victim's username, computer name, Windows version,
+  public IP address and execution time.</li>
+<li>Sent HTML-formatted reports through the Telegram Bot API.</li>
+<li>Received <code>"ok":true</code> responses, confirming the messages were accepted for the
+  configured destination chat.</li>
+<li>Generated reports with explicit Tennet branding and discrete collection
+  categories.</li>
+</ul>
+<h3 id="collection-results">Collection results</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Report category</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser cookies</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Passwords</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Payment cards</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cryptocurrency wallets</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Discord accounts</td>
+<td>0 accounts found</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>File stealer</td>
+<td>0 files found</td>
+</tr>
+</tbody>
+</table></div>
+<p>The category list establishes <strong>intended</strong> collection scope: browser cookies and
+passwords, payment cards, cryptocurrency wallets, Discord accounts, application data
+and arbitrary files. Every category returned empty.</p>
+<p><strong>Why is not established.</strong> The evidence shows the reporting path worked and the
+collection path produced nothing; it does not distinguish between a host with
+nothing to collect, deliberate restraint under analysis, and a broken build. Do not
+cite this sample as evidence that Tennet successfully steals credentials, and do not
+cite it as evidence that it cannot — neither is supported.</p>
+<p>Persistence, privilege escalation, anti-analysis behavior and inbound command
+execution were likewise not established. Telegram responses demonstrate outbound
+reporting only; <strong>no inbound command handling was observed</strong>, so calling this a
+Telegram-controlled backdoor would overstate the evidence.</p>
+<h2 id="family-identification-strings">Family Identification Strings</h2>
+<pre><code class="language-text">TennetExtractor
+TennetExtractor.__init__
+TennetExtractor.run
+TENNET STEALER
+TENNET | Apps
+TENNET | Discord
+TENNET | File Stealer
+</code></pre>
+<p>These support tracking the sample as Tennet Stealer and are the best candidates for
+content-based detection, subject to validation against additional samples and a
+benign corpus.</p>
+<p>Two observations on them. The <code>__init__</code> and <code>.run</code> identifiers follow Python naming
+conventions, which — alongside a ~20.5 MB payload — is <em>consistent with</em> a bundled
+Python interpreter. This is an inference from the strings, not a confirmed finding;
+the payload's build toolchain was not established. Separately, the <code>TENNET |</code> report
+labels are formatting in generated output rather than code identifiers, so they may
+appear only in memory or in transmitted reports rather than in the file on disk.</p>
+<h2 id="network-behavior">Network Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxxps[://]gitea[.]com/lisose6650/fh8/releases/download/v65/Uninstall-UnknownPublisher.exe</td>
+<td>Payload hosting; public Gitea release path</td>
+</tr>
+<tr>
+<td>149.154.166[.]110</td>
+<td>Observed destination for Telegram Bot API traffic</td>
+</tr>
+<tr>
+<td><code>Jigaxq2bot</code></td>
+<td>Operator's Telegram bot username</td>
+</tr>
+<tr>
+<td><code>Jigax12</code></td>
+<td>Bot display name</td>
+</tr>
+<tr>
+<td><code>8900882753</code></td>
+<td>Telegram bot ID</td>
+</tr>
+<tr>
+<td><code>5163805485</code></td>
+<td>Destination chat ID</td>
+</tr>
+<tr>
+<td><code>Sosa410</code></td>
+<td>Destination Telegram username</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The observed IP is shared Telegram infrastructure, not a Tennet indicator.</strong>
+<code>149.154.166[.]110</code> belongs to Telegram's API range and is contacted by an enormous
+volume of legitimate traffic. Blocking or alerting on it alone will generate false
+positives and detect nothing specific to this family. The bot and chat identifiers
+are tied to this sample's configuration and are the usable network indicators —
+though those rotate per build too.</p>
+<p>Abuse of a public code-hosting platform for payload delivery is the more durable
+pattern here: the release path is operator-controlled, but the hosting choice means
+delivery traffic resolves to a reputable domain.</p>
+<h2 id="indicators-of-compromise">Indicators of Compromise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Source context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File SHA-256</td>
+<td><code>cd7dd9282bb26bf41a3328e4355f67f8ad126e2f1db937545ec46ed136b509b7</code></td>
+<td><code>.lnk</code>, PDF-style double extension, tax-notice lure</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>792595a6c803073d6d6df2d6c9e377b9c3ba78a51e1b72f7d46076f9b13cac38</code></td>
+<td><code>.docx</code>-named component; format unconfirmed</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>30a9b769a14a7b983dd68e1c667ca54664a61875e90b744fc5bbc64bbc88f064</code></td>
+<td>Associated <code>.bat</code>; role unconfirmed</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>2e340d2b9ced6ad419c031400fb974feed427cfabd0c167dea26ec732d8579be</code></td>
+<td>Associated <code>.f</code> companion artifact; purpose unconfirmed</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04</code></td>
+<td>Associated <code>.t</code> companion artifact; purpose unconfirmed</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>29d913ab19db5edd1266a9ac885c05fcccf2123b38e7a25b1578f67d37f28e53</code></td>
+<td>Final <code>.exe</code> payload</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>hxxps[://]gitea[.]com/lisose6650/fh8/releases/download/v65/Uninstall-UnknownPublisher.exe</td>
+<td>Payload hosting</td>
+</tr>
+<tr>
+<td>IP address</td>
+<td>149.154.166[.]110</td>
+<td>Telegram Bot API; shared infrastructure, <strong>not</strong> family-specific</td>
+</tr>
+<tr>
+<td>Telegram bot</td>
+<td><code>Jigaxq2bot</code> (ID <code>8900882753</code>)</td>
+<td>Reporting channel for this sample's configuration</td>
+</tr>
+<tr>
+<td>Telegram chat</td>
+<td><code>5163805485</code> (<code>Sosa410</code>)</td>
+<td>Report destination</td>
+</tr>
+</tbody>
+</table></div>
+<p>Host identifiers from the analysis environment — the lab computer name and the lab's
+reported public IP — are deliberately excluded. They identify the sandbox, not the
+threat.</p>
+<h2 id="detection-notes">Detection Notes</h2>
+<p>Priority order for building detection on this chain:</p>
+<ol>
+<li><strong>The branded identifier strings.</strong> <code>TennetExtractor</code> and <code>TENNET STEALER</code> are
+   self-applied and specific. They are the only genuinely family-specific content in
+   this sample. Validate against a benign corpus first — and note the report labels
+   may live only in memory.</li>
+<li><strong>A shortcut invoking <code>cmd.exe</code> to execute a document-named file.</strong> <code>.lnk</code> files
+   are not supposed to launch command interpreters against <code>.docx</code> targets. This is
+   build-independent and survives renaming.</li>
+<li><strong>Executable downloads from code-hosting release paths.</strong> Broad on its own, but a
+   useful correlating signal when the downloading process is a script interpreter.</li>
+<li><strong>Double-extension shortcuts.</strong> A <code>.pdf.lnk</code> presenting as a document is a
+   long-standing lure pattern worth flagging generally.</li>
+</ol>
+<p>Do not build detection on the Telegram API address, on the operator-chosen
+filenames, or on the Gitea release path — all three will break or misfire.</p>
+<p>No YARA rule is published with this entry yet. The identifier strings above are the
+raw material for one, but they want validation against more than a single sample
+before a rule goes out.</p>
+<h2 id="assessment">Assessment</h2>
+<p>This sample demonstrates a shortcut-based delivery chain, abuse of a public Gitea
+release for payload hosting, and working Telegram Bot API reporting of host
+reconnaissance data. Family identification as Tennet Stealer is confirmed by explicit
+self-branding and internal extractor identifiers.</p>
+<p>Intended collection scope is broad — browser credentials and cookies, payment cards,
+wallets, Discord accounts, application data and files. None of it was realized in
+this run: every category reported zero. The sample proved it can reach its operator
+and identify its host. It did not prove it can steal anything, and the reason it came
+back empty is the open question worth answering with the next sample.</p>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
