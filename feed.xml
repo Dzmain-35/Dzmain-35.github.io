@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-10-19T00:00:00Z</updated>
+  <updated>2026-10-20T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>Remus Stealer</title>
+    <link href="https://dmain.co/families/remus-stealer/"/>
+    <id>https://dmain.co/families/remus-stealer/</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Information stealer delivered by a healthcare-benefits-themed executable that opens a decoy statement PDF, RC4-decrypts an embedded stage, and hollows notepad.exe. Collected browser credentials, wallet data and screenshots post to the C2 over HTTP with a spoofed github.com Host header.</summary>
+    <category term="Information Stealer"/>
+  </entry>
   <entry>
     <title>ConnectWise ScreenConnect</title>
     <link href="https://dmain.co/families/connectwise-screenconnect/"/>
