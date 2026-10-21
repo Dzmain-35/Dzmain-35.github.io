@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remus Stealer — Dylan Main</title>
+<meta name="description" content="Information stealer delivered by a healthcare-benefits-themed executable that opens a decoy statement PDF, RC4-decrypts an embedded stage, and hollows notepad.exe. Collected browser credentials, wallet data and screenshots post to the C2 over HTTP with a spoofed github.com Host header.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/remus-stealer/">
+<meta property="og:title" content="Remus Stealer — Dylan Main">
+<meta property="og:description" content="Information stealer delivered by a healthcare-benefits-themed executable that opens a decoy statement PDF, RC4-decrypts an embedded stage, and hollows notepad.exe. Collected browser credentials, wallet data and screenshots post to the C2 over HTTP with a spoofed github.com Host header.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/remus-stealer/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Remus Stealer</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Remus</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-10-20</dd></div>
+      </dl>
+
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Delivery loader (healthcare-benefits lure)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">273,920 bytes (267.50 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>91b3c1e1d2d4cf8c7d769ea8b74357cbca5c9cd5404f416355e3dbbd29fc0af5</code></dd>
+            <dt>MD5</dt><dd><code>636bbb79c15c675a259939cec0adf622</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">RC4-decrypted embedded stage</span>
+<code class="sample-ext">.exe</code><span class="sample-size">250,368 bytes (244.50 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>b727dc5ee206aa9cd6be2c74171040595f12835fe7f6005fd912fed0138982dd</code></dd>
+            <dt>MD5</dt><dd><code>532ae6717d20bea4271edc0b4616831c</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Decoy document (independently decoded; exact match to the dropped file)</span>
+<code class="sample-ext">.pdf</code>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>5c99fe2bd139ef91b1f03d91ac4427bc4a01948e4101b32b15684088b0df1563</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Remus Stealer is an information-stealing family targeting browser credentials,
+browser profile data, cryptocurrency wallets, host information and screen content.
+This entry records a single Windows 10 x64 detonation of a healthcare-benefits-themed
+loader.</p>
+<p>Attribution to Remus rests on network-layer signatures that fired against this exact
+sample, covering three distinct protocol stages — client registration, C2 check-in,
+and multipart upload. Three independent stages matching is stronger evidence than a
+single rule hit, which is why this entry is marked <code>confirmed</code> rather than
+<code>suspected</code>. It is worth stating plainly that the attribution is signature-derived:
+no Remus-specific identifier string was recovered from process memory in this
+analysis, as would be preferred.</p>
+<p>The loader is a two-purpose binary. It presents a decoy document to the user while
+decrypting and injecting its real payload in the background, so the victim sees a
+plausible statement open in their PDF reader and nothing else.</p>
+<blockquote>
+<p>The delivery filename, the decoy filename and the staging directory are all
+operator-chosen and will differ between builds. They are referenced below by role
+and extension; the hashes in frontmatter are the durable identifiers.</p>
+</blockquote>
+<h2 id="observed-execution">Observed Execution</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>A healthcare-benefits-themed <code>.exe</code> was executed from the user's Desktop. The initial access vector is not established — see below.</td>
+</tr>
+<tr>
+<td>Decoy</td>
+<td>The loader wrote a statement-themed <code>.pdf</code> into a <code>ViewCache</code> directory under <code>%LOCALAPPDATA%</code> and opened it with <code>ShellExecuteA</code>.</td>
+</tr>
+<tr>
+<td>Decoy rendering</td>
+<td><code>Acrobat.exe</code> opened the decoy, spawning the normal <code>AcroCEF.exe</code> browser-engine children. This subtree is legitimate Adobe Reader activity and carries no malicious signal.</td>
+</tr>
+<tr>
+<td>Payload decryption</td>
+<td>An embedded stage was RC4-decrypted in memory. The decrypted stage is a separate PE, recorded in frontmatter by hash.</td>
+</tr>
+<tr>
+<td>Injection</td>
+<td><code>notepad.exe</code> was created from <code>System32</code> and written to via <code>WriteProcessMemory</code>, then resumed with <code>ResumeThread</code> — process hollowing.</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>The hollowed <code>notepad.exe</code> is the process that carried out collection and network activity.</td>
+</tr>
+<tr>
+<td>Exfiltration</td>
+<td><code>notepad.exe</code> connected outbound to the C2 on TCP 8312 and posted to a <code>/reports</code> path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Initial access is not documented here.</strong> How the loader reached the host — the
+delivery URL, the lure vehicle, and whether it arrived by mail, link or download —
+is outside what this entry can source publicly, and is deliberately omitted rather
+than guessed. Anyone reproducing this analysis starts from the loader hash.</p>
+<p>The injected process is the pivot that makes this detectable. A <code>notepad.exe</code> that
+was never handed a file path, that holds credential-stealer code in memory, and that
+opens an outbound TCP connection to a non-standard port is an unambiguous anomaly —
+far more durable than any filename in the chain.</p>
+<h2 id="collection-scope">Collection Scope</h2>
+<p>Collection targets observed or indicated for the hollowed process:</p>
+<ul>
+<li>Browser login data and saved credentials</li>
+<li>Browser profile directories</li>
+<li>Cryptocurrency wallet data</li>
+<li>System and host information</li>
+<li>Screen capture</li>
+</ul>
+<p>These describe what the stage is built to collect. Byte volumes on the C2 channel
+establish that data left the host, but the available evidence does not enumerate
+which of these categories were successfully collected and transmitted in this run.</p>
+<h2 id="network-behavior">Network Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>darcy19[.]my</td>
+<td>C2 domain; resolved to the address below</td>
+</tr>
+<tr>
+<td>134.122.94[.]188:8312</td>
+<td>C2 endpoint, contacted by the hollowed <code>notepad.exe</code></td>
+</tr>
+<tr>
+<td>hxxp[://]darcy19[.]my:8312/reports</td>
+<td>Report-submission endpoint</td>
+</tr>
+</tbody>
+</table></div>
+<p>The C2 is plain HTTP on a non-standard port. Numerous additional paths on the same
+host and port were recorded during the run alongside <code>/reports</code>.</p>
+<p><strong>The <code>Host: github.com</code> header is spoofed.</strong> Outbound POST requests carried a
+<code>github.com</code> Host header while the connection itself went to the C2 address above.
+This is header forgery intended to make the traffic read as benign in logs that key
+on the Host field. It is <strong>not</strong> evidence that GitHub is compromised or involved,
+and any detection built on this should match the Host/destination mismatch rather
+than the GitHub name.</p>
+<h2 id="decoded-but-unexecuted-references">Decoded But Unexecuted References</h2>
+<p>The following were recovered by decoding the sample. <strong>None of them were observed in
+use during the run</strong>, and they are recorded here as leads rather than as behavior:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxxps[://]rpc[.]mevblocker[.]io</td>
+<td>RPC-related reference; use in the observed run not established</td>
+</tr>
+<tr>
+<td><code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code></td>
+<td>Decoded <code>eth_call</code> parameter; execution not confirmed</td>
+</tr>
+<tr>
+<td><code>0xc2fb26a6</code></td>
+<td>Decoded RPC selector; execution not confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Taken together these point at Ethereum RPC interaction — consistent with wallet or
+clipper functionality — but the run produced no RPC traffic. Treat this as a
+capability to look for in the next sample, not as demonstrated behavior. Do not
+report this sample as having interacted with that address.</p>
+<h2 id="indicators-of-compromise">Indicators of Compromise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+<th>Source context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File SHA-256</td>
+<td><code>91b3c1e1d2d4cf8c7d769ea8b74357cbca5c9cd5404f416355e3dbbd29fc0af5</code></td>
+<td>Delivery loader</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>b727dc5ee206aa9cd6be2c74171040595f12835fe7f6005fd912fed0138982dd</code></td>
+<td>RC4-decrypted embedded stage</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>5c99fe2bd139ef91b1f03d91ac4427bc4a01948e4101b32b15684088b0df1563</code></td>
+<td>Decoy document; independently decoded, exact match to the dropped file</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>darcy19[.]my</td>
+<td>C2 destination</td>
+</tr>
+<tr>
+<td>IP address</td>
+<td>134.122.94[.]188</td>
+<td>C2 resolution; destination of the <code>notepad.exe</code> connection</td>
+</tr>
+<tr>
+<td>Network endpoint</td>
+<td>134.122.94[.]188:8312</td>
+<td>Observed outbound TCP destination</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>hxxp[://]darcy19[.]my:8312/reports</td>
+<td>Report-submission endpoint</td>
+</tr>
+<tr>
+<td>File path</td>
+<td><code>%LOCALAPPDATA%\ViewCache\Statement_Oct-2026.pdf</code></td>
+<td>Decoy written and opened by the loader; name is operator-chosen</td>
+</tr>
+<tr>
+<td>HTTP header</td>
+<td><code>Host: github.com</code></td>
+<td>Spoofed request header; not evidence that GitHub is compromised</td>
+</tr>
+<tr>
+<td>Static URL</td>
+<td>hxxps[://]rpc[.]mevblocker[.]io</td>
+<td>Decoded RPC reference; use in the observed run not established</td>
+</tr>
+<tr>
+<td>Ethereum address</td>
+<td><code>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</code></td>
+<td>Decoded <code>eth_call</code> parameter; execution not confirmed</td>
+</tr>
+<tr>
+<td>RPC selector</td>
+<td><code>0xc2fb26a6</code></td>
+<td>Decoded request parameter; execution not confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="detection-notes">Detection Notes</h2>
+<p>Priority order for building detection on this chain:</p>
+<ol>
+<li><strong><code>notepad.exe</code> making outbound network connections.</strong> Notepad has no legitimate
+   reason to open a socket. Pair with a non-standard destination port for a
+   high-confidence, build-independent signal.</li>
+<li><strong><code>notepad.exe</code> spawned with no command-line arguments, followed by a remote
+   write.</strong> <code>WriteProcessMemory</code> into a freshly created <code>System32</code> binary, then
+   <code>ResumeThread</code>, is the hollowing sequence.</li>
+<li><strong>HTTP Host/destination mismatch.</strong> Requests claiming <code>github.com</code> while
+   connecting to an unrelated address on a non-standard port.</li>
+<li><strong>Executable writing a document into <code>%LOCALAPPDATA%</code> and immediately opening
+   it.</strong> Weaker on its own — decoy-and-open is common to many loaders — but useful
+   as a correlating signal.</li>
+</ol>
+<p>Filename-based detection on this chain will not survive the next build. No YARA rule
+is published with this entry yet.</p>
+<h2 id="assessment">Assessment</h2>
+<p>This sample demonstrates decoy-document social engineering, RC4 payload decryption,
+process hollowing into a legitimate Windows binary, and HTTP exfiltration with a
+forged Host header. Family attribution to Remus Stealer is established by
+exact-sample network signatures across registration, check-in and multipart-upload
+stages.</p>
+<p>Collection capability for browser credentials, wallets and screen content is
+indicated. The volume of data transmitted to the C2 shows exfiltration occurred;
+it does not establish which categories were collected successfully. The Ethereum
+RPC references are present in decoded content only and were not exercised in this
+run — they remain the most interesting open question on this sample.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.joesandbox.com/analysis/1989350/0/html">Joe Sandbox — analysis 1989350</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
