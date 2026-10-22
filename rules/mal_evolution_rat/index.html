@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mal_Evolution_RAT — YARA — Dylan Main</title>
+<meta name="description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/rules/mal_evolution_rat/">
+<meta property="og:title" content="Mal_Evolution_RAT — YARA — Dylan Main">
+<meta property="og:description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/rules/mal_evolution_rat/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">Mal_Evolution_RAT</h1>
+      <p class="muted">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.</p>
+
+      <dl class="meta-grid">
+<div><dt>Family</dt><dd>Evolution RAT</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-10-22</dd></div><div><dt>Reference</dt><dd>/families/evolution-rat/</dd></div>      </dl>
+
+      <div class="prose">
+        <pre><code>/*
+    name: Mal_Evolution_RAT
+    family: Evolution RAT
+    author: Dylan Main
+    date: 2026-10-22
+    description: Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.
+    reference: /families/evolution-rat/
+*/
+
+rule Mal_Evolution_RAT
+{
+    meta:
+        author      = &#34;Dylan Main&#34;
+        description = &#34;Identifies Evolution RAT by build-path artifacts and HVNC component strings&#34;
+        confidence  = &#34;medium&#34;
+        note        = &#34;Built from a single sample&#39;s strings. Validate against malicious and benign corpora before deploying. Strings appear as UTF-16 in the managed payload and in process memory, so ascii wide is required.&#34;
+
+    strings:
+        // Strong: compile-time build-path artifacts and component-specific
+        // debug and format strings
+        $s1 = &#34;Evolution RAT\\Overlord-Server&#34;                  ascii wide nocase
+        $s2 = &#34;HVNCInjection.pdb&#34;                               ascii wide nocase
+        $s3 = &#34;CloneProfile: recovered partial clone dir=&#34;      ascii wide
+        $s4 = &#34;LaunchThread: appId=%d clone=%d lite=%d kill=%d&#34; ascii wide
+        $s5 = &#34;hvnc_debug.log&#34;                                  ascii wide nocase
+        $s6 = &#34;\\ProgramData\\SniperLogs&#34;                       ascii wide nocase
+        $s7 = &#34;\\\\.\\GhostHID&#34;                                 ascii wide nocase
+
+        // Weak: user-mode hooking library, Chrome command-line flag and a
+        // masquerade path — all shared with other software
+        $w1 = &#34;MinHook could not start&#34;                         ascii wide
+        $w2 = &#34;tearing down all hooks&#34;                          ascii wide
+        $w3 = &#34;##CFG_START##&#34;                                   ascii wide
+        $w4 = &#34;%s\\WindowsDefender.exe&#34;                         ascii wide
+
+    condition:
+        2 of ($s*) or (any of ($s*) and any of ($w*))
+}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
