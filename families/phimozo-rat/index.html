@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phimozo RAT — Dylan Main</title>
+<meta name="description" content="Modular Windows remote access trojan with a web control panel, loading ten in-memory modules for desktop capture, filesystem browsing and shell access. Resolves its C2 over DNS-over-HTTPS to bypass local DNS inspection.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/phimozo-rat/">
+<meta property="og:title" content="Phimozo RAT — Dylan Main">
+<meta property="og:description" content="Modular Windows remote access trojan with a web control panel, loading ten in-memory modules for desktop capture, filesystem browsing and shell access. Resolves its C2 over DNS-over-HTTPS to bypass local DNS inspection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/phimozo-rat/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Phimozo RAT</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Phimozo</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-01</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Phimozo RAT is a modular Windows remote access trojan that lets an operator monitor
+a desktop, browse files, and issue commands through a web-based control panel. The
+client requests modules in chunks and maps them into memory rather than writing them
+to disk. During analysis it captured the desktop across two sessions and then
+enumerated files and directories. Further module paths indicate support for file
+transfer, keystroke and clipboard monitoring, process injection, and network
+tunnelling.</p>
+<blockquote>
+<p><strong>The family name is provisional.</strong> It is taken from the C2 domain, which also
+hosts the control panel, and is not a published family designation. This build may
+correspond to an already-named family under another label — the behaviour and
+artefacts below are what was observed, independent of what the family ends up
+being called. The <code>suspected</code> marking refers to that naming question, not to the
+analysis.</p>
+<p>Dropped filenames, the staging directory under <code>C:\Drivers\</code>, the scheduled-task
+name and the companion artefact name were all operator-chosen or per-build random
+in this sample, so they are referenced by extension and role rather than by name.
+Fixed paths and embedded strings, which are the durable indicators, are named.</p>
+</blockquote>
+<h2 id="delivery-and-persistence">Delivery and Persistence</h2>
+<p>The observed sample used a tax-themed filename. Execution produced the following
+chain:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial execution</td>
+<td><code>explorer.exe</code> launched a tax-themed <code>.exe</code>.</td>
+</tr>
+<tr>
+<td>Installer stage</td>
+<td>The <code>.exe</code> spawned a <code>.tmp</code> sharing its own basename, alongside an <code>is-*.tmp</code> working file — the signature pattern of an Inno Setup installer.</td>
+</tr>
+<tr>
+<td>Payload drop</td>
+<td>The final payload <code>.exe</code> was written to a randomly named directory under <code>C:\Drivers\</code>.</td>
+</tr>
+<tr>
+<td>Attempted persistence</td>
+<td><code>schtasks.exe</code> registered the payload under a 24-character random task name, with an <code>ONSTART</code> trigger and the <code>HIGHEST</code> run level. <strong>Successful registration is unverified.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed <code>C:\Drivers\</code> parent is the durable part of that path; the subdirectory
+name is not.</p>
+<h2 id="runtime-behaviour">Runtime Behaviour</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-memory module loading</td>
+<td>Client diagnostics recorded ten distinct module IDs, <code>0x01</code> through <code>0x0A</code>, mapped through <code>MemoryLoadLibrary</code>. The loader invoked <code>Module_Init</code>.</td>
+</tr>
+<tr>
+<td>System discovery</td>
+<td>The <code>sysinfo</code> module logged collection of host information. The control panel displayed the analysis hostname and account.</td>
+</tr>
+<tr>
+<td>Desktop capture</td>
+<td>The <code>screen</code> module (<code>0x05</code>) captured one monitor across two sessions of roughly 18 and 24 seconds. The client unloaded the module after the first session and reloaded it for the second.</td>
+</tr>
+<tr>
+<td>Filesystem enumeration</td>
+<td>The <code>filemgr</code> module enumerated one drive, identified the user's home directory, and returned 28 entries for a subsequent directory request. The requested path was absent from the log.</td>
+</tr>
+<tr>
+<td>Other capabilities</td>
+<td>Module paths and handler strings indicate shell commands, file upload and download, keyboard and clipboard capture, service and process management, and process injection and hollowing. The pivot worker started and entered an idle state.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Module paths and handler strings establish what the client is <strong>built</strong> to do.
+Only system discovery, desktop capture and filesystem enumeration were observed
+executing.</p>
+<h3 id="host-process">Host process</h3>
+<p>Memory from <code>C:\Windows\System32\waitfor.exe</code> contained the agent's DNS response,
+module paths, and a timestamped system-information message matching the client log
+to the millisecond. That correspondence strongly supports <code>waitfor.exe</code> hosting the
+client in that capture. <strong>The method used to load the client into the process is
+undetermined</strong>, and the memory export and installer capture carry different dates,
+so their exact relationship within the execution timeline remains unresolved.</p>
+<p><code>waitfor.exe</code> is a legitimate Windows binary — it is named here because it is the
+observed host process, not because the name is attacker-controlled.</p>
+<h2 id="command-and-control">Command and Control</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phimozo[.]com</td>
+<td>Agent lookup domain and confirmed web panel</td>
+</tr>
+<tr>
+<td>206[.]187[.]200[.]118:8801/TCP</td>
+<td>Suspected agent C2 endpoint. The DNS response recovered from <code>waitfor.exe</code> resolved the panel domain to this address, and host telemetry showed an established connection on port 8801. <strong>The socket-owning PID is unverified.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dns-over-https-resolution">DNS-over-HTTPS resolution</h3>
+<p>The agent did not use the host's configured resolver. It resolved its C2 domain over
+<strong>DNS-over-HTTPS</strong>, against two public providers:</p>
+<pre><code class="language-text">https://1.1.1.1/dns-query?name=phimozo.com&amp;type=A
+https://223.5.5.5/resolve?name=phimozo.com&amp;type=A
+https://223.5.5.5:443/resolve?name=phimozo.com&amp;type=A
+</code></pre>
+<p>The recovered response:</p>
+<pre><code class="language-json">{&quot;Status&quot;:0,&quot;TC&quot;:false,&quot;RD&quot;:true,&quot;RA&quot;:true,&quot;AD&quot;:false,&quot;CD&quot;:false,
+ &quot;Question&quot;:[{&quot;name&quot;:&quot;phimozo.com&quot;,&quot;type&quot;:1}],
+ &quot;Answer&quot;:[{&quot;name&quot;:&quot;phimozo.com&quot;,&quot;type&quot;:1,&quot;TTL&quot;:600,&quot;data&quot;:&quot;206.187.200.118&quot;}]}
+</code></pre>
+<p>This is the most operationally significant behaviour in the sample. Resolving over
+DoH means <strong>the C2 lookup never appears in local DNS logs</strong>, so any detection or
+blocking that depends on passive DNS monitoring or an internal resolver's query log
+will not see this host reaching out. Environments that rely on DNS visibility as a
+primary control should expect a gap here.</p>
+<p>The two providers are Cloudflare and AliDNS. Both are legitimate public resolvers
+and must not be alerted on directly — an alert on either will generate false
+positives at volume. The useful signal is an unexpected process making DoH requests
+at all, rather than the destination.</p>
+<h3 id="control-panel">Control panel</h3>
+<p>The panel exposes per-module routes under a session identifier, in the form
+<code>https://phimozo[.]com/#/win/&lt;module&gt;/&lt;session&gt;</code>. Routes observed include <code>screen</code>,
+<code>shell</code>, <code>files</code> and <code>netconn</code>, which corroborates the module set recovered from the
+client. The <code>/#/sessions</code> event log recorded the analysis host coming online twice
+under the same session identifier.</p>
+<h2 id="detection-and-clustering">Detection and Clustering</h2>
+<p>The strongest host-side fingerprint for this build is the combination of:</p>
+<ul>
+<li>the embedded source tree path <code>D:\fa\client\src\modules\</code></li>
+<li>module interface names such as <code>Module_GetCapability</code> and <code>Module_SetSystemToken</code></li>
+<li>the <code>client_waitfor.log</code> string in <code>waitfor.exe</code> memory</li>
+</ul>
+<p>These are build artefacts rather than campaign artefacts, so they give a way to
+cluster future samples even if the panel domain and dropped filenames change —
+which, given the domain is also the naming basis, they should be expected to.</p>
+<p>Behavioural hunting opportunities:</p>
+<ul>
+<li>an unexpected process issuing DNS-over-HTTPS requests, particularly from a
+  non-browser binary</li>
+<li>a payload executing from a randomly named subdirectory of <code>C:\Drivers\</code></li>
+<li><code>schtasks.exe</code> registering a long random task name with <code>ONSTART</code> and <code>HIGHEST</code></li>
+<li><code>waitfor.exe</code> holding an established outbound TCP connection</li>
+</ul>
+<h2 id="additional-artefacts">Additional Artefacts</h2>
+<p><code>C:\Drivers\drivers.dat</code> contained repeated <code>JELG</code> record markers. The fixed path and
+the marker string are both durable, unlike the surrounding random directory names.</p>
+<p>A companion file was found alongside the payload executable. Its displayed size
+matched the bytes written to the Inno Setup <code>is-*.tmp</code> working file. <strong>Its contents
+and role remain unconfirmed.</strong></p>
+<h2 id="assessment">Assessment</h2>
+<p>This sample demonstrates installer-based delivery under a tax-themed lure, payload
+staging beneath a fixed <code>C:\Drivers\</code> parent, attempted scheduled-task persistence at
+the highest run level, in-memory loading of ten modules, host discovery, desktop
+capture, filesystem enumeration, and C2 resolved over DNS-over-HTTPS to a confirmed
+web control panel.</p>
+<p>Unverified: whether the scheduled task registered successfully, which process owns
+the C2 socket, how the client was loaded into <code>waitfor.exe</code>, and whether any of the
+remaining modules — keylogging, clipboard capture, injection, tunnelling — executed
+rather than merely being present.</p>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

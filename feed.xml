@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-10-22T00:00:00Z</updated>
+  <updated>2026-12-01T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>Phimozo RAT</title>
+    <link href="https://dmain.co/families/phimozo-rat/"/>
+    <id>https://dmain.co/families/phimozo-rat/</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Modular Windows remote access trojan with a web control panel, loading ten in-memory modules for desktop capture, filesystem browsing and shell access. Resolves its C2 over DNS-over-HTTPS to bypass local DNS inspection.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
   <entry>
     <title>Evolution RAT</title>
     <link href="https://dmain.co/families/evolution-rat/"/>

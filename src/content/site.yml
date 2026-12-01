@@ -26,7 +26,7 @@ stats:
     label: Years in Security
   - value: "60+"
     label: Enterprise Clients
-  - value: "2"
+  - value: "3"
     label: Internal Platforms Built
   - value: "24x7"
     label: Operations Led
@@ -44,28 +44,28 @@ about:
     retrieval, process monitoring, and analysis VM hardening.
 
 skills:
-  - category: Threat Analysis & Detection
+  - category: Threat Analysis & Response
     items:
       - Malware Analysis
       - YARA Rule Engineering
       - Phishing / BEC Triage
+      - Email Threat Campaigns
       - IOC Development
-      - LATAM Threat Families
-  - category: Tooling & Engineering
+      - Incident Escalations
+  - category: Programming & Scripting
     items:
       - Python
-      - MAD (Malware Analysis Dashboard)
-      - YarWatch
-      - Shell Scripting
+      - Shell
       - "C#"
-  - category: Analysis Tools
+      - Java
+  - category: Analysis Tooling
     items:
-      - PEstudio
-      - Wireshark / Fiddler
+      - IDA Pro / x64dbg / OllyDbg
+      - YARA / MWDB
+      - REMnux / FLARE
       - Process Hacker / ProcMon
-      - OllyDbg
-      - REMnux
-      - MWDB
+      - Wireshark / Fiddler
+      - Splunk
   - category: Operations & Leadership
     items:
       - 24x7 SOC Management
@@ -83,6 +83,13 @@ projects:
       IOC tracking, string extraction, and hex view. Built from scratch in Python
       and used daily by my analyst team.
     tech: [Python, YARA, GUI, Process Monitoring, VirusTotal API]
+  - name: Malware Repository & Training Hub
+    tag: Enablement
+    description: >-
+      Centralized knowledgebase and training platform for the analyst team — malware
+      family breakdowns, IOC records, hands-on samples, assessments, and structured
+      learning paths used to onboard and level up analysts.
+    tech: [Knowledgebase, Training, Assessments]
   - name: YarWatch
     tag: Detection Engineering
     description: >-
@@ -122,17 +129,26 @@ experience:
       - Subject matter expert for customers, internal stakeholders, and sales on campaign trends and IR.
   - role: Manager, Threat Analysts
     company: Cofense — Phishing Defense Center
-    period: Jan. 2021 – June 2025
+    period: Jan. 2022 – June 2025
     bullets:
       - Led U.S. MPDR team handling 60+ enterprise clients across multiple regions and industries.
       - Built MAD — an internal malware analysis and YARA-based detection platform used to accelerate triage.
+      - Built and maintained a centralized malware training and enablement hub with hands-on samples and assessments.
       - Owned OKRs, SLOs, and analyst performance reviews to ensure investigation quality.
-  - role: Senior Threat Analyst / Team Lead
-    company: Cofense
-    period: Dec. 2020 – Jan. 2021
+  - role: Threat Analyst, Team Lead
+    company: Cofense — Phishing Defense Center
+    period: May 2020 – Jan. 2022
     bullets:
       - Directed analyst workflows for high-volume phishing and malware intake environments.
+      - Main point of escalation during live investigations, improving analytical consistency and depth.
       - Reviewed QA metrics; developed and delivered training programs to streamline onboarding.
+  - role: Threat Analyst
+    company: Cofense — Phishing Defense Center
+    period: Jan. 2019 – May 2020
+    bullets:
+      - Advanced phishing and malware triage across 40+ global enterprise environments.
+      - Malware analysis to extract IOCs and identify families and behaviors.
+      - Authored threat summaries, detection guidance, and campaign reports for customer consumption.
   - role: Researcher
     company: UAB Cyber Forensic Research Lab
     period: June 2018 – Aug. 2018

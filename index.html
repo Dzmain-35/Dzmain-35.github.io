@@ -63,7 +63,7 @@
         <div class="l">Enterprise Clients</div>
       </div>
       <div class="stat">
-        <div class="v">2</div>
+        <div class="v">3</div>
         <div class="l">Internal Platforms Built</div>
       </div>
       <div class="stat">
@@ -92,34 +92,34 @@
     <h2 class="section-title">Skills &amp; Specialties</h2>
     <div class="grid grid-4">
       <div class="card">
-        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Threat Analysis &amp; Detection</h3>
+        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Threat Analysis &amp; Response</h3>
         <ul style="list-style:none;padding:0;margin:0">
           <li class="muted small" style="padding:0.2rem 0">Malware Analysis</li>
           <li class="muted small" style="padding:0.2rem 0">YARA Rule Engineering</li>
           <li class="muted small" style="padding:0.2rem 0">Phishing / BEC Triage</li>
+          <li class="muted small" style="padding:0.2rem 0">Email Threat Campaigns</li>
           <li class="muted small" style="padding:0.2rem 0">IOC Development</li>
-          <li class="muted small" style="padding:0.2rem 0">LATAM Threat Families</li>
+          <li class="muted small" style="padding:0.2rem 0">Incident Escalations</li>
         </ul>
       </div>
       <div class="card">
-        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Tooling &amp; Engineering</h3>
+        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Programming &amp; Scripting</h3>
         <ul style="list-style:none;padding:0;margin:0">
           <li class="muted small" style="padding:0.2rem 0">Python</li>
-          <li class="muted small" style="padding:0.2rem 0">MAD (Malware Analysis Dashboard)</li>
-          <li class="muted small" style="padding:0.2rem 0">YarWatch</li>
-          <li class="muted small" style="padding:0.2rem 0">Shell Scripting</li>
+          <li class="muted small" style="padding:0.2rem 0">Shell</li>
           <li class="muted small" style="padding:0.2rem 0">C#</li>
+          <li class="muted small" style="padding:0.2rem 0">Java</li>
         </ul>
       </div>
       <div class="card">
-        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Analysis Tools</h3>
+        <h3 style="font-size:0.95rem;margin:0 0 0.9rem">Analysis Tooling</h3>
         <ul style="list-style:none;padding:0;margin:0">
-          <li class="muted small" style="padding:0.2rem 0">PEstudio</li>
-          <li class="muted small" style="padding:0.2rem 0">Wireshark / Fiddler</li>
+          <li class="muted small" style="padding:0.2rem 0">IDA Pro / x64dbg / OllyDbg</li>
+          <li class="muted small" style="padding:0.2rem 0">YARA / MWDB</li>
+          <li class="muted small" style="padding:0.2rem 0">REMnux / FLARE</li>
           <li class="muted small" style="padding:0.2rem 0">Process Hacker / ProcMon</li>
-          <li class="muted small" style="padding:0.2rem 0">OllyDbg</li>
-          <li class="muted small" style="padding:0.2rem 0">REMnux</li>
-          <li class="muted small" style="padding:0.2rem 0">MWDB</li>
+          <li class="muted small" style="padding:0.2rem 0">Wireshark / Fiddler</li>
+          <li class="muted small" style="padding:0.2rem 0">Splunk</li>
         </ul>
       </div>
       <div class="card">
@@ -148,6 +148,14 @@
         <p class="muted small" style="margin:0">Full case management and malware analysis platform featuring YARA-based file scanning, PE analysis, live process monitoring with YARA/Sigma highlighting, IOC tracking, string extraction, and hex view. Built from scratch in Python and used daily by my analyst team.</p>
         <div class="tech">
 <span>Python</span><span>YARA</span><span>GUI</span><span>Process Monitoring</span><span>VirusTotal API</span>        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:1rem;align-items:start">
+          <h3 style="margin:0 0 0.6rem;font-size:1.05rem">Malware Repository &amp; Training Hub</h3>
+<span class="tag">Enablement</span>        </div>
+        <p class="muted small" style="margin:0">Centralized knowledgebase and training platform for the analyst team — malware family breakdowns, IOC records, hands-on samples, assessments, and structured learning paths used to onboard and level up analysts.</p>
+        <div class="tech">
+<span>Knowledgebase</span><span>Training</span><span>Assessments</span>        </div>
       </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:1rem;align-items:start">
@@ -190,6 +198,12 @@
     <p class="eyebrow">Research</p>
     <h2 class="section-title">Malware Family Library</h2>
     <div class="listing">
+      <a class="row" href="/families/phimozo-rat/">
+        <div class="row-top">
+          <h3>Phimozo RAT</h3>
+          <span class="conf conf-suspected">Suspected</span>
+        </div>
+<p class="muted small" style="margin:0.5rem 0 0">Modular Windows remote access trojan with a web control panel, loading ten in-memory modules for desktop capture, filesystem browsing and shell access. Resolves its C2 over DNS-over-HTTPS to bypass local DNS inspection.</p>      </a>
       <a class="row" href="/families/evolution-rat/">
         <div class="row-top">
           <h3>Evolution RAT</h3>
@@ -202,14 +216,8 @@
           <span class="conf conf-confirmed">Confirmed</span>
         </div>
 <p class="muted small" style="margin:0.5rem 0 0">Self-branded information stealer delivered through a shortcut-based chain and a Gitea-hosted payload, reporting to a Telegram bot. Family identification rests on explicit TENNET STEALER branding and TennetExtractor identifiers; in the observed run every collection category returned zero items.</p>      </a>
-      <a class="row" href="/families/remus-stealer/">
-        <div class="row-top">
-          <h3>Remus Stealer</h3>
-          <span class="conf conf-confirmed">Confirmed</span>
-        </div>
-<p class="muted small" style="margin:0.5rem 0 0">Information stealer delivered by a healthcare-benefits-themed executable that opens a decoy statement PDF, RC4-decrypts an embedded stage, and hollows notepad.exe. Collected browser credentials, wallet data and screenshots post to the C2 over HTTP with a spoofed github.com Host header.</p>      </a>
     </div>
-    <p style="margin-top:1.5rem"><a href="/families/">All 21 families &rarr;</a></p>
+    <p style="margin-top:1.5rem"><a href="/families/">All 22 families &rarr;</a></p>
   </div>
 </section>
 
@@ -226,18 +234,25 @@
 <li class="small">Strategic and operational leadership for U.S. MPDR operations in a 24x7 enterprise environment.</li><li class="small">Primary escalation point for complex phishing, malware, and BEC investigations.</li><li class="small">Subject matter expert for customers, internal stakeholders, and sales on campaign trends and IR.</li>        </ul>
       </div>
       <div class="role">
-        <div class="when">Jan. 2021 – June 2025</div>
+        <div class="when">Jan. 2022 – June 2025</div>
         <h3>Manager, Threat Analysts</h3>
         <div class="co">Cofense — Phishing Defense Center</div>
         <ul>
-<li class="small">Led U.S. MPDR team handling 60+ enterprise clients across multiple regions and industries.</li><li class="small">Built MAD — an internal malware analysis and YARA-based detection platform used to accelerate triage.</li><li class="small">Owned OKRs, SLOs, and analyst performance reviews to ensure investigation quality.</li>        </ul>
+<li class="small">Led U.S. MPDR team handling 60+ enterprise clients across multiple regions and industries.</li><li class="small">Built MAD — an internal malware analysis and YARA-based detection platform used to accelerate triage.</li><li class="small">Built and maintained a centralized malware training and enablement hub with hands-on samples and assessments.</li><li class="small">Owned OKRs, SLOs, and analyst performance reviews to ensure investigation quality.</li>        </ul>
       </div>
       <div class="role">
-        <div class="when">Dec. 2020 – Jan. 2021</div>
-        <h3>Senior Threat Analyst / Team Lead</h3>
-        <div class="co">Cofense</div>
+        <div class="when">May 2020 – Jan. 2022</div>
+        <h3>Threat Analyst, Team Lead</h3>
+        <div class="co">Cofense — Phishing Defense Center</div>
         <ul>
-<li class="small">Directed analyst workflows for high-volume phishing and malware intake environments.</li><li class="small">Reviewed QA metrics; developed and delivered training programs to streamline onboarding.</li>        </ul>
+<li class="small">Directed analyst workflows for high-volume phishing and malware intake environments.</li><li class="small">Main point of escalation during live investigations, improving analytical consistency and depth.</li><li class="small">Reviewed QA metrics; developed and delivered training programs to streamline onboarding.</li>        </ul>
+      </div>
+      <div class="role">
+        <div class="when">Jan. 2019 – May 2020</div>
+        <h3>Threat Analyst</h3>
+        <div class="co">Cofense — Phishing Defense Center</div>
+        <ul>
+<li class="small">Advanced phishing and malware triage across 40+ global enterprise environments.</li><li class="small">Malware analysis to extract IOCs and identify families and behaviors.</li><li class="small">Authored threat summaries, detection guidance, and campaign reports for customer consumption.</li>        </ul>
       </div>
       <div class="role">
         <div class="when">June 2018 – Aug. 2018</div>
