@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>Swif.ai MDM Abuse</title>
+    <link href="https://dmain.co/families/swif-mdm-abuse/"/>
+    <id>https://dmain.co/families/swif-mdm-abuse/</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Legitimate mobile device management platform delivered inside an MSI posing as an RSVP reader, configured to enroll the endpoint into an attacker-specified Swif team. The agent download failed during analysis; enrollment was not observed.</summary>
+    <category term="Abused MDM Software"/>
+  </entry>
   <entry>
     <title>Phimozo RAT</title>
     <link href="https://dmain.co/families/phimozo-rat/"/>

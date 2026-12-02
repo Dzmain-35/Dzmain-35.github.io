@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swif.ai MDM Abuse — Dylan Main</title>
+<meta name="description" content="Legitimate mobile device management platform delivered inside an MSI posing as an RSVP reader, configured to enroll the endpoint into an attacker-specified Swif team. The agent download failed during analysis; enrollment was not observed.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/swif-mdm-abuse/">
+<meta property="og:title" content="Swif.ai MDM Abuse — Dylan Main">
+<meta property="og:description" content="Legitimate mobile device management platform delivered inside an MSI posing as an RSVP reader, configured to enroll the endpoint into an attacker-specified Swif team. The agent download failed during analysis; enrollment was not observed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/swif-mdm-abuse/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Swif.ai MDM Abuse</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Swif, Swifteam</dd></div>
+        <div><dt>Category</dt><dd>Abused MDM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-02</dd></div>
+      </dl>
+
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Swif installer helper — legitimate vendor binary, not malicious</span>
+<code class="sample-ext">ai.swif.go-script.exe</code><span class="sample-size">12,823,280 bytes (12.23 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>3bb01418687d01346535cef7d3997b860e75da8ad31380f1c6c9bf9c4af41e95</code></dd>
+            <dt>MD5</dt><dd><code>9e111d4b208ad9d6ab3f8b93fa07b42b</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Swif.ai is a legitimate mobile device management platform that organizations use to
+enroll and manage endpoints. In the analyzed sample, a Windows Installer package
+posing as an RSVP reader contained a single packaged executable: Swif's own installer
+helper, configured to retrieve the management agent and associate the device with a
+specific Swif team.</p>
+<p>The suspected objective was to bring the endpoint under unauthorized management.
+Swif's documented Windows silent installer can remove an existing MDM enrollment,
+enroll the endpoint in Swif, and install its agent — so a successful unauthorized
+enrollment would let whoever operates the receiving team deploy software and apply
+device policies. <strong>The available evidence does not establish who controlled the
+configured team.</strong></p>
+<blockquote>
+<p>Nothing in this chain is malware. Every binary involved is the vendor's own,
+signed, and present in legitimate deployments. What distinguishes this sample is
+the delivery pretext and the configured team identifier — not the files.</p>
+<p>The MSI's filename carried an RSVP-reader theme. That name is operator-chosen and
+will differ between deliveries, so it is referenced by theme rather than treated as
+an indicator. Vendor paths and binaries are named, because those are fixed.</p>
+</blockquote>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installer launch</td>
+<td>Windows Installer opened the RSVP-themed <code>.msi</code>. Static extraction of the embedded <code>product.cab</code> identified one executable: the 64-bit helper <code>ai.swif.go-script.exe</code>.</td>
+</tr>
+<tr>
+<td>Agent retrieval</td>
+<td>A WiX custom action invoked the helper with a team ID, an agent download URL, and the <code>-isFull</code> flag. The helper attempted to retrieve version 1.350.0 of <code>swifteam.exe</code> from the vendor CDN.</td>
+</tr>
+<tr>
+<td>Enrollment failure</td>
+<td>TLS certificate validation failed during the download. The subsequent <code>addTeamIfNeeded</code> step attempted to launch <code>C:\Program Files\Swifteam\swifteam.exe</code> and failed because the executable was never written.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Installer output also contained the fragment <code>Create Admin User completed successfully</code>.
+<strong>The capture did not identify an account or independently confirm one was created.</strong>
+Local account and Administrators group changes around execution time remain worth
+checking even though the agent download failed.</p>
+<h3 id="why-the-failure-should-not-be-read-as-ineffective">Why the failure should not be read as ineffective</h3>
+<p>The download failed on TLS certificate validation, not on anything the sample did or
+got wrong. Certificate validation commonly fails inside analysis environments that
+intercept TLS, so <strong>this failure may be an artifact of the analysis host rather than
+a property of the sample</strong>. On an endpoint without interception, the same installer
+would plausibly complete. Treat the observed outcome as "enrollment not reached in
+this environment," not as "this does not work."</p>
+<p>This is unverified either way — the specific validation error was not attributed to a
+cause.</p>
+<h2 id="configuration-and-identifiers">Configuration and Identifiers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Observed value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configured team ID</td>
+<td><code>6b0daf152800001e001e8840</code></td>
+</tr>
+<tr>
+<td>Installer helper path</td>
+<td><code>C:\Program Files (x86)\SwifInstaller\ai.swif.go-script.exe</code></td>
+</tr>
+<tr>
+<td>Requested agent version</td>
+<td>1.350.0</td>
+</tr>
+<tr>
+<td>Expected agent path</td>
+<td><code>C:\Program Files\Swifteam\swifteam.exe</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The team ID is the only discriminating indicator in this sample.</strong> Everything else —
+the helper, the CDN, the install paths, the agent — is identical to a legitimate Swif
+deployment. The team ID is what ties this delivery to a particular tenant, and it is
+the value to pivot on.</p>
+<h2 id="network-indicators-and-roles">Network Indicators and Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Observed role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cdn[.]swifteam[.]com</td>
+<td>Vendor CDN; source of the requested agent binary</td>
+</tr>
+</tbody>
+</table></div>
+<p>The requested URL was:</p>
+<pre><code class="language-text">https://cdn.swifteam.com/st-agent-windows/v1.350.0/swifteam.exe
+</code></pre>
+<p><strong>This is the vendor's own distribution infrastructure, not attacker
+infrastructure.</strong> Blocking or alerting on it will break legitimate Swif deployments
+and generate false positives in any environment that uses the product. All traffic in
+this chain goes to Swif's own cloud, which is exactly what makes abused management
+tooling hard to catch on network telemetry alone.</p>
+<h2 id="detection-and-triage">Detection and Triage</h2>
+<p>Search process command lines and Windows Installer logs for the <strong>exact team ID</strong>.
+That surfaces other attempts tied to the same enrollment configuration, including
+copies delivered under a different filename, and it is the one pivot that does not
+also match legitimate activity. Compare any ID found against the organization's
+approved Swif deployment records.</p>
+<p>For each matching endpoint, separate the stages — they mean different things:</p>
+<ul>
+<li>a launch of <code>ai.swif.go-script.exe</code> identifies the <strong>installer</strong> stage only</li>
+<li>a subsequent <code>swifteam.exe</code> process shows the <strong>agent</strong> actually ran</li>
+<li>neither proves management took effect; verify the resulting MDM connection and its
+  tenant against endpoint or management records</li>
+</ul>
+<p>Also worth checking on any endpoint that reached the installer stage: local account
+creations and Administrators group changes around that time, given the
+admin-user fragment in the installer output.</p>
+<h2 id="interpretation-cautions">Interpretation Cautions</h2>
+<p>The helper hash and the vendor domain <strong>appear in legitimate Swif installations</strong>.
+Neither establishes abuse on its own, and both will produce false positives if
+deployed as standalone indicators. The hash is recorded on this page to identify the
+installer stage during triage, not to be fed to a blocklist.</p>
+<p>More generally: the question in an abused-management-tool case is never "is this
+binary malicious" — it is "did this enrollment belong here." That is answered against
+the organization's own deployment records and tenant inventory, not against a hash.</p>
+<p>An organization that uses Swif legitimately should expect every artefact on this page
+except the team ID to match its own estate.</p>
+<h2 id="assessment">Assessment</h2>
+<p>This sample demonstrates a legitimate MDM platform's own installer delivered under an
+RSVP-reader pretext, configured to enroll the endpoint into a specific Swif team. The
+tool identification is unambiguous — the packaged binary is the vendor's signed
+helper.</p>
+<p>Unauthorized intent is assessed from the delivery pretext rather than established:
+nothing recovered identifies who controlled the configured team, and a Swif installer
+is not inherently out of place on a managed endpoint. Unverified: whether an
+administrator account was created, whether enrollment would succeed outside the
+analysis environment, and what the operator intended to deploy through the resulting
+management channel.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://help.swif.ai/en/articles/8678106-deploy-swif-silently-on-windows-machines">Swif — Deploy Swif silently on Windows machines</a></li>
+<li><a href="https://help.swif.ai/en/articles/7958025-how-to-add-enroll-a-windows-computer">Swif — How to add (enroll) a Windows computer</a></li>
+<li><a href="https://help.swif.ai/en/articles/14129322-understanding-the-swif-ai-windows-agent-behavior-and-self-recovery">Swif — Understanding the Swif.ai Windows agent behavior and self-recovery</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
