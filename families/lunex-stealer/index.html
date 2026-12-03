@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunex Stealer — Dylan Main</title>
+<meta name="description" content="Browser-focused stealer with a PowerShell native-messaging host and remote shell access, recovered from injected .NET compiler memory. Resolves its C2 address from an Ethereum smart contract rather than from a hardcoded domain.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/lunex-stealer/">
+<meta property="og:title" content="Lunex Stealer — Dylan Main">
+<meta property="og:description" content="Browser-focused stealer with a PowerShell native-messaging host and remote shell access, recovered from injected .NET compiler memory. Resolves its C2 address from an Ethereum smart contract rather than from a hardcoded domain.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/lunex-stealer/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Lunex Stealer</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Lunex, Lunex Explorer</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer / Remote Access</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-10-27</dd></div>
+      </dl>
+
+
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Lunex Stealer is a browser-focused information stealer with remote file and shell
+access. A memory scan of an injected <code>vbc.exe</code> process recovered a native-host
+manifest template, PowerShell code for filesystem access and command execution, and
+fully formed agent URLs.</p>
+<p>The architecture is a Chromium extension paired with a local native-messaging host:
+the manifest template carries <code>"type": "stdio"</code> and an <code>allowed_origins</code> entry of the
+form <code>chrome-extension://%s/</code>, which is how an extension is permitted to speak to a
+process on the host. The extension handles browser-resident data; the PowerShell host
+gives the operator the rest of the filesystem and a shell.</p>
+<p><code>vbc.exe</code> is the legitimate Microsoft .NET Visual Basic compiler, shipped with
+Windows. It is named here because it was the observed injection host, not because the
+name is attacker-controlled. <strong>The method used to place code into it is unresolved</strong>,
+and this capture contained no process ancestry, so the delivery chain is also open.</p>
+<blockquote>
+<p>Host-specific values — the hardware identifier recovered from this capture, and the
+process ID — are deliberately not published. The identifier is a correlation value
+for one endpoint and will not match any other environment; the <em>shape</em> of it is what
+makes the hunt work, and that shape is given below.</p>
+</blockquote>
+<h2 id="family-attribution">Family Attribution</h2>
+<p>The strongest evidence is the literal manifest description:</p>
+<pre><code class="language-json">&quot;description&quot;: &quot;Lunex Explorer Native Host&quot;
+</code></pre>
+<p>alongside the <code>stdio</code> type and the <code>chrome-extension://%s/</code> origin template.</p>
+<p>Published Lunex analysis independently documents a PowerShell native-messaging host
+registered as <code>com.lunex.explorer</code> with drive enumeration, ZIP creation, shell
+execution and command-output capture — and the PowerShell fragments recovered here
+implement exactly those capabilities. The agreement between the component name and
+its implementation is what supports the identification.</p>
+<p>The registered host name comes from public reporting. <strong>Registration on this endpoint
+was not verified</strong> — the manifest template was recovered from memory, which shows the
+component exists, not that it was installed.</p>
+<h2 id="c2-discovery-via-ethereum-smart-contract">C2 Discovery via Ethereum Smart Contract</h2>
+<p>This is the most consequential finding in the capture. The configuration did not carry
+a C2 address. It carried instructions for fetching one:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url_source</code></td>
+<td><code>contract</code></td>
+</tr>
+<tr>
+<td><code>api_url</code></td>
+<td><em>(empty)</em></td>
+</tr>
+<tr>
+<td>Contract</td>
+<td><code>0xc03718f7DB34D68EA4Ed92f4AC40221EAeb18d03</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The agent reads its C2 address from an <strong>Ethereum smart contract</strong> rather than from a
+hardcoded domain or a DGA. That matters operationally: contract storage lives on a
+public, immutable, globally replicated ledger. There is no registrar to serve a
+takedown on, no host to seize, and no single resolver to sinkhole. The operator
+updates one contract value and every deployed agent picks up a new address on its next
+read.</p>
+<p><strong>The practical consequence for defenders is that the domain is disposable and the
+contract is not.</strong> <code>1bknv[.]com</code> appeared in fully formed check-in, heartbeat and
+task-polling URLs during this capture, and is a valid indicator for it — but it should
+be treated as this week's address, not as the family's infrastructure. The contract
+address is the durable pivot.</p>
+<p>Three Ethereum RPC services appeared in memory — <code>eth[.]drpc[.]org</code>,
+<code>ethereum-rpc[.]publicnode[.]com</code> and <code>1rpc[.]io/eth</code>. <strong>These are legitimate public
+blockchain RPC providers</strong> and must not be alerted on directly; they serve a large
+volume of ordinary traffic. The useful signal is an unexpected process reading
+contract state at all, not the provider it reads through.</p>
+<p><strong>Neither half of the lookup was observed completing.</strong> The scan recovered no contract
+response tying the domain to that lookup, and no server response confirming successful
+tasking.</p>
+<h2 id="agent-routes">Agent Routes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/v1/checkin</code></td>
+<td>Initial check-in</td>
+</tr>
+<tr>
+<td><code>/api/v1/agent/config</code></td>
+<td>Configuration retrieval</td>
+</tr>
+<tr>
+<td><code>/api/v1/agent/ping?hwid=&lt;HWID&gt;</code></td>
+<td>Heartbeat</td>
+</tr>
+<tr>
+<td><code>/api/v1/agent/tasks?hwid=&lt;HWID&gt;</code></td>
+<td>Task polling</td>
+</tr>
+<tr>
+<td><code>/api/v1/agent/tasks/%llu/ack</code></td>
+<td>Task acknowledgment template</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>%llu</code> format specifier in the acknowledgment template indicates task IDs are
+unsigned 64-bit integers — the template is from the client's own code, not from an
+observed request.</p>
+<h2 id="collection-and-remote-access-capabilities">Collection and Remote-Access Capabilities</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Evidence recovered from memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser credentials and sessions</td>
+<td><code>Login Data</code>, <code>Login Data For Account</code>, <code>Network\Cookies</code>, <code>login-data.zip</code>, and dedicated routes for passwords, raw password data, cookies and tokens</td>
+</tr>
+<tr>
+<td>Autofill and payment data</td>
+<td><code>Web Data</code>, <code>autofill</code>, <code>credit_cards</code>, <code>local_stored_cvc</code>, with <code>/api/v1/ext/autofill</code> and <code>/api/v1/ext/cards</code></td>
+</tr>
+<tr>
+<td>Cryptocurrency wallets</td>
+<td>A list of browser-extension IDs, <code>wallet.zip</code>, a <code>wallet_type</code> multipart field, and <code>/api/v1/ext/wallets</code></td>
+</tr>
+<tr>
+<td>Telegram and file-transfer clients</td>
+<td><code>/api/v1/ext/telegram</code> and <code>/api/v1/ext/ftp</code>, plus FileZilla's <code>sitemanager.xml</code> and <code>recentservers.xml</code>, and WinSCP's <code>WinSCP.ini</code></td>
+</tr>
+<tr>
+<td>Remote file and shell access</td>
+<td>PowerShell fragments for listing drives and directory entries, packaging files into ZIP archives, launching <code>cmd.exe</code> or PowerShell, and capturing standard output and error</td>
+</tr>
+</tbody>
+</table></div>
+<p>These establish what the agent is <strong>built</strong> to do. <strong>Successful collection and
+exfiltration were not observed in this run</strong> — recovered strings and routes describe
+capability, not activity.</p>
+<p>Worth noting what the FileZilla and WinSCP targets imply: both store saved server
+credentials, so this reaches past the browser into the victim's own infrastructure
+access.</p>
+<h2 id="endpoint-artifacts">Endpoint Artifacts</h2>
+<p>Recovered under the analyzed user's profile, where <code>&lt;HWID&gt;</code> is a 64-hex-character
+host identifier:</p>
+<pre><code class="language-text">%LOCALAPPDATA%\Packages\Extensions\&lt;HWID&gt;-agent
+%LOCALAPPDATA%\Packages\Extensions\&lt;HWID&gt;\e0\host
+%LOCALAPPDATA%\Packages\Extensions\&lt;HWID&gt;\e0\assets
+%LOCALAPPDATA%\Packages\Extensions\&lt;HWID&gt;\e0\rules
+%LOCALAPPDATA%\Packages\Extensions\&lt;HWID&gt;\e0\p\Default
+</code></pre>
+<p>The <code>\Packages\Extensions\</code> parent and the <code>e0</code> subdirectory layout are fixed; the
+identifier is not.</p>
+<h3 id="best-cross-host-hunt">Best cross-host hunt</h3>
+<p>Look for <code>\Packages\Extensions\&lt;64 hex characters&gt;\e0\host</code> on disk. Then take the
+identifier found on each endpoint and pivot it into proxy or EDR telemetry for
+<code>/api/v1/agent/ping?hwid=</code> and <code>/api/v1/agent/tasks?hwid=</code>.</p>
+<p>That preserves the relationship observed in this capture — local path identifier
+equals C2 URL identifier — while letting both the identifier and the C2 domain vary.
+It is a structural hunt rather than an indicator match, which is the right shape given
+contract-based C2 discovery makes the domain disposable.</p>
+<h2 id="relationship-to-the-earlier-lunex-case">Relationship to the Earlier Lunex Case</h2>
+<p>An earlier case recorded <code>TaskBroker</code> spawning a <code>resproxy</code>-prefixed executable with a
+random suffix, and a <code>Roaming\Microsoft\WindowsApps\Cache\Runtime</code> path. This capture
+adds a different observation point: Lunex agent and native-host artefacts in injected
+<code>.NET</code> compiler memory.</p>
+<p>The two records support tracking under the same family. They do <strong>not</strong> establish a
+shared operator, and this capture contained no region-level attribution. BYOVD
+activity, successful collection, and exfiltration all remain unverified for this run.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: Lunex component identification from the recovered manifest description and
+its agreement with published reporting on the <code>com.lunex.explorer</code> native-messaging
+host; a full agent route set; a configuration directing C2 discovery to an Ethereum
+smart contract; and capability strings for browser credential, cookie, autofill,
+payment-card, wallet, messaging and file-transfer-client theft, plus remote shell and
+file access.</p>
+<p>Unverified: how code was placed into the host process, the delivery chain, whether the
+native-messaging host was actually registered on this endpoint, whether the contract
+lookup resolved, whether any tasking succeeded, and whether any data was collected or
+exfiltrated.</p>
+<p>The contract-based C2 design is the part worth carrying forward. Indicator lists built
+around the observed domain will decay quickly by design; detection that keys on the
+local path structure, the agent route shape, or an unexpected process reading Ethereum
+contract state will not.</p>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

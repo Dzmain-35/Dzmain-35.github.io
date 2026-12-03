@@ -31,6 +31,14 @@
     <category term="Remote Access Trojan (RAT)"/>
   </entry>
   <entry>
+    <title>Lunex Stealer</title>
+    <link href="https://dmain.co/families/lunex-stealer/"/>
+    <id>https://dmain.co/families/lunex-stealer/</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <summary>Browser-focused stealer with a PowerShell native-messaging host and remote shell access, recovered from injected .NET compiler memory. Resolves its C2 address from an Ethereum smart contract rather than from a hardcoded domain.</summary>
+    <category term="Information Stealer / Remote Access"/>
+  </entry>
+  <entry>
     <title>Evolution RAT</title>
     <link href="https://dmain.co/families/evolution-rat/"/>
     <id>https://dmain.co/families/evolution-rat/</id>
