@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMM_Breeze_Agent — YARA — Dylan Main</title>
+<meta name="description" content="Product identification for the Breeze RMM agent and its components. This is NOT a malware signature — it matches legitimate Breeze deployments by design, and a hit requires deployment-authorization context to mean anything.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/rules/rmm_breeze_agent/">
+<meta property="og:title" content="RMM_Breeze_Agent — YARA — Dylan Main">
+<meta property="og:description" content="Product identification for the Breeze RMM agent and its components. This is NOT a malware signature — it matches legitimate Breeze deployments by design, and a hit requires deployment-authorization context to mean anything.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/rules/rmm_breeze_agent/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">RMM_Breeze_Agent</h1>
+      <p class="muted">Product identification for the Breeze RMM agent and its components. This is NOT a malware signature — it matches legitimate Breeze deployments by design, and a hit requires deployment-authorization context to mean anything.</p>
+
+      <dl class="meta-grid">
+<div><dt>Family</dt><dd>Breeze RMM</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Reference</dt><dd>/families/breeze-rmm-abuse/</dd></div>      </dl>
+
+      <div class="prose">
+        <pre><code>/*
+    name: RMM_Breeze_Agent
+    family: Breeze RMM
+    author: Dylan Main
+    date: 2026-12-15
+    description: Product identification for the Breeze RMM agent and its components. This is NOT a malware signature — it matches legitimate Breeze deployments by design, and a hit requires deployment-authorization context to mean anything.
+    reference: /families/breeze-rmm-abuse/
+*/
+
+rule RMM_Breeze_Agent
+{
+    meta:
+        description = &#34;Identifies Breeze RMM agent and supporting components&#34;
+        author      = &#34;Dylan Main&#34;
+        date        = &#34;2026-12-15&#34;
+        family      = &#34;Breeze RMM&#34;
+        category    = &#34;RMM&#34;
+        severity    = &#34;informational&#34;
+        note        = &#34;Product identification only. Matches legitimate installations. Never alert on this alone — pair it with enrollment-authorization context.&#34;
+
+    strings:
+        // Product strings — distinctive enough to stand alone for identification
+        $a1 = &#34;Breeze RMM User Helper&#34; ascii wide nocase
+        $a2 = &#34;Breeze RMM Watchdog&#34; ascii wide nocase
+        $a3 = &#34;Copyright (c) Breeze RMM&#34; ascii wide nocase
+
+        // Component names
+        $b1 = &#34;breeze-agent.exe&#34; ascii wide nocase
+        $b2 = &#34;breeze-user-helper.exe&#34; ascii wide nocase
+        $b3 = &#34;breeze-watchdog.exe&#34; ascii wide nocase
+        $b4 = &#34;breeze-agent-ipc&#34; ascii wide nocase
+        $b5 = &#34;Breeze-LUA-Discovery&#34; ascii wide nocase
+
+        // Configuration environment variables
+        $c1 = &#34;BREEZE_SERVER_URL&#34; ascii wide
+        $c2 = &#34;BREEZE_PAM_ENABLED&#34; ascii wide
+        $c3 = &#34;BREEZE_OWNERSHIP_EPOCH&#34; ascii wide
+        $c4 = &#34;BREEZE_TUNNEL_DIAG&#34; ascii wide
+
+        // Install paths and the PAM elevation account
+        $d1 = &#34;\\ProgramData\\Breeze\\&#34; ascii wide nocase
+        $d2 = &#34;\\Program Files\\Breeze\\&#34; ascii wide nocase
+        $d3 = &#34;~breeze_elev&#34; ascii wide nocase
+
+    condition:
+        any of ($a*) or
+        3 of ($b*) or
+        (2 of ($c*) and 1 of ($d*)) or
+        (2 of ($b*) and 1 of ($d*))
+}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

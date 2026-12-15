@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>Breeze RMM Abuse</title>
+    <link href="https://dmain.co/families/breeze-rmm-abuse/"/>
+    <id>https://dmain.co/families/breeze-rmm-abuse/</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Legitimate open-source RMM platform deployed through an MSI impersonating Zoom, with the enrollment token and attacker management server concealed in the filename behind padded whitespace. The management connection succeeded.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
   <entry>
     <title>Silent Loader</title>
     <link href="https://dmain.co/families/silent-loader/"/>

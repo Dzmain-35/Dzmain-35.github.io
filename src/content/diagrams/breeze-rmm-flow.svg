@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 900" class="flow" role="img"
+     aria-label="Breeze RMM abuse flow: Zoom-themed MSI, filename-based enrollment, agent and watchdog installation, helper processes, and WebSocket management connection">
+  <title>Breeze RMM abuse execution flow</title>
+
+  <defs>
+    <marker id="br-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .br-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .br-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .br-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .br-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .br-sub    { fill: #8b8fa8; font-size: 11px; }
+    .br-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .br-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .br-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#br-arrow); }
+    .br-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="br-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="br-sub" x="100" y="23">observed</text>
+  <rect class="br-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="br-sub" x="280" y="23">not confirmed</text>
+
+  <!-- delivery -->
+  <text class="br-stage" x="10" y="58">DELIVERY</text>
+  <rect class="br-box" x="10" y="66" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="90">Zoom-themed MSI</text>
+  <text class="br-sub" x="26" y="108">44,937,216 bytes &#183; unmodified vendor release suspected</text>
+  <path class="br-line" d="M 310 124 L 310 150"/>
+
+  <rect class="br-box" x="10" y="152" width="600" height="48" rx="3"/>
+  <text class="br-lbl" x="26" y="182">Windows Installer execution</text>
+  <path class="br-line" d="M 310 200 L 310 226"/>
+
+  <!-- enrollment: the mechanism -->
+  <text class="br-stage" x="10" y="220">ENROLLMENT</text>
+  <rect class="br-box-hi" x="10" y="228" width="600" height="70" rx="3"/>
+  <text class="br-lbl" x="26" y="252">Enrollment read from the filename</text>
+  <text class="br-sub" x="26" y="270">Zoom + whitespace + (TOKEN@HOST).msi</text>
+  <text class="br-tag" x="26" y="290">NO FILE MODIFICATION &#183; HASH MAY MATCH A LEGITIMATE RELEASE</text>
+  <path class="br-line" d="M 310 298 L 310 324"/>
+
+  <!-- installation -->
+  <text class="br-stage" x="10" y="318">INSTALLATION</text>
+  <rect class="br-box" x="10" y="326" width="600" height="48" rx="3"/>
+  <text class="br-lbl" x="26" y="356">Breeze RMM deployed to C:\Program Files\Breeze\</text>
+  <path class="br-line" d="M 310 374 L 310 400"/>
+
+  <!-- agent + watchdog -->
+  <rect class="br-box" x="10" y="402" width="295" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="426">breeze-agent.exe</text>
+  <text class="br-sub" x="26" y="444">primary management agent</text>
+
+  <rect class="br-box" x="315" y="402" width="295" height="58" rx="3"/>
+  <text class="br-lbl" x="331" y="426">breeze-watchdog.exe</text>
+  <text class="br-sub" x="331" y="444">health monitoring &#183; respawns the agent</text>
+
+  <path class="br-line" d="M 157 460 L 157 486"/>
+
+  <!-- helpers -->
+  <rect class="br-box" x="10" y="488" width="145" height="50" rx="3"/>
+  <text class="br-lbl" x="24" y="510" style="font-size:12px">System helper</text>
+  <text class="br-sub" x="24" y="528">--role system</text>
+
+  <rect class="br-box" x="160" y="488" width="145" height="50" rx="3"/>
+  <text class="br-lbl" x="174" y="510" style="font-size:12px">User helper</text>
+  <text class="br-sub" x="174" y="528">--role user</text>
+
+  <path class="br-line" d="M 157 538 L 157 562"/>
+
+  <!-- c2 -->
+  <text class="br-stage" x="10" y="558">CHANNEL</text>
+  <rect class="br-box" x="10" y="566" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="590">WebSocket connection established</text>
+  <text class="br-sub" x="26" y="608">wss:// &#183; port 443 &#183; /api/v1/agent-ws/&lt;AGENT_ID&gt;/ws</text>
+  <path class="br-line" d="M 310 624 L 310 650"/>
+
+  <rect class="br-box-hi" x="10" y="652" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="676">breeze[.]onlinepdfdrive[.]online</text>
+  <text class="br-tag" x="26" y="696">CONNECTION CONFIRMED &#183; SUSPECTED SELF-HOSTED PANEL</text>
+  <path class="br-line" d="M 310 710 L 310 736"/>
+
+  <!-- outcome -->
+  <rect class="br-box-sus" x="10" y="738" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="762">Remote administration of the endpoint</text>
+  <text class="br-sus" x="26" y="782">NO OPERATOR ACTIVITY OR COMMANDS OBSERVED</text>
+
+  <text class="br-sub" x="10" y="832">The watchdog restarts the agent, so terminating the agent alone does not remediate.</text>
+  <text class="br-sub" x="10" y="852">Enrollment lives in the filename, so renaming the sample destroys the campaign evidence.</text>
+</svg>

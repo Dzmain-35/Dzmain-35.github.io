@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breeze RMM Abuse — Dylan Main</title>
+<meta name="description" content="Legitimate open-source RMM platform deployed through an MSI impersonating Zoom, with the enrollment token and attacker management server concealed in the filename behind padded whitespace. The management connection succeeded.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/breeze-rmm-abuse/">
+<meta property="og:title" content="Breeze RMM Abuse — Dylan Main">
+<meta property="og:description" content="Legitimate open-source RMM platform deployed through an MSI impersonating Zoom, with the enrollment token and attacker management server concealed in the filename behind padded whitespace. The management connection succeeded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/breeze-rmm-abuse/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Breeze RMM Abuse</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Breeze, Breeze Agent, Breeze RMM</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows / Go</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-15</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 900" class="flow" role="img"
+     aria-label="Breeze RMM abuse flow: Zoom-themed MSI, filename-based enrollment, agent and watchdog installation, helper processes, and WebSocket management connection">
+  <title>Breeze RMM abuse execution flow</title>
+
+  <defs>
+    <marker id="br-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .br-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .br-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .br-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .br-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .br-sub    { fill: #8b8fa8; font-size: 11px; }
+    .br-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .br-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .br-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#br-arrow); }
+    .br-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="br-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="br-sub" x="100" y="23">observed</text>
+  <rect class="br-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="br-sub" x="280" y="23">not confirmed</text>
+
+  <!-- delivery -->
+  <text class="br-stage" x="10" y="58">DELIVERY</text>
+  <rect class="br-box" x="10" y="66" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="90">Zoom-themed MSI</text>
+  <text class="br-sub" x="26" y="108">44,937,216 bytes &#183; unmodified vendor release suspected</text>
+  <path class="br-line" d="M 310 124 L 310 150"/>
+
+  <rect class="br-box" x="10" y="152" width="600" height="48" rx="3"/>
+  <text class="br-lbl" x="26" y="182">Windows Installer execution</text>
+  <path class="br-line" d="M 310 200 L 310 226"/>
+
+  <!-- enrollment: the mechanism -->
+  <text class="br-stage" x="10" y="220">ENROLLMENT</text>
+  <rect class="br-box-hi" x="10" y="228" width="600" height="70" rx="3"/>
+  <text class="br-lbl" x="26" y="252">Enrollment read from the filename</text>
+  <text class="br-sub" x="26" y="270">Zoom + whitespace + (TOKEN@HOST).msi</text>
+  <text class="br-tag" x="26" y="290">NO FILE MODIFICATION &#183; HASH MAY MATCH A LEGITIMATE RELEASE</text>
+  <path class="br-line" d="M 310 298 L 310 324"/>
+
+  <!-- installation -->
+  <text class="br-stage" x="10" y="318">INSTALLATION</text>
+  <rect class="br-box" x="10" y="326" width="600" height="48" rx="3"/>
+  <text class="br-lbl" x="26" y="356">Breeze RMM deployed to C:\Program Files\Breeze\</text>
+  <path class="br-line" d="M 310 374 L 310 400"/>
+
+  <!-- agent + watchdog -->
+  <rect class="br-box" x="10" y="402" width="295" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="426">breeze-agent.exe</text>
+  <text class="br-sub" x="26" y="444">primary management agent</text>
+
+  <rect class="br-box" x="315" y="402" width="295" height="58" rx="3"/>
+  <text class="br-lbl" x="331" y="426">breeze-watchdog.exe</text>
+  <text class="br-sub" x="331" y="444">health monitoring &#183; respawns the agent</text>
+
+  <path class="br-line" d="M 157 460 L 157 486"/>
+
+  <!-- helpers -->
+  <rect class="br-box" x="10" y="488" width="145" height="50" rx="3"/>
+  <text class="br-lbl" x="24" y="510" style="font-size:12px">System helper</text>
+  <text class="br-sub" x="24" y="528">--role system</text>
+
+  <rect class="br-box" x="160" y="488" width="145" height="50" rx="3"/>
+  <text class="br-lbl" x="174" y="510" style="font-size:12px">User helper</text>
+  <text class="br-sub" x="174" y="528">--role user</text>
+
+  <path class="br-line" d="M 157 538 L 157 562"/>
+
+  <!-- c2 -->
+  <text class="br-stage" x="10" y="558">CHANNEL</text>
+  <rect class="br-box" x="10" y="566" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="590">WebSocket connection established</text>
+  <text class="br-sub" x="26" y="608">wss:// &#183; port 443 &#183; /api/v1/agent-ws/&lt;AGENT_ID&gt;/ws</text>
+  <path class="br-line" d="M 310 624 L 310 650"/>
+
+  <rect class="br-box-hi" x="10" y="652" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="676">breeze[.]onlinepdfdrive[.]online</text>
+  <text class="br-tag" x="26" y="696">CONNECTION CONFIRMED &#183; SUSPECTED SELF-HOSTED PANEL</text>
+  <path class="br-line" d="M 310 710 L 310 736"/>
+
+  <!-- outcome -->
+  <rect class="br-box-sus" x="10" y="738" width="600" height="58" rx="3"/>
+  <text class="br-lbl" x="26" y="762">Remote administration of the endpoint</text>
+  <text class="br-sus" x="26" y="782">NO OPERATOR ACTIVITY OR COMMANDS OBSERVED</text>
+
+  <text class="br-sub" x="10" y="832">The watchdog restarts the agent, so terminating the agent alone does not remediate.</text>
+  <text class="br-sub" x="10" y="852">Enrollment lives in the filename, so renaming the sample destroys the campaign evidence.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Zoom-impersonating installer — may match an unmodified vendor release</span>
+<code class="sample-ext">.msi</code><span class="sample-size">44,937,216 bytes (42.86 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>06f155315a094d3d9b0a013d0016d5649ad0011ef073bb7f6b90f55f7993e68d</code></dd>
+            <dt>MD5</dt><dd><code>729b55f96f1543b0df6370a7fed22c34</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Breeze RMM is a legitimate open-source remote monitoring and management platform
+(AGPL-3.0, published by LanternOps) offering remote desktop, script execution,
+endpoint administration and monitoring across Windows, macOS and Linux, self-hosted
+or vendor-managed.</p>
+<p>In the observed campaign, an MSI impersonating Zoom carried a Breeze enrollment
+configuration pointing at an attacker-associated management server. On execution it
+deployed the Breeze agent, watchdog and helper processes, and established a WebSocket
+connection to that server. <strong>The management connection succeeded.</strong> Interactive
+operator activity and follow-on commands were not observed.</p>
+<blockquote>
+<p>The installer filename is the payload. Everything else — the MSI, the agent, the
+helpers, the watchdog — is the vendor's own unmodified software.</p>
+</blockquote>
+<h2 id="filename-based-enrollment">Filename-Based Enrollment</h2>
+<p>This is the mechanism that makes the campaign work, and it defeats hash-based
+detection by design.</p>
+<p>Breeze supports supplying a bootstrap token and management server <strong>in the installer
+filename</strong>, so an administrator can download one release MSI and rename it per
+deployment. The documented convention is:</p>
+<pre><code class="language-text">Breeze Agent (TOKEN@HOST).msi
+</code></pre>
+<p>The observed sample followed that convention while impersonating Zoom:</p>
+<pre><code class="language-text">Zoom                    (XXXXXXXXXX@breeze.onlinepdfdrive.online).msi
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Zoom</code></td>
+<td>Application impersonation</td>
+</tr>
+<tr>
+<td>Padded whitespace</td>
+<td>Pushes the enrollment block out of view in file dialogs, download prompts and mail clients that truncate long names</td>
+</tr>
+<tr>
+<td>10-character token</td>
+<td>Bootstrap enrollment token (withheld — see Interpretation Cautions)</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>Token / server delimiter</td>
+</tr>
+<tr>
+<td>breeze[.]onlinepdfdrive[.]online</td>
+<td>Attacker-associated management server</td>
+</tr>
+</tbody>
+</table></div>
+<p>The consequences are worth stating plainly:</p>
+<ul>
+<li><strong>Legitimate and malicious deployments can share an identical SHA-256.</strong> The file is
+  not modified; only its name is.</li>
+<li><strong>The management server may be absent from the installer's static strings</strong>, so
+  static analysis of the MSI can yield nothing.</li>
+<li><strong>A valid vendor digital signature survives renaming.</strong></li>
+<li>Antivirus reasonably classifies the binary as legitimate administrative software.
+  The observed sample returned <strong>1/73 on VirusTotal</strong> (as <em>HackTool</em>) and produced no
+  static YARA matches.</li>
+<li>Two unrelated actors can run identical binaries against separate infrastructure.</li>
+</ul>
+<p><strong>Renaming samples to their hash during automated ingestion destroys the only
+campaign evidence this family carries.</strong> That is the single most important operational
+note here — preserve the original filename, whitespace included.</p>
+<h2 id="observed-execution-and-behavior">Observed Execution and Behavior</h2>
+<p>Observed command lines:</p>
+<pre><code class="language-text">&quot;C:\Program Files\Breeze\breeze-agent.exe&quot; run
+&quot;C:\Program Files\Breeze\breeze-user-helper.exe&quot; user-helper --role system
+&quot;C:\Program Files\Breeze\breeze-user-helper.exe&quot; user-helper --role user
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>breeze-agent.exe</code></td>
+<td>Primary management agent</td>
+</tr>
+<tr>
+<td><code>breeze-user-helper.exe</code> (×2)</td>
+<td>Session operations — one SYSTEM, one interactive user</td>
+</tr>
+<tr>
+<td><code>breeze-watchdog.exe</code></td>
+<td>Agent health monitoring and recovery</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two helper processes running under separate roles is normal Breeze architecture: a
+Windows service in Session 0 cannot reach interactive desktop sessions directly, so a
+user-context helper bridges that gap.</p>
+<h2 id="installation-artifacts">Installation Artifacts</h2>
+<p>Directories:</p>
+<pre><code class="language-text">C:\Program Files\Breeze\
+C:\Program Files\Breeze Helper\
+C:\ProgramData\Breeze\{data,logs,run}\
+</code></pre>
+<p>Executables: <code>breeze-agent.exe</code>, <code>breeze-user-helper.exe</code>, <code>breeze-watchdog.exe</code>,
+<code>breeze-backup.exe</code>, and <code>breeze-helper.exe</code> under <code>Breeze Helper\</code>.</p>
+<p>Configuration of investigative value:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:\ProgramData\Breeze\agent.yaml</code></td>
+<td>Holds <code>server_url:</code> — check for additional management infrastructure</td>
+</tr>
+<tr>
+<td><code>C:\ProgramData\Breeze\secrets.yaml</code></td>
+<td>Enrollment and credential material</td>
+</tr>
+<tr>
+<td><code>C:\ProgramData\Breeze\logs\agent.log</code></td>
+<td>Connection history, including the successful WebSocket connection</td>
+</tr>
+<tr>
+<td><code>C:\ProgramData\Breeze\data\audit.jsonl</code></td>
+<td>Agent-side audit trail</td>
+</tr>
+<tr>
+<td><code>C:\ProgramData\Breeze\run\agent.lock</code></td>
+<td>Instance lock</td>
+</tr>
+</tbody>
+</table></div>
+<p>These paths were recovered from strings. Individual file creation should be confirmed
+against filesystem or endpoint telemetry.</p>
+<h2 id="persistence">Persistence</h2>
+<p>Service identifiers <code>BreezeAgent</code> and <code>BreezeWatchdog</code>, with the corresponding
+registry keys under <code>HKLM\SYSTEM\CurrentControlSet\Services\</code>.</p>
+<p><strong>The watchdog is the remediation problem.</strong> It exists to restart the agent after
+unexpected interruption, so terminating <code>breeze-agent.exe</code> alone will not remove
+access — the watchdog brings it back. Remediation has to address the service
+registrations and the watchdog together.</p>
+<p>The watchdog was observed running. Direct service registration and restart behaviour
+were not independently verified.</p>
+<h2 id="privileged-access-management">Privileged Access Management</h2>
+<p>Breeze's PAM functionality uses a dedicated elevation account. The agent checked for
+it and the check failed:</p>
+<pre><code class="language-text">elevation account does not exist:
+NetUserGetInfo ~breeze_elev failed:
+The user name could not be found.
+</code></pre>
+<p>So the agent looked for <code>~breeze_elev</code> and did not find it. <strong>No account creation or
+privilege escalation was confirmed</strong> — but the account name is worth hunting for
+across the estate, since its presence would indicate a deployment that got further
+than this one.</p>
+<p>Associated paths: <code>C:\ProgramData\Breeze\data\pam\intercept-queue\queue.jsonl</code>,
+<code>pam-lifetime-ledger.json</code>, <code>pam-support-name.json</code>.</p>
+<h2 id="remote-desktop">Remote Desktop</h2>
+<p>Breeze supports WebRTC-based remote desktop. The agent attempted to initialise it and
+hit a permissions problem:</p>
+<pre><code class="language-text">OpenH264 DLL not found next to the executable
+agent data directory is not verified as SYSTEM/Administrators-only
+remote desktop will use placeholder encoder
+</code></pre>
+<p>Associated strings include <code>desktop_ice_trickle</code> and
+<code>openh264-2.4.1-win64.dll</code>, expected at
+<code>C:\ProgramData\Breeze\data\openh264-2.4.1-win64.dll</code>.</p>
+<p>Initialisation is established; <strong>successful interactive remote access is not</strong>.</p>
+<h2 id="command-and-control">Command and Control</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breeze[.]onlinepdfdrive[.]online</td>
+<td>Management server (suspected self-hosted panel)</td>
+</tr>
+<tr>
+<td>onlinepdfdrive[.]online</td>
+<td>Root domain</td>
+</tr>
+<tr>
+<td>Port 443</td>
+<td>HTTPS / WSS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recovered URLs and configuration:</p>
+<pre><code class="language-text">https://breeze.onlinepdfdrive.online
+https://breeze.onlinepdfdrive.online/api/v1/workspace/agent/crawl-config
+wss://breeze.onlinepdfdrive.online/api/v1/agent-ws/&lt;AGENT_ID&gt;/ws
+
+server_url: https://breeze.onlinepdfdrive.online
+</code></pre>
+<p>The connection log confirms the agent reached the configured infrastructure:</p>
+<pre><code class="language-text">level=INFO msg=connected component=websocket
+server=https://breeze.onlinepdfdrive.online
+</code></pre>
+<p>A PDF-themed root domain carrying a Zoom-themed installer suggests an operator
+building infrastructure around common business-productivity pretexts rather than
+around one lure.</p>
+<p>One further string, <code>wss://*.2breeze.app</code>, was recovered from a Content Security
+Policy reference. <strong>Treat it as a vendor product artefact</strong> until evidence
+establishes otherwise — it is not campaign infrastructure on the evidence here.</p>
+<h2 id="identification-strings">Identification Strings</h2>
+<p>Product identification — these indicate Breeze, not abuse:</p>
+<pre><code class="language-text">Breeze RMM User Helper      Breeze-LUA-Discovery
+Breeze RMM Watchdog         breeze-agent-ipc
+Copyright (c) Breeze RMM    \\.\pipe\breeze-agent-ipc
+BreezeAgent / BreezeWatchdog
+</code></pre>
+<p>Configuration: <code>BREEZE_SERVER_URL</code>, <code>BREEZE_BACKUP_SERVER_URL</code>, <code>BREEZE_AUTO_UPDATE</code>,
+<code>BREEZE_ALLOW_DEV_UPDATE</code>, <code>BREEZE_OWNERSHIP_EPOCH</code>, <code>BREEZE_PAM_ENABLED</code>,
+<code>BREEZE_TUNNEL_DIAG</code>, <code>BREEZE_CHANGE_TRACKER_IGNORE</code>.</p>
+<p>Network: <code>/api/v1/agent-ws/</code>, <code>/api/v1/workspace/agent/crawl-config</code>,
+<code>desktop_ice_trickle</code>, <code>server_url:</code>, <code>component=websocket</code>.</p>
+<p>Subcommands: <code>breeze-agent bootstrap | enroll | containment | service | user-helper |
+support</code>.</p>
+<h2 id="detection-opportunities">Detection Opportunities</h2>
+<p><strong>Prioritise filename detection over file-based signatures for this campaign.</strong> The
+file is clean by design; the name is not.</p>
+<p>Breeze enrollment pattern:</p>
+<pre><code class="language-text">(?i)\([a-z0-9]{10}@breeze\.[a-z0-9.-]+\)\.msi$
+</code></pre>
+<p>Suspicious padding plus an enrollment block — the stronger heuristic, since it keys on
+concealment rather than on one vendor:</p>
+<pre><code class="language-text">(?i)\s{10,}\([a-z0-9_-]+@[a-z0-9.-]+\)\.msi$
+</code></pre>
+<p>Zoom impersonation specifically:</p>
+<pre><code class="language-text">(?i)^zoom\s{10,}\([a-z0-9_-]+@[a-z0-9.-]+\)\.msi$
+</code></pre>
+<p>A general heuristic worth building: <strong>excessive filename whitespace followed by RMM
+enrollment parameters</strong>, scored independently of the file's own reputation. This
+addresses the gap where a legitimate signed installer receives a low threat score
+while carrying hostile enrollment configuration.</p>
+<p>Two YARA rules accompany this entry — one for product identification, one for the
+observed campaign. See the Related Rules below, and read the product rule's caveats
+before deploying it.</p>
+<h2 id="interpretation-cautions">Interpretation Cautions</h2>
+<p><strong>The MSI hash is not a malicious indicator in isolation.</strong> It may be byte-identical
+to a legitimate Breeze release. It is recorded here to identify this sample during
+triage, not to be fed to a blocklist — doing so would flag every legitimate Breeze
+deployment that uses the same release.</p>
+<p><strong>The enrollment token is withheld.</strong> The source analysis flagged it as sensitive
+enrollment information to exclude from public reporting, and that judgement holds up:
+if the receiving workspace belongs to a compromised legitimate organisation rather
+than to the operator, the token identifies that victim. The detection patterns above
+key on the token's <em>shape</em>, which is what the hunt actually needs.</p>
+<p><strong>Product strings prove Breeze, not abuse.</strong> <code>breeze-agent.exe</code>, <code>BreezeWatchdog</code>,
+<code>\\.\pipe\breeze-agent-ipc</code> and the rest identify the product with high confidence and
+say nothing about intent. The question in an abused-RMM case is never "is this binary
+malicious" — it is "did this enrollment belong here," answered against the
+organisation's own deployment records and tenant inventory.</p>
+<p>Relative value of the indicators:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Identifies Breeze</th>
+<th>Indicates abuse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breeze[.]onlinepdfdrive[.]online</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>onlinepdfdrive[.]online</td>
+<td>Medium</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Observed enrollment token</td>
+<td>High</td>
+<td>High, within this campaign</td>
+</tr>
+<tr>
+<td>Observed MSI SHA-256</td>
+<td>High</td>
+<td>Low in isolation</td>
+</tr>
+<tr>
+<td><code>breeze-agent.exe</code>, <code>BreezeWatchdog</code>, <code>breeze-agent-ipc</code></td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Zoom filename with concealed enrollment block</td>
+<td>High</td>
+<td>High</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="triage-checklist">Triage Checklist</h2>
+<ol>
+<li>Confirm whether Breeze RMM is authorised in the environment at all.</li>
+<li>Preserve the original installer filename, <strong>including whitespace</strong>.</li>
+<li>Extract the enrollment host and compare it against approved deployment records.</li>
+<li>Validate the installer signature and official release checksum.</li>
+<li>Review <code>agent.yaml</code> for additional management infrastructure, and preserve
+   <code>agent.log</code> and <code>audit.jsonl</code>.</li>
+<li>Review service creation events (Event ID 7045, 4697 where available).</li>
+<li>Identify other endpoints reaching the same management domain.</li>
+<li>Review child processes of <code>breeze-agent.exe</code> and its helpers, and any subsequent
+   PowerShell, cmd or script execution.</li>
+<li>Check for <code>~breeze_elev</code> account creation.</li>
+<li>Determine the originating email, attachment or download source.</li>
+<li>Coordinate removal of the services <em>and</em> the watchdog together.</li>
+</ol>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote Access Tools</td>
+<td>T1219</td>
+<td>Abuse of legitimate RMM software</td>
+</tr>
+<tr>
+<td>Remote Desktop Software</td>
+<td>T1219.002</td>
+<td>Breeze remote access functionality</td>
+</tr>
+<tr>
+<td>Masquerading</td>
+<td>T1036</td>
+<td>Zoom-themed installer</td>
+</tr>
+<tr>
+<td>Match Legitimate Resource Name or Location</td>
+<td>T1036.005</td>
+<td>Impersonation of legitimate software</td>
+</tr>
+<tr>
+<td>Windows Service</td>
+<td>T1543.003</td>
+<td>Service identifiers and running watchdog</td>
+</tr>
+<tr>
+<td>Web Protocols</td>
+<td>T1071.001</td>
+<td>HTTPS and WebSocket communication</td>
+</tr>
+<tr>
+<td>User Execution: Malicious File</td>
+<td>T1204.002</td>
+<td>Suspected execution of the disguised MSI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Post-compromise techniques the platform would enable — command execution, discovery,
+ingress tool transfer, screen capture, account creation — are <strong>capability, not
+observed activity</strong>, and require further evidence before being attributed to this
+campaign.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: an MSI impersonating Zoom carrying Breeze enrollment configuration in its
+filename behind padded whitespace; installation of the agent, watchdog and both helper
+processes; and a successful WebSocket management connection to an
+attacker-associated server.</p>
+<p>Unverified: interactive operator activity, any commands issued, successful remote
+desktop access, elevation-account creation, service registration behaviour, the
+installer's signature against the official release checksum, and the original delivery
+vector.</p>
+<p>The filename-based enrollment is what makes this family worth tracking. It inverts the
+usual assumption that a clean file is a safe file — here the binary is genuinely clean,
+the signature is genuinely valid, and the entire hostile configuration travels in a
+field most pipelines normalise away.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://github.com/lanternops/breeze">LanternOps/breeze — source repository</a></li>
+<li>Breeze RMM documentation (docs.breezermm[.]com) — enrollment keys, silent install,
+  installer verification, remote access architecture</li>
+<li><a href="https://attack.mitre.org/techniques/T1219/002/">MITRE ATT&amp;CK T1219.002 — Remote Desktop Software</a></li>
+</ul>
+      </div>
+
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        <a class="row" href="/rules/rmm_breeze_agent/">
+          <h3 class="mono" style="font-size:0.95rem">RMM_Breeze_Agent</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Product identification for the Breeze RMM agent and its components. This is NOT a malware signature — it matches legitimate Breeze deployments by design, and a hit requires deployment-authorization context to mean anything.</p>
+        </a>
+        <a class="row" href="/rules/rmm_breeze_onlinepdfdrive/">
+          <h3 class="mono" style="font-size:0.95rem">RMM_Breeze_OnlinePDFDrive</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Detects the observed Breeze RMM campaign infrastructure. Requires the campaign domain plus a Breeze component string, so it does not fire on legitimate Breeze deployments. Intended for process memory, configuration files and extracted artifacts — the enrollment domain may be absent from the original MSI.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
