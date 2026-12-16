@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapper Backdoor — Dylan Main</title>
+<meta name="description" content="Backdoor carried inside a relocated GitHub Desktop package, persisting under the current user and polling a compromised government host for tasks. Two execution paths recovered from code — one of them fileless. No successful check-in observed.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/snapper-backdoor/">
+<meta property="og:title" content="Snapper Backdoor — Dylan Main">
+<meta property="og:description" content="Backdoor carried inside a relocated GitHub Desktop package, persisting under the current user and polling a compromised government host for tasks. Two execution paths recovered from code — one of them fileless. No successful check-in observed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/snapper-backdoor/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Snapper Backdoor</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Snapper</dd></div>
+        <div><dt>Category</dt><dd>Backdoor</dd></div>
+        <div><dt>Platform</dt><dd>Windows / Electron</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-16</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 790" class="flow" role="img"
+     aria-label="Snapper backdoor flow: Inno Setup installer, hidden PowerShell, GitHub Desktop package relocation, Run key persistence, HTTPS polling, and two task execution paths">
+  <title>Snapper backdoor execution flow</title>
+
+  <defs>
+    <marker id="sn-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sn-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .sn-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .sn-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .sn-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .sn-sub    { fill: #8b8fa8; font-size: 11px; }
+    .sn-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .sn-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .sn-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#sn-arrow); }
+    .sn-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .sn-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="sn-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="sn-sub" x="100" y="23">observed</text>
+  <rect class="sn-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="sn-sub" x="280" y="23">in code, not observed running</text>
+
+  <!-- delivery -->
+  <text class="sn-stage" x="10" y="58">DELIVERY</text>
+  <rect class="sn-box" x="10" y="66" width="600" height="56" rx="3"/>
+  <text class="sn-lbl" x="26" y="90">Inno Setup installer</text>
+  <text class="sn-sub" x="26" y="108">Brazilian signed-document lure &#183; x86 &#183; asInvoker</text>
+  <path class="sn-line" d="M 310 122 L 310 148"/>
+
+  <!-- execution -->
+  <text class="sn-stage" x="10" y="142">EXECUTION</text>
+  <rect class="sn-box" x="10" y="150" width="600" height="66" rx="3"/>
+  <text class="sn-lbl" x="26" y="174">Hidden PowerShell: Snapper_&lt;unix-ms&gt;.ps1</text>
+  <text class="sn-sub" x="26" y="192">-WindowStyle Hidden &#183; -NoProfile &#183; -NonInteractive</text>
+  <text class="sn-sub" x="26" y="208">-ExecutionPolicy Bypass</text>
+  <path class="sn-line" d="M 310 216 L 310 242"/>
+
+  <rect class="sn-box" x="10" y="244" width="600" height="60" rx="3"/>
+  <text class="sn-lbl" x="26" y="268">GitHub Desktop package copied</text>
+  <text class="sn-sub" x="26" y="286">%LOCALAPPDATA%\GitHubDesktop &#8594; %APPDATA%\Snapper\</text>
+  <path class="sn-line" d="M 310 304 L 310 330"/>
+
+  <!-- persistence -->
+  <text class="sn-stage" x="10" y="324">PERSISTENCE</text>
+  <rect class="sn-box-hi" x="10" y="332" width="600" height="62" rx="3"/>
+  <text class="sn-lbl" x="26" y="356">HKCU Run value &quot;Snapper&quot;</text>
+  <text class="sn-tag" x="26" y="378">CURRENT USER ONLY &#183; SUBSEQUENT LOGON NOT CAPTURED</text>
+  <path class="sn-line" d="M 310 394 L 310 420"/>
+
+  <rect class="sn-box" x="10" y="422" width="600" height="60" rx="3"/>
+  <text class="sn-lbl" x="26" y="446">Relocated Electron app runs</text>
+  <text class="sn-sub" x="26" y="464">backdoor logic lives in resources\app\main.js</text>
+  <path class="sn-line" d="M 310 482 L 310 508"/>
+
+  <!-- c2 -->
+  <text class="sn-stage" x="10" y="502">CHECK-IN</text>
+  <rect class="sn-box-hi" x="10" y="510" width="600" height="76" rx="3"/>
+  <text class="sn-lbl" x="26" y="534">HTTPS POST /kqq/ every 180 seconds</text>
+  <text class="sn-sub" x="26" y="552">body: 8-char Base36 ID + COMPUTERNAME + USERNAME</text>
+  <text class="sn-tag" x="26" y="572">CLIENT DISABLES CERTIFICATE VALIDATION &#183; HOST IS A GOV DOMAIN</text>
+
+  <!-- split -->
+  <path class="sn-plain" d="M 310 586 L 310 600"/>
+  <path class="sn-plain" d="M 157 600 L 462 600"/>
+  <path class="sn-line" d="M 157 600 L 157 614"/>
+  <path class="sn-line" d="M 462 600 L 462 614"/>
+
+  <text class="sn-stage" x="10" y="608">TASKS</text>
+
+  <rect class="sn-box-sus" x="10" y="616" width="295" height="86" rx="3"/>
+  <text class="sn-lbl" x="24" y="640" style="font-size:12px">task.e</text>
+  <text class="sn-sub" x="24" y="658">evaluates supplied JavaScript</text>
+  <text class="sn-sub" x="24" y="674">inside the Electron process</text>
+  <text class="sn-sus" x="24" y="692">FILELESS &#183; ERRORS GO TO error.log</text>
+
+  <rect class="sn-box-sus" x="315" y="616" width="295" height="86" rx="3"/>
+  <text class="sn-lbl" x="329" y="640" style="font-size:12px">task.files</text>
+  <text class="sn-sub" x="329" y="658">Base64 &#8594; %TEMP%\&lt;timestamp&gt;\</text>
+  <text class="sn-sub" x="329" y="674">launches the last .exe listed</text>
+  <text class="sn-sus" x="329" y="692">DROPS FILES &#183; CHECK CHILD PROCESS</text>
+
+  <text class="sn-sub" x="10" y="736">No successful check-in, task or second stage was observed — both paths are recovered code.</text>
+  <text class="sn-sub" x="10" y="756">Only one of the two leaves files behind, so no dropped payload does not mean nothing ran.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Installer (Brazilian signed-document lure)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">126,384,248 bytes (120.53 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>797a248cc79173b9e90d05032875f8b2402f12448e7ef3f70e5d6c7a650b37d8</code></dd>
+            <dt>MD5</dt><dd><code>f2b68541e4568feb398ff57ebe2b7e05</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Dropped PowerShell installer script</span>
+<code class="sample-ext">.ps1</code><span class="sample-size">630 bytes</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>11ecb69092294dfa969b489bc5042058e17fc2dcaafa553f218078591e921510</code></dd>
+            <dt>MD5</dt><dd><code>6d426c0db00296d57136928699287d0d</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Snapper is a backdoor that ships inside a <strong>relocated GitHub Desktop package</strong>. An
+Inno Setup installer under a Brazilian signed-document lure runs a short PowerShell
+script, which copies the local GitHub Desktop install into a <code>Snapper</code> directory under
+the user's roaming profile, writes a Run value, and starts the relocated executable.
+The backdoor logic lives in the Electron application's <code>main.js</code>.</p>
+<p>Persistence is confirmed, and code for two task-execution paths was recovered. <strong>No
+successful check-in and no delivered payload were observed.</strong></p>
+<blockquote>
+<p><strong>The name is provisional.</strong> <code>Snapper</code> is taken from the sample itself — it appears
+in the script names, the destination directory and the Run value name — so it is a
+reliable label for this build, but not a published family designation. The
+<code>suspected</code> marking covers that and the relationship to prior reporting, not the
+backdoor functionality, which is high-confidence.</p>
+<p>The lure filename is operator-chosen and referenced by theme; the hashes identify
+the exact files. Fixed artefacts — the <code>Snapper</code> directory and Run value, the log
+filenames, the request path — are named, because those are the durable pivots.</p>
+</blockquote>
+<h2 id="why-the-carrier-matters">Why the Carrier Matters</h2>
+<p>The executable that runs is GitHub Desktop's own, in its own package layout, with
+Chromium libraries beside it. The malicious code is JavaScript inside the application
+bundle rather than a separate binary.</p>
+<p>That has consequences worth stating:</p>
+<ul>
+<li>There is <strong>no distinct malware executable</strong> on disk to submit or hash. The
+  interesting artefact is <code>resources\app\main.js</code>.</li>
+<li>The package manifest self-reports GitHub Desktop <strong>3.5.7-beta2</strong>. That version is
+  self-reported, and <strong>package identity does not establish that the executable is
+  authentic</strong> — a repackaged or modified binary would present the same way.</li>
+<li>Any detection keyed on process name sees <code>GitHubDesktop.exe</code>, which is exactly the
+  point. The anomaly is the <em>path</em>, not the name.</li>
+</ul>
+<p>The <code>main.js</code> excerpt uses a rotating string table with numeric array lookups to
+obscure its logic. Process memory exposes the decoded names.</p>
+<h2 id="installation">Installation</h2>
+<p>The installer manifest identifies <strong>JR.Inno.Setup</strong>, x86, <code>asInvoker</code> — so it runs
+without requesting elevation, consistent with the user-scoped persistence that
+follows.</p>
+<p>The dropped PowerShell script is six lines and does the following:</p>
+<ol>
+<li>Stops any running GitHub Desktop processes</li>
+<li>Waits two seconds</li>
+<li>Creates the <code>Snapper</code> directory if absent</li>
+<li>Recursively copies the entire local GitHub Desktop package into it</li>
+<li>Writes the current user's Run value</li>
+<li>Starts the relocated executable</li>
+</ol>
+<p>The script is invoked with a hidden window, no profile, non-interactive, and
+execution policy bypassed — recorded independently in the PowerShell host record
+rather than only inferred from the command line.</p>
+<p>Script filenames follow <code>Snapper_&lt;unix-milliseconds&gt;.ps1</code>. Two were seen, roughly 48
+minutes apart. <strong>Treat that interval as unexplained, not as a recurrence schedule</strong> —
+the timestamps are an interpretation of the filename suffix and do not establish
+process start times.</p>
+<p>SSL[.]com certificate strings and a possible timestamp appear in the installer. They
+<strong>do not establish the publisher, signature validity or signing time.</strong></p>
+<h2 id="persistence">Persistence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td>
+</tr>
+<tr>
+<td>Value name</td>
+<td><code>Snapper</code></td>
+</tr>
+<tr>
+<td>Value data</td>
+<td><code>%APPDATA%\Snapper\GitHubDesktop.exe</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>This is <strong><code>HKCU</code></strong> — current user only, no elevation required, and it will not run for
+other accounts on the machine. The registry write is confirmed; a subsequent logon was
+not captured, so execution <em>from this value</em> was not directly observed.</p>
+<h2 id="command-and-control">Command and Control</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Destination</td>
+<td><code>hxxps://app.cidelparna.pr.gov[.]br/kqq/</code></td>
+</tr>
+<tr>
+<td>Request</td>
+<td>HTTPS POST with a JSON body. <strong>The client disables server certificate validation.</strong></td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>180-second wait after each attempt; request duration adds to the interval</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>An eight-character Base36 ID, read from or written to <code>%APPDATA%\daemon.log</code></td>
+</tr>
+<tr>
+<td>Check-in body</td>
+<td>The ID plus <code>COMPUTERNAME</code> and <code>USERNAME</code></td>
+</tr>
+<tr>
+<td>Optional tags</td>
+<td>Up to two alphanumeric values of ≤16 characters each, read from a <code>readme.txt</code> beside the executable</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-host-is-a-government-domain">The host is a government domain</h3>
+<p><code>pr.gov.br</code> is Brazilian state government space. <strong>This is almost certainly a
+compromised or otherwise abused legitimate host, not attacker-registered
+infrastructure</strong>, and it must be handled accordingly:</p>
+<ul>
+<li><strong>Do not block the parent domain.</strong> Blocking <code>pr.gov.br</code> or <code>gov.br</code> would break
+  legitimate government services for every user who needs them.</li>
+<li>The specific host and the <code>/kqq/</code> path are the indicator. Expect both to be
+  replaceable.</li>
+<li>Nothing recovered establishes <strong>who controlled the server</strong>, and the presence of a
+  government hostname says nothing about government involvement — it points at a
+  second victim.</li>
+</ul>
+<p>Client-side certificate validation being disabled is consistent with this picture: an
+operator borrowing someone else's host does not control its certificate.</p>
+<p>A <code>POST /kqq/</code> string alone cannot establish a successful exchange. No response body,
+captured task or second-stage hash was available.</p>
+<h2 id="task-handling">Task Handling</h2>
+<p>The response is read as text and parsed as JSON. Two execution paths were recovered:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Response field</th>
+<th>Behaviour</th>
+<th>Forensic trace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task.e</code></td>
+<td>The Electron process <strong>evaluates supplied JavaScript</strong></td>
+<td>Errors append to <code>error.log</code>. A successful evaluation may leave nothing.</td>
+</tr>
+<tr>
+<td><code>task.files</code></td>
+<td>Base64-decoded files written to <code>%TEMP%\&lt;timestamp&gt;\</code>, then the <strong>last <code>.exe</code> listed</strong> is launched</td>
+<td>Dropped files and a matching child process</td>
+</tr>
+<tr>
+<td>Invalid JSON</td>
+<td>Response saved as <code>result.html</code></td>
+<td>File in the working directory</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Only one of these two paths leaves files behind.</strong> The <code>task.e</code> path executes
+JavaScript inside an already-running, legitimately-named process — no dropped binary,
+no new image to scan, and on success potentially no artefact at all. The absence of a
+staged payload under <code>%TEMP%</code> therefore does not mean no task ran.</p>
+<p><code>error.log</code> is the asymmetry worth exploiting: it is written when evaluation <em>fails</em>.
+Its presence is evidence that the eval path was exercised, even where nothing else
+survived. Both log paths are relative to the working directory.</p>
+<h3 id="an-unresolved-check">An unresolved check</h3>
+<p>Process memory shows a checksum comparison repeated <strong>every three seconds</strong>, separate
+from the 180-second network loop. The failure handler was not recovered. It may be an
+integrity or anti-tamper check on the application files; this is unestablished and
+worth resolving, since a short-interval self-check would affect how remediation
+behaves.</p>
+<h2 id="host-evidence-by-location">Host Evidence by Location</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%LOCALAPPDATA%\GitHubDesktop</code></td>
+<td>Source of the recursive copy</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\Snapper\GitHubDesktop.exe</code></td>
+<td>Running image and logon target — correlate with the Run value</td>
+</tr>
+<tr>
+<td><code>resources\app\main.js</code></td>
+<td>Application entry point; obfuscated backdoor logic</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\daemon.log</code></td>
+<td>Installation identifier — an eight-character alphanumeric value, <strong>different on every host</strong></td>
+</tr>
+<tr>
+<td><code>%TEMP%\&lt;timestamp&gt;\</code></td>
+<td>Potential payload staging; requires a matching task to exist</td>
+</tr>
+<tr>
+<td><code>error.log</code>, <code>result.html</code></td>
+<td>Task-handling residue, relative to the working directory</td>
+</tr>
+</tbody>
+</table></div>
+<p>The identifier in <code>daemon.log</code> identifies one installation. It is a correlation value
+within an investigation, <strong>not a cross-environment indicator</strong> — the literal value
+from this case is deliberately not published for that reason.</p>
+<h2 id="detection-and-hunting">Detection and Hunting</h2>
+<p>Hunt for the <strong>combination</strong>, not any single element:</p>
+<ol>
+<li><code>GitHubDesktop.exe</code> running from a <code>Snapper</code> directory under a user's roaming
+   profile. The binary is unremarkable; the path is not.</li>
+<li>A <code>Snapper</code> Run value under <code>HKCU</code>, correlated with PowerShell referencing
+   <code>Snapper_*.ps1</code>.</li>
+<li>DNS and proxy records for the specific C2 host, with repeated attempts roughly
+   three minutes apart where decrypted requests are available. <strong>Scope to the host,
+   never the parent government domain.</strong></li>
+<li>Executables launched from numeric directories under <code>%TEMP%</code>. Preserve the files
+   and correlate hashes with network responses before naming a second stage.</li>
+</ol>
+<h2 id="relationship-to-published-reporting">Relationship to Published Reporting</h2>
+<p>ADAMnetworks documented a backdoor sharing the <strong>same GitHub Desktop version,
+identifier format, optional tag handling, polling delay and two task types</strong>. Five
+points of overlap is strong evidence of a related implementation.</p>
+<p>Two points differ: that reporting describes <strong>ClickFix delivery</strong> and an <strong><code>/iny/</code>
+endpoint</strong>, where this case shows Inno Setup delivery and <code>/kqq/</code>.</p>
+<p>The consistent picture is a shared implementation deployed across different campaigns
+— the same tooling, different delivery and infrastructure. <strong>Attribution to CaptchaEth
+and delivery of HijackLoader remain unconfirmed here</strong>, and nothing in this case
+independently supports either.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command and Scripting Interpreter</td>
+<td>T1059.001 / .003 / .007</td>
+<td>PowerShell host record, decoded <code>cmd.exe</code> launch, Electron JavaScript</td>
+</tr>
+<tr>
+<td>Hidden Window</td>
+<td>T1564.003</td>
+<td>Hidden PowerShell window — observed</td>
+</tr>
+<tr>
+<td>Registry Run Keys / Startup Folder</td>
+<td>T1547.001, T1112</td>
+<td>Run value added under HKCU — observed</td>
+</tr>
+<tr>
+<td>Obfuscated Files or Information</td>
+<td>T1027</td>
+<td>Rotating string table and encoded strings — observed</td>
+</tr>
+<tr>
+<td>System / Owner Discovery</td>
+<td>T1082, T1033</td>
+<td>Host and user names in the check-in body — in code</td>
+</tr>
+<tr>
+<td>Web Protocols</td>
+<td>T1071.001</td>
+<td>HTTPS polling to the configured endpoint — in code</td>
+</tr>
+<tr>
+<td>Ingress Tool Transfer / Deobfuscate</td>
+<td>T1105, T1140</td>
+<td>Receive and decode secondary files — in code</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: installation from an Inno Setup package under a document lure, a hidden
+PowerShell script relocating the GitHub Desktop package, a <code>Snapper</code> Run value under
+<code>HKCU</code>, and the relocated Electron application running.</p>
+<p>In code but not observed executing: the check-in request, both task-execution paths,
+host and user discovery, and secondary file delivery.</p>
+<p>Unverified: any successful check-in or server response, any delivered task or second
+stage, who controlled the C2 host, the authenticity of the packaged executable, the
+delivery channel that put the installer on the host, the purpose of the three-second
+checksum loop, and whether this is the same operator as in prior public reporting.</p>
+<p>The carrier is the part worth carrying forward. A backdoor that lives as JavaScript
+inside a legitimate application bundle, runs under that application's own process
+name, and can execute its tasks without ever writing a file is a poor fit for
+detection built around malicious binaries. The durable signal here is structural —
+a well-known application running from the wrong directory, with a Run value that
+should not exist.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>ADAMnetworks — <em>CaptchaEth and the GitHub Desktop backdoor</em>, 28 November 2026</li>
+<li><a href="https://attack.mitre.org/techniques/T1564/003/">MITRE ATT&amp;CK — Hidden Window (T1564.003)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1547/001/">MITRE ATT&amp;CK — Registry Run Keys / Startup Folder (T1547.001)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1027/">MITRE ATT&amp;CK — Obfuscated Files or Information (T1027)</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

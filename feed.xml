@@ -15,6 +15,14 @@
     <category term="Abused RMM Software"/>
   </entry>
   <entry>
+    <title>Snapper Backdoor</title>
+    <link href="https://dmain.co/families/snapper-backdoor/"/>
+    <id>https://dmain.co/families/snapper-backdoor/</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Backdoor carried inside a relocated GitHub Desktop package, persisting under the current user and polling a compromised government host for tasks. Two execution paths recovered from code — one of them fileless. No successful check-in observed.</summary>
+    <category term="Backdoor"/>
+  </entry>
+  <entry>
     <title>Breeze RMM Abuse</title>
     <link href="https://dmain.co/families/breeze-rmm-abuse/"/>
     <id>https://dmain.co/families/breeze-rmm-abuse/</id>

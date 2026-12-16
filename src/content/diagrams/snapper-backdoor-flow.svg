@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 790" class="flow" role="img"
+     aria-label="Snapper backdoor flow: Inno Setup installer, hidden PowerShell, GitHub Desktop package relocation, Run key persistence, HTTPS polling, and two task execution paths">
+  <title>Snapper backdoor execution flow</title>
+
+  <defs>
+    <marker id="sn-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sn-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .sn-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .sn-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .sn-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .sn-sub    { fill: #8b8fa8; font-size: 11px; }
+    .sn-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .sn-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .sn-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#sn-arrow); }
+    .sn-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .sn-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="sn-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="sn-sub" x="100" y="23">observed</text>
+  <rect class="sn-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="sn-sub" x="280" y="23">in code, not observed running</text>
+
+  <!-- delivery -->
+  <text class="sn-stage" x="10" y="58">DELIVERY</text>
+  <rect class="sn-box" x="10" y="66" width="600" height="56" rx="3"/>
+  <text class="sn-lbl" x="26" y="90">Inno Setup installer</text>
+  <text class="sn-sub" x="26" y="108">Brazilian signed-document lure &#183; x86 &#183; asInvoker</text>
+  <path class="sn-line" d="M 310 122 L 310 148"/>
+
+  <!-- execution -->
+  <text class="sn-stage" x="10" y="142">EXECUTION</text>
+  <rect class="sn-box" x="10" y="150" width="600" height="66" rx="3"/>
+  <text class="sn-lbl" x="26" y="174">Hidden PowerShell: Snapper_&lt;unix-ms&gt;.ps1</text>
+  <text class="sn-sub" x="26" y="192">-WindowStyle Hidden &#183; -NoProfile &#183; -NonInteractive</text>
+  <text class="sn-sub" x="26" y="208">-ExecutionPolicy Bypass</text>
+  <path class="sn-line" d="M 310 216 L 310 242"/>
+
+  <rect class="sn-box" x="10" y="244" width="600" height="60" rx="3"/>
+  <text class="sn-lbl" x="26" y="268">GitHub Desktop package copied</text>
+  <text class="sn-sub" x="26" y="286">%LOCALAPPDATA%\GitHubDesktop &#8594; %APPDATA%\Snapper\</text>
+  <path class="sn-line" d="M 310 304 L 310 330"/>
+
+  <!-- persistence -->
+  <text class="sn-stage" x="10" y="324">PERSISTENCE</text>
+  <rect class="sn-box-hi" x="10" y="332" width="600" height="62" rx="3"/>
+  <text class="sn-lbl" x="26" y="356">HKCU Run value &quot;Snapper&quot;</text>
+  <text class="sn-tag" x="26" y="378">CURRENT USER ONLY &#183; SUBSEQUENT LOGON NOT CAPTURED</text>
+  <path class="sn-line" d="M 310 394 L 310 420"/>
+
+  <rect class="sn-box" x="10" y="422" width="600" height="60" rx="3"/>
+  <text class="sn-lbl" x="26" y="446">Relocated Electron app runs</text>
+  <text class="sn-sub" x="26" y="464">backdoor logic lives in resources\app\main.js</text>
+  <path class="sn-line" d="M 310 482 L 310 508"/>
+
+  <!-- c2 -->
+  <text class="sn-stage" x="10" y="502">CHECK-IN</text>
+  <rect class="sn-box-hi" x="10" y="510" width="600" height="76" rx="3"/>
+  <text class="sn-lbl" x="26" y="534">HTTPS POST /kqq/ every 180 seconds</text>
+  <text class="sn-sub" x="26" y="552">body: 8-char Base36 ID + COMPUTERNAME + USERNAME</text>
+  <text class="sn-tag" x="26" y="572">CLIENT DISABLES CERTIFICATE VALIDATION &#183; HOST IS A GOV DOMAIN</text>
+
+  <!-- split -->
+  <path class="sn-plain" d="M 310 586 L 310 600"/>
+  <path class="sn-plain" d="M 157 600 L 462 600"/>
+  <path class="sn-line" d="M 157 600 L 157 614"/>
+  <path class="sn-line" d="M 462 600 L 462 614"/>
+
+  <text class="sn-stage" x="10" y="608">TASKS</text>
+
+  <rect class="sn-box-sus" x="10" y="616" width="295" height="86" rx="3"/>
+  <text class="sn-lbl" x="24" y="640" style="font-size:12px">task.e</text>
+  <text class="sn-sub" x="24" y="658">evaluates supplied JavaScript</text>
+  <text class="sn-sub" x="24" y="674">inside the Electron process</text>
+  <text class="sn-sus" x="24" y="692">FILELESS &#183; ERRORS GO TO error.log</text>
+
+  <rect class="sn-box-sus" x="315" y="616" width="295" height="86" rx="3"/>
+  <text class="sn-lbl" x="329" y="640" style="font-size:12px">task.files</text>
+  <text class="sn-sub" x="329" y="658">Base64 &#8594; %TEMP%\&lt;timestamp&gt;\</text>
+  <text class="sn-sub" x="329" y="674">launches the last .exe listed</text>
+  <text class="sn-sus" x="329" y="692">DROPS FILES &#183; CHECK CHILD PROCESS</text>
+
+  <text class="sn-sub" x="10" y="736">No successful check-in, task or second stage was observed — both paths are recovered code.</text>
+  <text class="sn-sub" x="10" y="756">Only one of the two leaves files behind, so no dropped payload does not mean nothing ran.</text>
+</svg>
