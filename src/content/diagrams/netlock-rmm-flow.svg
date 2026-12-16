@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 920" class="flow" role="img"
+     aria-label="NetLock RMM abuse flow: invoice-themed ZIP and shortcut, obfuscated command shell, cURL download, agent installation, service tree and Run key persistence">
+  <title>NetLock RMM abuse execution flow</title>
+
+  <defs>
+    <marker id="nl-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .nl-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .nl-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .nl-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .nl-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .nl-sub    { fill: #8b8fa8; font-size: 11px; }
+    .nl-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .nl-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .nl-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#nl-arrow); }
+    .nl-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="nl-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="nl-sub" x="100" y="23">observed</text>
+  <rect class="nl-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="nl-sub" x="280" y="23">not confirmed</text>
+
+  <!-- delivery -->
+  <text class="nl-stage" x="10" y="58">DELIVERY</text>
+  <rect class="nl-box" x="10" y="66" width="600" height="52" rx="3"/>
+  <text class="nl-lbl" x="26" y="90">Invoice-themed .zip</text>
+  <text class="nl-sub" x="26" y="108">590 bytes &#183; Portuguese electronic-invoice naming</text>
+  <path class="nl-line" d="M 310 118 L 310 144"/>
+
+  <rect class="nl-box" x="10" y="146" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="170">Windows shortcut (.lnk)</text>
+  <text class="nl-sub" x="26" y="188">1,760 bytes &#183; icon drawn from shell32.dll</text>
+  <path class="nl-line" d="M 310 204 L 310 230"/>
+
+  <!-- execution -->
+  <text class="nl-stage" x="10" y="224">EXECUTION</text>
+  <rect class="nl-box-hi" x="10" y="232" width="600" height="70" rx="3"/>
+  <text class="nl-lbl" x="26" y="256">cmd.exe /v:on /c</text>
+  <text class="nl-sub" x="26" y="274">command and URL split across variables, rebuilt at runtime</text>
+  <text class="nl-tag" x="26" y="294">NO LITERAL &quot;CURL&quot; OR URL STRING TO MATCH ON</text>
+  <path class="nl-line" d="M 310 302 L 310 328"/>
+
+  <rect class="nl-box" x="10" y="330" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="354">curl.exe &#8594; %TEMP%</text>
+  <text class="nl-sub" x="26" y="372">HTTPS 443 &#183; -L follows redirects &#183; --ssl-no-revoke</text>
+  <path class="nl-line" d="M 310 388 L 310 414"/>
+
+  <!-- installation -->
+  <text class="nl-stage" x="10" y="408">INSTALLATION</text>
+  <rect class="nl-box" x="10" y="416" width="600" height="52" rx="3"/>
+  <text class="nl-lbl" x="26" y="440">NetLock agent installer, launched minimized</text>
+  <text class="nl-sub" x="26" y="458">start /min &#183; no enrollment parameters supplied</text>
+  <path class="nl-line" d="M 310 468 L 310 494"/>
+
+  <rect class="nl-box" x="10" y="496" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="520">services.exe &#8594; NetLock_RMM_Agent_Remote.exe</text>
+  <text class="nl-sub" x="26" y="538">remote service running</text>
+  <path class="nl-line" d="M 310 554 L 310 580"/>
+
+  <rect class="nl-box" x="10" y="582" width="295" height="52" rx="3"/>
+  <text class="nl-lbl" x="24" y="604" style="font-size:12px">User Process</text>
+  <text class="nl-sub" x="24" y="622">desktop component</text>
+
+  <rect class="nl-box" x="315" y="582" width="295" height="52" rx="3"/>
+  <text class="nl-lbl" x="329" y="604" style="font-size:12px">User Process UAC helper</text>
+  <text class="nl-sub" x="329" y="622">.NET single-file extraction</text>
+
+  <path class="nl-line" d="M 157 634 L 157 660"/>
+
+  <!-- persistence -->
+  <text class="nl-stage" x="10" y="654">PERSISTENCE</text>
+  <rect class="nl-box-hi" x="10" y="662" width="600" height="70" rx="3"/>
+  <text class="nl-lbl" x="26" y="686">HKLM Run value added</text>
+  <text class="nl-sub" x="26" y="704">&quot;NetLock RMM User Process Launcher&quot; &#183; --launch-uac</text>
+  <text class="nl-tag" x="26" y="724">MACHINE-WIDE &#183; RUNS FOR EVERY USER AT LOGON</text>
+  <path class="nl-line" d="M 310 732 L 310 758"/>
+
+  <!-- outcome -->
+  <rect class="nl-box-sus" x="10" y="760" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="784">Enrollment with a management server</text>
+  <text class="nl-sus" x="26" y="804">NO MANAGEMENT SERVER, TENANT OR SESSION OBSERVED</text>
+
+  <text class="nl-sub" x="10" y="852">The delivery domain is attacker infrastructure; the agent components are the vendor's own.</text>
+  <text class="nl-sub" x="10" y="872">Which server the agent would have enrolled with is the central unanswered question.</text>
+</svg>

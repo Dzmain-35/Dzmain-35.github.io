@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetLock RMM Abuse — Dylan Main</title>
+<meta name="description" content="Legitimate open-source RMM delivered by a Brazilian electronic-invoice lure. A shortcut rebuilds an obfuscated download command at runtime, pulls the vendor installer over cURL, and the install adds machine-wide logon persistence.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/netlock-rmm-abuse/">
+<meta property="og:title" content="NetLock RMM Abuse — Dylan Main">
+<meta property="og:description" content="Legitimate open-source RMM delivered by a Brazilian electronic-invoice lure. A shortcut rebuilds an obfuscated download command at runtime, pulls the vendor installer over cURL, and the install adds machine-wide logon persistence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/netlock-rmm-abuse/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">NetLock RMM Abuse</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>NetLock, NetLock RMM</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-16</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 920" class="flow" role="img"
+     aria-label="NetLock RMM abuse flow: invoice-themed ZIP and shortcut, obfuscated command shell, cURL download, agent installation, service tree and Run key persistence">
+  <title>NetLock RMM abuse execution flow</title>
+
+  <defs>
+    <marker id="nl-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .nl-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .nl-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .nl-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .nl-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .nl-sub    { fill: #8b8fa8; font-size: 11px; }
+    .nl-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .nl-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .nl-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#nl-arrow); }
+    .nl-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="nl-box" x="10" y="8" width="80" height="22" rx="3"/>
+  <text class="nl-sub" x="100" y="23">observed</text>
+  <rect class="nl-box-sus" x="190" y="8" width="80" height="22" rx="3"/>
+  <text class="nl-sub" x="280" y="23">not confirmed</text>
+
+  <!-- delivery -->
+  <text class="nl-stage" x="10" y="58">DELIVERY</text>
+  <rect class="nl-box" x="10" y="66" width="600" height="52" rx="3"/>
+  <text class="nl-lbl" x="26" y="90">Invoice-themed .zip</text>
+  <text class="nl-sub" x="26" y="108">590 bytes &#183; Portuguese electronic-invoice naming</text>
+  <path class="nl-line" d="M 310 118 L 310 144"/>
+
+  <rect class="nl-box" x="10" y="146" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="170">Windows shortcut (.lnk)</text>
+  <text class="nl-sub" x="26" y="188">1,760 bytes &#183; icon drawn from shell32.dll</text>
+  <path class="nl-line" d="M 310 204 L 310 230"/>
+
+  <!-- execution -->
+  <text class="nl-stage" x="10" y="224">EXECUTION</text>
+  <rect class="nl-box-hi" x="10" y="232" width="600" height="70" rx="3"/>
+  <text class="nl-lbl" x="26" y="256">cmd.exe /v:on /c</text>
+  <text class="nl-sub" x="26" y="274">command and URL split across variables, rebuilt at runtime</text>
+  <text class="nl-tag" x="26" y="294">NO LITERAL &quot;CURL&quot; OR URL STRING TO MATCH ON</text>
+  <path class="nl-line" d="M 310 302 L 310 328"/>
+
+  <rect class="nl-box" x="10" y="330" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="354">curl.exe &#8594; %TEMP%</text>
+  <text class="nl-sub" x="26" y="372">HTTPS 443 &#183; -L follows redirects &#183; --ssl-no-revoke</text>
+  <path class="nl-line" d="M 310 388 L 310 414"/>
+
+  <!-- installation -->
+  <text class="nl-stage" x="10" y="408">INSTALLATION</text>
+  <rect class="nl-box" x="10" y="416" width="600" height="52" rx="3"/>
+  <text class="nl-lbl" x="26" y="440">NetLock agent installer, launched minimized</text>
+  <text class="nl-sub" x="26" y="458">start /min &#183; no enrollment parameters supplied</text>
+  <path class="nl-line" d="M 310 468 L 310 494"/>
+
+  <rect class="nl-box" x="10" y="496" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="520">services.exe &#8594; NetLock_RMM_Agent_Remote.exe</text>
+  <text class="nl-sub" x="26" y="538">remote service running</text>
+  <path class="nl-line" d="M 310 554 L 310 580"/>
+
+  <rect class="nl-box" x="10" y="582" width="295" height="52" rx="3"/>
+  <text class="nl-lbl" x="24" y="604" style="font-size:12px">User Process</text>
+  <text class="nl-sub" x="24" y="622">desktop component</text>
+
+  <rect class="nl-box" x="315" y="582" width="295" height="52" rx="3"/>
+  <text class="nl-lbl" x="329" y="604" style="font-size:12px">User Process UAC helper</text>
+  <text class="nl-sub" x="329" y="622">.NET single-file extraction</text>
+
+  <path class="nl-line" d="M 157 634 L 157 660"/>
+
+  <!-- persistence -->
+  <text class="nl-stage" x="10" y="654">PERSISTENCE</text>
+  <rect class="nl-box-hi" x="10" y="662" width="600" height="70" rx="3"/>
+  <text class="nl-lbl" x="26" y="686">HKLM Run value added</text>
+  <text class="nl-sub" x="26" y="704">&quot;NetLock RMM User Process Launcher&quot; &#183; --launch-uac</text>
+  <text class="nl-tag" x="26" y="724">MACHINE-WIDE &#183; RUNS FOR EVERY USER AT LOGON</text>
+  <path class="nl-line" d="M 310 732 L 310 758"/>
+
+  <!-- outcome -->
+  <rect class="nl-box-sus" x="10" y="760" width="600" height="58" rx="3"/>
+  <text class="nl-lbl" x="26" y="784">Enrollment with a management server</text>
+  <text class="nl-sus" x="26" y="804">NO MANAGEMENT SERVER, TENANT OR SESSION OBSERVED</text>
+
+  <text class="nl-sub" x="10" y="852">The delivery domain is attacker infrastructure; the agent components are the vendor's own.</text>
+  <text class="nl-sub" x="10" y="872">Which server the agent would have enrolled with is the central unanswered question.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Delivery archive (invoice-themed)</span>
+<code class="sample-ext">.zip</code><span class="sample-size">590 bytes</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>bd7c304724a9f06400094e750ffc11128f0cc27352b19f9a8670d91dcaa23b17</code></dd>
+            <dt>MD5</dt><dd><code>63fced79b11e218ac38d7703fb206e30</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Malicious shortcut — carries the download command</span>
+<code class="sample-ext">.lnk</code><span class="sample-size">1,760 bytes (1.72 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>e88cee4c45868e21bfb46846539cc23d7e31889a13240c6184a9e94c50df1bbe</code></dd>
+            <dt>MD5</dt><dd><code>01bffd7cf75fa6f76e70c86d208c4306</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Campaign installer (vendor agent installer, externally hosted)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">13,055,458 bytes (12.45 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>c6775f04cfb000d46769f473021046275ac94cbc68cca29ca325c1ce7b841122</code></dd>
+            <dt>MD5</dt><dd><code>128f2b100f0b85340139a0db5ea1e29c</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Desktop component — vendor binary, occurs in approved installs</span>
+<code class="sample-ext">NetLock_RMM_User_Process.exe</code><span class="sample-size">20,279,048 bytes (19.34 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>697a1f1edc6e838aaafd94120cc7ca95c17e70c99cafba6ca00cac8aa7155048</code></dd>
+            <dt>MD5</dt><dd><code>78d08582ac5ed01a5082a805fe0bb4d6</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">UAC helper — vendor binary, occurs in approved installs</span>
+<code class="sample-ext">NetLock_RMM_User_Process_UAC.exe</code><span class="sample-size">20,283,144 bytes (19.34 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>6a2ae97e1ade54c1013cd73f0287dda71b619781f9c158efe34c8384253d6b9e</code></dd>
+            <dt>MD5</dt><dd><code>ad8e2aaac68b56066615bd5c760b368a</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Shared graphics library — NOT NetLock-specific, do not block</span>
+<code class="sample-ext">libSkiaSharp.dll</code><span class="sample-size">11,439,160 bytes (10.91 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>96a6d73dc9b641a2f391ad09f15c264a1d910004773d262aee7941a28e1a0029</code></dd>
+            <dt>MD5</dt><dd><code>c85cd7dad9c20cf5bd5e90a58840d8fa</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>NetLock RMM is a legitimate open-source remote monitoring and management platform
+published by 0x101 Cyber Security. In the observed campaign, a Windows shortcut
+disguised as a Brazilian electronic invoice carried a command that downloads the
+NetLock agent installer from attacker-controlled hosting and launches it minimized.
+In the analysis environment the installer deployed a remote management service and
+configured a user process to start at logon.</p>
+<p>Product identification and installation are <strong>confirmed</strong>. The invoice disguise, the
+obfuscated download command and the external hosting support a high-confidence
+assessment of attempted RMM abuse.</p>
+<blockquote>
+<p><strong>What is not established:</strong> successful enrollment, which management server the
+agent would have reported to, the tenant identifier, any live remote session, or
+any compromise outside the lab. NetLock supports self-contained installers with
+embedded server settings, which may be why the shortcut supplies no enrollment
+parameters — but the sample's server configuration remains unknown.</p>
+<p>Lure filenames are operator-chosen and referenced by theme; the hashes above
+identify the exact files. Vendor component names, install paths and registry
+locations are fixed, so those are named.</p>
+</blockquote>
+<h2 id="delivery-and-execution">Delivery and Execution</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Artifact or action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Archive</td>
+<td>Invoice-themed <code>.zip</code>, 590 bytes</td>
+</tr>
+<tr>
+<td>2 · Shortcut</td>
+<td>Invoice-themed <code>.lnk</code>, 1,760 bytes, icon drawn from <code>shell32.dll,13</code></td>
+</tr>
+<tr>
+<td>3 · Command shell</td>
+<td><code>C:\Windows\System32\cmd.exe /v:on /c</code></td>
+</tr>
+<tr>
+<td>4 · Transfer</td>
+<td><code>curl.exe</code> retrieves the installer over HTTPS</td>
+</tr>
+<tr>
+<td>5 · Launch</td>
+<td><code>start /min</code> requests a minimized installer window</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decoded destination and output path:</p>
+<pre><code class="language-text">https://clubdanota.com/NetLock_RMM_Agent_Installer.exe
+%TEMP%\NetLock_RMM_Agent_Installer.exe
+</code></pre>
+<p>No port is specified, so HTTPS defaults to 443.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clubdanota[.]com</td>
+<td>Delivery host — attacker-controlled</td>
+</tr>
+<tr>
+<td>netlockrmm[.]com</td>
+<td>Vendor website — <strong>context only, never a blocking indicator</strong></td>
+</tr>
+<tr>
+<td>Management server</td>
+<td><strong>Unknown.</strong> No tenant, server or enrollment destination was recovered</td>
+</tr>
+</tbody>
+</table></div>
+<p>The delivery URL identifies a <strong>download</strong> location only — nothing in the available
+traffic ties it to agent management, and the two are separate questions. An endpoint
+that fetched the installer from this host has not thereby been shown to have enrolled
+anywhere.</p>
+<h3 id="command-obfuscation">Command obfuscation</h3>
+<p>The shortcut does not contain the words it executes. Command names and the URL are
+split across environment variables and reassembled at runtime under delayed
+expansion:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fragment</th>
+<th>Rebuilds to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cur</code> + <code>l</code></td>
+<td><code>curl</code></td>
+</tr>
+<tr>
+<td><code>sta</code> + <code>rt</code></td>
+<td><code>start</code></td>
+</tr>
+<tr>
+<td><code>NetLock_RMM_A</code> + <code>gent_Installer</code> + <code>.exe</code></td>
+<td>installer filename</td>
+</tr>
+<tr>
+<td><code>hxxps://clubda</code> + <code>nota.com/NetLo</code> + <code>ck_RMM_Agent_</code> + <code>Installer.exe</code></td>
+<td>full URL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The detection consequence is the point:</strong> a signature looking for <code>curl</code>, for the
+domain, or for the installer name in the shortcut's command string will not fire.
+What survives obfuscation is the structure — a <code>.lnk</code> invoking <code>cmd.exe</code> with
+<code>/v:on</code>, followed by a download into a user-writable directory.</p>
+<p>Notable flags:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v:on /c</code></td>
+<td>Enables delayed variable expansion, which is what makes the fragment reassembly work</td>
+</tr>
+<tr>
+<td><code>-L</code></td>
+<td>Follows redirects, so the delivery host can relay elsewhere</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>Writes to the specified output path</td>
+</tr>
+<tr>
+<td><code>--ssl-no-revoke</code></td>
+<td><strong>Disables certificate revocation checking</strong> under Schannel</td>
+</tr>
+<tr>
+<td><code>/min</code></td>
+<td>Minimized startup, so the installer window is less likely to be noticed</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--ssl-no-revoke</code> deserves attention. It means the download still succeeds after the
+delivery site's certificate has been revoked — which is one of the faster responses
+available once a domain is reported. The operator has pre-emptively removed that
+control from the equation.</p>
+<p>The command also ends with a trailing <code>rem</code> comment containing a short hex-like
+token. Its significance is unknown; it is worth recording across samples in case it
+functions as a build or campaign marker.</p>
+<h2 id="installed-components">Installed Components</h2>
+<p>Observed service tree:</p>
+<pre><code class="language-text">services.exe
+└─ NetLock_RMM_Agent_Remote.exe
+   └─ NetLock_RMM_User_Process.exe
+      └─ NetLock_RMM_User_Process_UAC.exe
+</code></pre>
+<p>The Remote service launched the desktop component, which spawned the UAC helper. The
+helper extracted <code>libSkiaSharp.dll</code> to disk. <strong>Its presence alone does not establish
+UAC bypass or DLL sideloading</strong> — this is the vendor's own component chain, and the
+extraction is consistent with ordinary .NET single-file behaviour.</p>
+<p>Only the Remote service appeared here. NetLock documents separate communication and
+health services, so check additional telemetry for <code>NetLock_RMM_Agent_Comm.exe</code> and
+<code>NetLock_RMM_Agent_Health.exe</code>.</p>
+<h3 id="product-identification">Product identification</h3>
+<p>The installer carries product-specific .NET dependencies and a vendor reference to
+<code>netlockrmm.com</code>:</p>
+<pre><code class="language-text">NetLock.Agent_Runtime.dll              NetLock.Agent_Runtime/1.0.0
+NetLock.Ztep.dll                       NetLock.Ztep/1.0.0
+NetLock_RMM_Agent_Installer.dll        NetLock_RMM_Agent_Installer/1.0.0
+NetLock_RMM_Agent_Installer.deps.json
+NetLock_RMM_Agent_Installer.runtimeconfig.json
+</code></pre>
+<p>The <code>1.0.0</code> assembly entries are default values and <strong>do not establish a product
+release version</strong>, nor was the binary's signature verified.</p>
+<h2 id="persistence">Persistence</h2>
+<p>A machine-wide Run value was added:</p>
+<pre><code class="language-text">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+  &quot;NetLock RMM User Process Launcher&quot;
+  &quot;C:\Program Files\0x101 Cyber Security\NetLock RMM\User Process\NetLock_RMM_User_Process.exe&quot; --launch-uac
+</code></pre>
+<p>This is <code>HKLM</code>, not <code>HKCU</code> — it runs for <strong>every user</strong> who signs in, not just the one
+who opened the shortcut. A subsequent logon was not captured, so execution from this
+value was not directly observed.</p>
+<h3 id="runtime-extraction">Runtime extraction</h3>
+<p>The UAC helper created directories and wrote a DLL under its own temporary extraction
+path, then renamed the directory:</p>
+<pre><code class="language-text">%LOCALAPPDATA%\Temp\.net\NetLock_RMM_User_Process_UAC\&lt;hex-pid&gt;\libSkiaSharp.dll
+</code></pre>
+<p>The intermediate directory name is the <strong>hexadecimal representation of the helper's
+process ID</strong> — host-specific per run, but a consistent pattern worth recognising. The
+location is consistent with .NET single-file extraction.</p>
+<p>Recorded write volume exceeded the collected DLL's size by roughly 2.3 MB. Repeated
+writes could explain the difference; the available evidence does not resolve it.</p>
+<h3 id="forensic-locations">Forensic locations</h3>
+<pre><code class="language-text">C:\Program Files\0x101 Cyber Security\NetLock RMM\User Process\
+C:\ProgramData\0x101 Cyber Security\NetLock RMM\
+HKLM\SOFTWARE\WOW6432Node\NetLock RMM
+HKLM\SOFTWARE\0x101 Cyber Security
+</code></pre>
+<p>Check the Comm Agent, Remote Agent, Health Agent and User Process subfolders under
+<code>ProgramData</code> for logs and configuration. Verify service creation time and startup
+type separately.</p>
+<h2 id="indicator-handling">Indicator Handling</h2>
+<p><strong>Prioritise the archive, the shortcut and the delivery URL.</strong> Those are
+campaign-specific. Correlate the installer hash with the delivery chain rather than
+treating it alone as malicious.</p>
+<p><strong>The user process binaries occur in approved installations.</strong> They identify NetLock,
+not abuse.</p>
+<p><strong><code>libSkiaSharp.dll</code> must be excluded from standalone blocking.</strong> It is a shared
+.NET graphics library, and an unrelated open-source project ships a build with the
+same hash. Blocking it would break software with no relationship to this campaign.</p>
+<p>As with every abused-RMM case in this library, the question is not whether a binary is
+malicious — it is whether the installation was authorised. That is answered against
+deployment records and the management destination, not against a hash.</p>
+<h2 id="detection-and-hunting">Detection and Hunting</h2>
+<p>A high-severity Sigma alert fired on installer process creation, tagged
+<code>attack.execution</code> and <code>attack.t1219</code>. Such a rule identifies NetLock execution;
+<strong>authorisation has to come from the delivery source, deployment records and the
+management destination.</strong></p>
+<p>Hunting structure, which survives the obfuscation:</p>
+<ul>
+<li>an invoice-themed <code>.lnk</code> invoking <code>cmd.exe</code> with <code>/v:on</code></li>
+<li>followed by <code>curl.exe</code> writing an executable into a user-writable directory</li>
+<li>followed by NetLock service activity and the Run value on the same host</li>
+<li>correlated against outbound destinations from that host</li>
+</ul>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Evidence or qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Execution: Malicious File</td>
+<td>T1204.002</td>
+<td>User launch inferred from the lure</td>
+</tr>
+<tr>
+<td>Masquerading</td>
+<td>T1036</td>
+<td>Invoice-themed shortcut</td>
+</tr>
+<tr>
+<td>Windows Command Shell</td>
+<td>T1059.003</td>
+<td>CMD arguments in the shortcut</td>
+</tr>
+<tr>
+<td>Command Obfuscation</td>
+<td>T1027.010</td>
+<td>Fragmented variables</td>
+</tr>
+<tr>
+<td>Ingress Tool Transfer</td>
+<td>T1105</td>
+<td>Download specified in the command</td>
+</tr>
+<tr>
+<td>Registry Run Keys / Startup Folder</td>
+<td>T1547.001</td>
+<td>Run value added</td>
+</tr>
+<tr>
+<td>Windows Service</td>
+<td>T1543.003</td>
+<td>Service running; creation inferred</td>
+</tr>
+<tr>
+<td>Remote Desktop Software</td>
+<td>T1219.002</td>
+<td>RMM deployed; session unverified</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: an invoice-themed archive and shortcut, an obfuscated command shell that
+reassembles a cURL download at runtime, retrieval of the NetLock agent installer from
+attacker-controlled hosting, a running remote management service, and a machine-wide
+Run value pointing at the NetLock user process.</p>
+<p>Unverified: successful enrollment, the management server and tenant, any interactive
+remote session, service creation details, the installer's signature, and whether the
+shortcut ever completed its download on a recipient's device rather than in the lab.</p>
+<p>Once enrolled, a NetLock agent can provide remote desktop and shell access, file
+transfer, software deployment, inventory, monitoring, screen capture and clipboard
+interaction. <strong>None of those were observed being used</strong> — they describe what the
+platform offers, not what happened here.</p>
+<p>The unanswered question that matters most is which management server this agent would
+have reported to. Answering it takes correlation of agent logs, DNS and network events
+against the tenant and device enrollment history, plus session audit records for
+operator activity.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>NetLock RMM — vendor documentation (netlockrmm[.]com): product overview, agent
+  deployment, agent debugging and uninstallation</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys">Microsoft — Run and RunOnce registry keys</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1027/010/">MITRE ATT&amp;CK — Command Obfuscation (T1027.010)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1547/001/">MITRE ATT&amp;CK — Registry Run Keys / Startup Folder (T1547.001)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1219/002/">MITRE ATT&amp;CK — Remote Desktop Software (T1219.002)</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
