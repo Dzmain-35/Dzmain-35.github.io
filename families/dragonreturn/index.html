@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DragonReturn — Dylan Main</title>
+<meta name="description" content="Gh0st RAT derivative staged through a signed NV Access helper by DLL sideloading, under an Indonesian billing lure. The family match is strong and comes entirely from process memory; the execution chain is separately evidenced and the two cannot be joined.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/dragonreturn/">
+<meta property="og:title" content="DragonReturn — Dylan Main">
+<meta property="og:description" content="Gh0st RAT derivative staged through a signed NV Access helper by DLL sideloading, under an Indonesian billing lure. The family match is strong and comes entirely from process memory; the execution chain is separately evidenced and the two cannot be joined.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/dragonreturn/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">DragonReturn</h1>
+        <span class="conf conf-confirmed">Confirmed</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>DragonReturn, Gh0st RAT derivative</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-17</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 880" class="flow" role="img"
+     aria-label="DragonReturn flow: billing lure, NVDA sideloading, service staging, suspected injection into a service host, and a detached block of memory evidence that cannot be assigned to any observed process">
+  <title>DragonReturn execution chain and evidence separation</title>
+
+  <defs>
+    <marker id="dr-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+    <marker id="dr-arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .dr-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .dr-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .dr-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dr-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .dr-sub    { fill: #8b8fa8; font-size: 11px; }
+    .dr-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .dr-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .dr-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#dr-arrow); }
+    .dr-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .dr-dash   { stroke: #fbbf24; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#dr-arrow-s); }
+    .dr-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="dr-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="dr-sub" x="90" y="23">process-linked telemetry</text>
+  <rect class="dr-box-sus" x="290" y="8" width="70" height="22" rx="3"/>
+  <text class="dr-sub" x="370" y="23">inferred / memory only</text>
+
+  <!-- initial access -->
+  <text class="dr-stage" x="10" y="58">INITIAL ACCESS</text>
+  <rect class="dr-box" x="10" y="66" width="600" height="56" rx="3"/>
+  <text class="dr-lbl" x="26" y="90">Explorer launches a billing-themed executable</text>
+  <text class="dr-sub" x="26" y="108">Indonesian lure name &#183; the binary is a signed NV Access helper</text>
+  <path class="dr-line" d="M 310 122 L 310 148"/>
+
+  <!-- delivery -->
+  <text class="dr-stage" x="10" y="142">DELIVERY</text>
+  <rect class="dr-box" x="10" y="150" width="600" height="68" rx="3"/>
+  <text class="dr-lbl" x="26" y="174">HTTPS retrieval &#183; ~2.5 MB over TCP 443</text>
+  <text class="dr-sub" x="26" y="192">two JPEG files written: one cached, one to C:\Windows</text>
+  <text class="dr-sub" x="26" y="208">identical size, different hashes</text>
+
+  <!-- split to staging -->
+  <path class="dr-plain" d="M 310 218 L 310 232"/>
+  <path class="dr-plain" d="M 157 232 L 462 232"/>
+  <path class="dr-line" d="M 157 232 L 157 246"/>
+  <path class="dr-line" d="M 462 232 L 462 246"/>
+  <text class="dr-stage" x="10" y="238">STAGING</text>
+
+  <rect class="dr-box" x="10" y="248" width="295" height="84" rx="3"/>
+  <text class="dr-lbl" x="24" y="272" style="font-size:12px">DLL sideloading</text>
+  <text class="dr-sub" x="24" y="290">signed host + nvdaHelperRemote.dll</text>
+  <text class="dr-sub" x="24" y="306">written to Windows Media Player</text>
+  <text class="dr-sus" x="24" y="324">DLL NEVER HASHED &#183; SIGNER UNKNOWN</text>
+
+  <rect class="dr-box" x="315" y="248" width="295" height="84" rx="3"/>
+  <text class="dr-lbl" x="329" y="272" style="font-size:12px">Service control</text>
+  <text class="dr-sub" x="329" y="290">four sc.exe launches &#183; MixedSvc</text>
+  <text class="dr-sub" x="329" y="306">delete-then-create, auto start</text>
+  <text class="dr-sus" x="329" y="324">INSTALLATION UNVERIFIED</text>
+
+  <!-- converge -->
+  <path class="dr-plain" d="M 157 332 L 157 346"/>
+  <path class="dr-plain" d="M 462 332 L 462 346"/>
+  <path class="dr-plain" d="M 157 346 L 462 346"/>
+  <path class="dr-dash" d="M 310 346 L 310 372"/>
+
+  <rect class="dr-box-sus" x="10" y="374" width="600" height="70" rx="3"/>
+  <text class="dr-lbl" x="26" y="398">Suspected injection into a DcomLaunch service host</text>
+  <text class="dr-sub" x="26" y="416">long-running Session 0 process, started two days earlier</text>
+  <text class="dr-sus" x="26" y="434">NO REMOTE-THREAD EVENT CAPTURED</text>
+  <path class="dr-line" d="M 310 444 L 310 470"/>
+
+  <text class="dr-stage" x="10" y="464">SESSION 1</text>
+  <rect class="dr-box" x="10" y="472" width="600" height="70" rx="3"/>
+  <text class="dr-lbl" x="26" y="496">Two argument-free svchost.exe children, 10 seconds apart</text>
+  <text class="dr-sub" x="26" y="514">Session 1 &#183; no active outbound connection in the snapshot</text>
+  <text class="dr-sub" x="26" y="532">both exited; the analyst saw launches repeat</text>
+
+  <!-- the break -->
+  <text class="dr-sus" x="152" y="572">EVIDENCE CHAIN BREAKS HERE</text>
+  <path class="dr-plain" d="M 10 586 L 610 586" stroke-dasharray="2 5" stroke="#1e1e2e"/>
+
+  <rect class="dr-box-hi" x="10" y="600" width="600" height="130" rx="3"/>
+  <text class="dr-stage" x="26" y="624">RECOVERED FROM PROCESS MEMORY</text>
+  <text class="dr-lbl" x="26" y="648">Gh0st derivative &#8212; high-confidence family match</text>
+  <text class="dr-sub" x="26" y="668">C2 domain &#183; single-instance lock path &#183; VTCP transport build paths</text>
+  <text class="dr-sub" x="26" y="684">desktop-capture module and its exports</text>
+  <text class="dr-tag" x="26" y="706">CAME FROM PROCESSES THAT CANNOT BE MATCHED TO EITHER CHILD</text>
+  <text class="dr-tag" x="26" y="722">NO C2 SESSION, SCREENSHOT OR OPERATOR COMMAND OBSERVED</text>
+
+  <text class="dr-sub" x="10" y="766">The family identification rests entirely on the lower block; the execution chain rests</text>
+  <text class="dr-sub" x="10" y="786">entirely on the upper one. Nothing in this case joins the two.</text>
+  <text class="dr-sub" x="10" y="814">A string in memory shows the code was present. It does not show that it ran, and it</text>
+  <text class="dr-sub" x="10" y="834">does not show which process held it.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Signed NV Access helper — used as both lure and staged host</span>
+<code class="sample-ext">.exe</code><span class="sample-size">120,984 bytes (118.15 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>93dd8b7b393289f88493596faa4ae70054d9eb4fe47f2dd334f0c6bb5262f2a8</code></dd>
+            <dt>MD5</dt><dd><code>1605971fa40b7f784311cecea47a251e</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Downloaded JPEG, cached copy</span>
+<code class="sample-ext">.jpg</code><span class="sample-size">3,388,980 bytes (3.23 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>b742dcab1d2da2d03cefe65c617fe2be7e0e6c4aae8029a9d332bd57795d00ff</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Downloaded JPEG, written to the Windows directory</span>
+<code class="sample-ext">.jpg</code><span class="sample-size">3,388,980 bytes (3.23 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>a44fac812ff9030094decef326adb2c8481adbc0665b3dd8bdf9fc63239b1e3b</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>DragonReturn is a Gh0st RAT derivative delivered under an Indonesian billing-document
+lure. The executable the user ran is a <strong>legitimately signed NV Access helper</strong>;
+the malicious code sits in a DLL placed beside it, loaded by sideloading. The chain
+stages a renamed copy of that signed host into the Windows Media Player directory,
+attempts to register it as an automatic service, and is suspected of injecting into a
+long-running service host.</p>
+<p>The family identification is high-confidence. It also rests on something quite
+separate from the execution chain, and that separation is the most important thing
+about this case.</p>
+<h2 id="two-classes-of-evidence-that-do-not-meet">Two Classes of Evidence That Do Not Meet</h2>
+<p>Everything in this entry comes from one of two places:</p>
+<p><strong>Process-linked telemetry</strong> — the lure launch, the HTTPS retrieval, the file writes,
+the service-control launches, the registry changes. Each of these has a process
+identity attached to it. This is what establishes the <em>chain</em>.</p>
+<p><strong>Strings recovered from process memory</strong> — the C2 domain, the single-instance lock
+path, the VTCP transport build paths, the desktop-capture module. This is what
+establishes the <em>family</em>.</p>
+<p>The two cannot be joined. The memory exports came from processes that cannot be
+matched to either of the observed service-host children, so there is no path from
+"this ran" to "this is Gh0st." Both conclusions are well supported; neither supports
+the other.</p>
+<blockquote>
+<p><strong>A string in memory shows the code was present.</strong> It does not show that the code
+ran, it does not show which process held it, and it does not show that the
+capability it implies was ever used. Every "in code" marking below means exactly
+that and nothing more.</p>
+</blockquote>
+<p>This is worth stating plainly because the natural way to read a report like this is
+as a single narrative ending in a confirmed RAT. The evidence does not support that
+narrative. It supports two strong but disconnected findings.</p>
+<h2 id="execution-chain">Execution Chain</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the telemetry shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Launch</td>
+<td>Explorer started the billing-themed executable, which started a second instance of itself</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>HTTPS retrieval of roughly 2.5 MB; a JPEG appeared in the browser cache and a second in <code>C:\Windows</code></td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>A renamed copy of the signed host and <code>nvdaHelperRemote.dll</code> written to the Windows Media Player directory</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Four <code>sc.exe</code> launches and an embedded <code>MixedSvc</code> delete-then-create command — <strong>installation unverified</strong></td>
+</tr>
+<tr>
+<td>Injection</td>
+<td>A long-running Session 0 <code>DcomLaunch</code> service host appears to be the source of a memory capture holding both the staging paths and injector artifacts — <strong>the injection event itself was not captured</strong></td>
+</tr>
+<tr>
+<td>Children</td>
+<td>That service host spawned two argument-free <code>svchost.exe</code> children ten seconds apart in Session 1. Neither showed an active outbound connection in the snapshot, and both exited.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Process identifiers are deliberately not published. They are per-boot values with no
+meaning outside the original investigation; the durable observation is the <em>shape</em> —
+a Session 0 service host spawning argument-free Session 1 children seconds apart,
+which then exit.</p>
+<p>The command-shell activity (<code>cmd.exe</code>, <code>conhost.exe</code>, <code>sc.exe</code>, four instances each)
+was recorded without individual command lines or exit codes, so what the shells
+actually did is unknown.</p>
+<h2 id="the-sideloading-setup">The Sideloading Setup</h2>
+<p>The host binary carries NVDA build artifacts — a <code>nvdaHelperRemoteLoader.exe.pdb</code>
+path, <code>injection_initialize</code> and <code>injection_terminate</code>, and ANGLE graphics metadata.
+These are <strong>legitimate NVDA strings</strong>. NVDA is screen-reader software and
+<code>nvdaHelperRemote.dll</code> is a real component of it; the injection exports exist because
+the screen reader legitimately injects into other processes to read their contents.</p>
+<p>That is precisely why it was chosen. The signed executable, the helper DLL name, and
+the injection behaviour are all defensible in isolation.</p>
+<p>What is missing is the one piece that would close the argument: <strong>a module-load event
+or a verified copy of the DLL</strong>. The installed DLL measured 504,024 bytes and a
+sharing violation prevented hashing and signature validation. There is no fingerprint
+for the actual malicious component in this case.</p>
+<blockquote>
+<p>The signer shown for that DLL should be treated as <strong>unknown</strong>, not as NV Access.
+The displayed value most likely carried over from a prior query rather than being
+read from the file itself.</p>
+</blockquote>
+<h2 id="service-and-proxy-changes">Service and Proxy Changes</h2>
+<p>The DLL strings specify deleting <code>MixedSvc</code> and creating an automatic service
+pointing at the staged binary. The creation string ends mid-command in the recovered
+data, so the full configuration is unknown.</p>
+<pre><code>HKLM\SYSTEM\CurrentControlSet\Services\MixedSvc
+</code></pre>
+<p>To confirm installation rather than intent, check System event <strong>7045</strong>, Security
+event <strong>4697</strong>, and the service <code>ImagePath</code>.</p>
+<p>Registry activity also touched the user's Internet Settings: writes to <code>ProxyEnable</code>
+and <code>SavedLegacySettings</code>, and deletion of <code>ProxyServer</code>, <code>ProxyOverride</code>,
+<code>AutoConfigURL</code> and <code>AutoDetect</code>. The new values were not recorded. Deleting proxy
+configuration is consistent with forcing direct outbound connections, but <strong>the
+values are missing, so this remains unproven</strong> — the same deletions occur in ordinary
+proxy cleanup.</p>
+<h2 id="indicators">Indicators</h2>
+<h3 id="network">Network</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hxxps://julongddc[.]com/edenc.jpg</code> → <code>67[.]209[.]186[.]242</code></td>
+<td><strong>Delivery.</strong> In the DLL strings, DNS-resolved, with process-linked traffic. The strongest network indicator here.</td>
+</tr>
+<tr>
+<td><code>kkxqbh[.]top</code></td>
+<td><strong>Gh0st C2</strong>, recovered from memory only. Published reporting associates TCP 6666 with it. No local session on that port was verified.</td>
+</tr>
+<tr>
+<td><code>162[.]4[.]84[.]247</code> / <code>62[.]4[.]84[.]247</code></td>
+<td><strong>Do not act on these.</strong> They appear in memory with no DNS or connection evidence, and the shorter may simply be a substring of the longer. Establish corroboration before treating either as infrastructure.</td>
+</tr>
+<tr>
+<td><code>www[.]vtcp123[.]com</code></td>
+<td>Library string alongside VTCP development artifacts. <strong>No observed contact.</strong> Not a C2 in this case.</td>
+</tr>
+<tr>
+<td><code>23[.]51[.]61[.]54</code>, <code>23[.]192[.]45[.]227</code>, <code>104[.]18[.]21[.]213</code> on TCP 80</td>
+<td><strong>Let's Encrypt certificate revocation infrastructure</strong> (<code>c.lencr.org</code>). Ordinary certificate-validation traffic. <strong>Never alert on these.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="files">Files</h3>
+<p>Two JPEG files were downloaded. They are <strong>identical in size at 3,388,980 bytes and
+differ in hash</strong> — which is a detail worth a second look, since a fixed-size carrier
+with varying content is what a payload container tends to produce. The hashes alone
+cannot establish how they differ, and no raw JPEG was available to check for embedded
+or encrypted content. Preserving both and comparing their structure is the cheapest
+way to resolve it.</p>
+<p>The byte counts recorded during the writes (roughly 3.7 MB to the cache and 4.8 MB to
+the Windows directory) exceed the final on-disk sizes. Repeated or multi-pass writes
+explain this without anything exotic, but a decode-in-place step would look the same,
+and the distinction matters if the JPEGs are carriers.</p>
+<h2 id="indicator-handling">Indicator Handling</h2>
+<p><strong>The published executable hash is a signed, legitimate NV Access binary.</strong> Its
+signature is valid and its hash matches the genuine file. Use it as a <strong>correlation
+key</strong> — to find where this binary landed and under what name — and <strong>never as a
+blanket block indicator</strong>. Blocking it breaks NVDA for the people who depend on it,
+who are blind and low-vision users running assistive software.</p>
+<p>The same reasoning applies to the NVDA strings in the detection rule below: they
+describe real screen-reader functionality and are not evidence of anything on their
+own.</p>
+<p>What makes this case malicious is the <em>combination</em> — the signed host running from
+the Windows Media Player directory, under a document filename, with service creation
+alongside it.</p>
+<h2 id="detection">Detection</h2>
+<p>A YARA rule pair is published with this entry: <code>Mal_DragonReturn_NVDA_Staging</code> and
+<code>Mal_DragonReturn_Gh0st_Memory</code>. Neither requires a PE header, so both run against
+memory images and string exports as well as files. Both were compile-tested, and the
+staging rule was confirmed not to fire on a stock NVDA string set — the service
+command is what carries it.</p>
+<p>For live investigation, start with the combination rather than any single element:</p>
+<ol>
+<li><strong>Reconstruct the timeline.</strong> Sysmon events 1 and 5, linked by <code>ProcessGuid</code>.
+   Record each child's session, command line and parent <em>before</em> attributing any
+   memory export to it — that attribution is exactly what failed here.</li>
+<li><strong>Verify execution.</strong> Event 7 for the staged DLL image load, event 8 for remote
+   threads into the service host. These are the two events that would convert the
+   suspected links in this chain into observed ones. Their absence may reflect
+   logging configuration rather than absence of the activity.</li>
+<li><strong>Verify network ownership.</strong> Match DNS event 22 and connection event 3 to the
+   same process identity. Preserve proxy or packet logs before treating a
+   memory-only address as infrastructure.</li>
+<li><strong>Preserve</strong> the service configuration, the original and installed DLL copies, and
+   both JPEGs. Comparing the DLL in the lure directory against the installed copy is
+   the single highest-value remaining check.</li>
+</ol>
+<h2 id="relationship-to-published-reporting">Relationship to Published Reporting</h2>
+<p>Cyderes documented this tooling combination — the C2 domain, the lock filename, the
+VTCP transport and the capture module — in a Gh0st derivative. That overlap is what
+makes the family match high-confidence.</p>
+<p>The lure differs. The published case describes a <strong>fake Indian tax notice</strong>; this one
+uses an <strong>Indonesian billing document</strong>. Same tooling, different targeting.</p>
+<p>Cyderes also associated a second Quasar/AsyncRAT implant with that activity, with its
+own domain, port, lock and mutex. <strong>None of those appear here.</strong> The second implant is
+neither confirmed nor excluded — the memory exports stopped at a line limit, so
+absence in them is not evidence of absence.</p>
+<h2 id="why-the-processes-were-short-lived">Why the Processes Were Short-Lived</h2>
+<p>The analyst observed the service-host children launching and exiting repeatedly. Two
+documented behaviours would each produce that pattern: the injector monitors logon
+sessions, and the implants check for an existing instance before running. The trace
+recorded no termination reasons, so <strong>self-termination cannot be established, and
+neither can a one-to-one pairing of children to implants.</strong></p>
+<p>One further caution on the memory evidence: one export contained WMI queries for
+pagefile, user and network classes — and also the analysis platform's own command
+line. A provider servicing local monitoring queries will hold records of the
+monitoring itself. Those strings do not establish that the process owned the listed
+sockets, and they do not establish that anything was targeting the analysis tooling.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Execution: Malicious File</td>
+<td>T1204.002</td>
+<td>Explorer launched the lure; the user action is inferred</td>
+</tr>
+<tr>
+<td>DLL Side-Loading</td>
+<td>T1574.001</td>
+<td>Strong inference — confirm via the image-load path</td>
+</tr>
+<tr>
+<td>Ingress Tool Transfer</td>
+<td>T1105</td>
+<td>Strongly supported: DNS, HTTPS, embedded URL, cache creation</td>
+</tr>
+<tr>
+<td>Windows Command Shell</td>
+<td>T1059.003</td>
+<td>Observed; command lines unavailable</td>
+</tr>
+<tr>
+<td>Modify Registry</td>
+<td>T1112</td>
+<td>Observed; intent unresolved</td>
+</tr>
+<tr>
+<td>Create or Modify System Process: Windows Service</td>
+<td>T1543.003</td>
+<td>Attempt supported; start and persistence unverified</td>
+</tr>
+<tr>
+<td>Process Injection</td>
+<td>T1055</td>
+<td>Suspected from lineage and memory overlap; no remote-thread event</td>
+</tr>
+<tr>
+<td>Screen Capture</td>
+<td>T1113</td>
+<td>Capability indicated by module and exports; no screenshots recovered</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: the lure execution, the HTTPS retrieval and both JPEG writes, the staging
+of the signed host and the DLL into the Windows Media Player directory, the
+service-control activity, the Internet Settings changes, and the service host
+spawning two short-lived Session 1 children.</p>
+<p>Confirmed separately, from memory: a Gh0st derivative with a documented C2 domain,
+lock path, custom TCP transport and desktop-capture module.</p>
+<p>Not established: that the service was installed or started, that injection occurred,
+that any C2 session succeeded, which process held the Gh0st code, whether a screen
+capture was ever taken or exfiltrated, whether a second implant was present, and the
+identity and signer of the sideloaded DLL.</p>
+<p>The useful lesson here is not the malware. It is that a case can carry two strong
+findings that feel like one story and are not. The family attribution is solid and
+the chain is solid, and the gap between them is where the next investigation starts —
+with event 7 and event 8, which would close it.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Cyderes Howler Cell — <a href="https://www.cyderes.com/howler-cell/fake-indian-itr-notice-dual-rat-deployment">Tax Trap: Fake Indian ITR Notice to Dual RAT Deployment in Six Stages</a></li>
+<li>Microsoft Sysinternals — <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Sysmon event definitions</a></li>
+<li>Let's Encrypt — <a href="https://letsencrypt.org/docs/lencr.org/">Certificate revocation infrastructure</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1574/001/">MITRE ATT&amp;CK — DLL Side-Loading (T1574.001)</a></li>
+</ul>
+      </div>
+
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        <a class="row" href="/rules/mal_dragonreturn_nvda_staging/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_DragonReturn_NVDA_Staging</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Matches DragonReturn&#39;s NVDA sideloading stage by requiring the MixedSvc service-creation command alongside NVDA injection exports. The NVDA strings alone appear in legitimate NV Access installations and are not sufficient on their own — the service command is what makes a hit meaningful. Header-independent, so it runs against memory and string exports as well as files.</p>
+        </a>
+        <a class="row" href="/rules/mal_dragonreturn_gh0st_memory/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_DragonReturn_Gh0st_Memory</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

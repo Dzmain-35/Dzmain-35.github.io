@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 880" class="flow" role="img"
+     aria-label="DragonReturn flow: billing lure, NVDA sideloading, service staging, suspected injection into a service host, and a detached block of memory evidence that cannot be assigned to any observed process">
+  <title>DragonReturn execution chain and evidence separation</title>
+
+  <defs>
+    <marker id="dr-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+    <marker id="dr-arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .dr-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .dr-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .dr-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dr-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .dr-sub    { fill: #8b8fa8; font-size: 11px; }
+    .dr-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .dr-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .dr-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#dr-arrow); }
+    .dr-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .dr-dash   { stroke: #fbbf24; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#dr-arrow-s); }
+    .dr-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="dr-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="dr-sub" x="90" y="23">process-linked telemetry</text>
+  <rect class="dr-box-sus" x="290" y="8" width="70" height="22" rx="3"/>
+  <text class="dr-sub" x="370" y="23">inferred / memory only</text>
+
+  <!-- initial access -->
+  <text class="dr-stage" x="10" y="58">INITIAL ACCESS</text>
+  <rect class="dr-box" x="10" y="66" width="600" height="56" rx="3"/>
+  <text class="dr-lbl" x="26" y="90">Explorer launches a billing-themed executable</text>
+  <text class="dr-sub" x="26" y="108">Indonesian lure name &#183; the binary is a signed NV Access helper</text>
+  <path class="dr-line" d="M 310 122 L 310 148"/>
+
+  <!-- delivery -->
+  <text class="dr-stage" x="10" y="142">DELIVERY</text>
+  <rect class="dr-box" x="10" y="150" width="600" height="68" rx="3"/>
+  <text class="dr-lbl" x="26" y="174">HTTPS retrieval &#183; ~2.5 MB over TCP 443</text>
+  <text class="dr-sub" x="26" y="192">two JPEG files written: one cached, one to C:\Windows</text>
+  <text class="dr-sub" x="26" y="208">identical size, different hashes</text>
+
+  <!-- split to staging -->
+  <path class="dr-plain" d="M 310 218 L 310 232"/>
+  <path class="dr-plain" d="M 157 232 L 462 232"/>
+  <path class="dr-line" d="M 157 232 L 157 246"/>
+  <path class="dr-line" d="M 462 232 L 462 246"/>
+  <text class="dr-stage" x="10" y="238">STAGING</text>
+
+  <rect class="dr-box" x="10" y="248" width="295" height="84" rx="3"/>
+  <text class="dr-lbl" x="24" y="272" style="font-size:12px">DLL sideloading</text>
+  <text class="dr-sub" x="24" y="290">signed host + nvdaHelperRemote.dll</text>
+  <text class="dr-sub" x="24" y="306">written to Windows Media Player</text>
+  <text class="dr-sus" x="24" y="324">DLL NEVER HASHED &#183; SIGNER UNKNOWN</text>
+
+  <rect class="dr-box" x="315" y="248" width="295" height="84" rx="3"/>
+  <text class="dr-lbl" x="329" y="272" style="font-size:12px">Service control</text>
+  <text class="dr-sub" x="329" y="290">four sc.exe launches &#183; MixedSvc</text>
+  <text class="dr-sub" x="329" y="306">delete-then-create, auto start</text>
+  <text class="dr-sus" x="329" y="324">INSTALLATION UNVERIFIED</text>
+
+  <!-- converge -->
+  <path class="dr-plain" d="M 157 332 L 157 346"/>
+  <path class="dr-plain" d="M 462 332 L 462 346"/>
+  <path class="dr-plain" d="M 157 346 L 462 346"/>
+  <path class="dr-dash" d="M 310 346 L 310 372"/>
+
+  <rect class="dr-box-sus" x="10" y="374" width="600" height="70" rx="3"/>
+  <text class="dr-lbl" x="26" y="398">Suspected injection into a DcomLaunch service host</text>
+  <text class="dr-sub" x="26" y="416">long-running Session 0 process, started two days earlier</text>
+  <text class="dr-sus" x="26" y="434">NO REMOTE-THREAD EVENT CAPTURED</text>
+  <path class="dr-line" d="M 310 444 L 310 470"/>
+
+  <text class="dr-stage" x="10" y="464">SESSION 1</text>
+  <rect class="dr-box" x="10" y="472" width="600" height="70" rx="3"/>
+  <text class="dr-lbl" x="26" y="496">Two argument-free svchost.exe children, 10 seconds apart</text>
+  <text class="dr-sub" x="26" y="514">Session 1 &#183; no active outbound connection in the snapshot</text>
+  <text class="dr-sub" x="26" y="532">both exited; the analyst saw launches repeat</text>
+
+  <!-- the break -->
+  <text class="dr-sus" x="152" y="572">EVIDENCE CHAIN BREAKS HERE</text>
+  <path class="dr-plain" d="M 10 586 L 610 586" stroke-dasharray="2 5" stroke="#1e1e2e"/>
+
+  <rect class="dr-box-hi" x="10" y="600" width="600" height="130" rx="3"/>
+  <text class="dr-stage" x="26" y="624">RECOVERED FROM PROCESS MEMORY</text>
+  <text class="dr-lbl" x="26" y="648">Gh0st derivative &#8212; high-confidence family match</text>
+  <text class="dr-sub" x="26" y="668">C2 domain &#183; single-instance lock path &#183; VTCP transport build paths</text>
+  <text class="dr-sub" x="26" y="684">desktop-capture module and its exports</text>
+  <text class="dr-tag" x="26" y="706">CAME FROM PROCESSES THAT CANNOT BE MATCHED TO EITHER CHILD</text>
+  <text class="dr-tag" x="26" y="722">NO C2 SESSION, SCREENSHOT OR OPERATOR COMMAND OBSERVED</text>
+
+  <text class="dr-sub" x="10" y="766">The family identification rests entirely on the lower block; the execution chain rests</text>
+  <text class="dr-sub" x="10" y="786">entirely on the upper one. Nothing in this case joins the two.</text>
+  <text class="dr-sub" x="10" y="814">A string in memory shows the code was present. It does not show that it ran, and it</text>
+  <text class="dr-sub" x="10" y="834">does not show which process held it.</text>
+</svg>

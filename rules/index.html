@@ -61,6 +61,20 @@
         <p class="muted small" style="margin:0.5rem 0 0">Flags an embedded LuaJIT runtime. This is NOT a malware signature — LuaJIT is a legitimate, widely embedded scripting runtime, and this rule fires on benign software by design. Use it to surface candidates for review, paired with a family rule for attribution.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-10-19</p>
       </a>
+      <a class="row" href="/rules/mal_dragonreturn_gh0st_memory/">
+        <div class="row-top">
+          <h2 class="mono" style="margin:0;font-size:1rem">Mal_DragonReturn_Gh0st_Memory</h2>
+<span class="tag">DragonReturn</span>        </div>
+        <p class="muted small" style="margin:0.5rem 0 0">Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.</p>
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-12-17</p>
+      </a>
+      <a class="row" href="/rules/mal_dragonreturn_nvda_staging/">
+        <div class="row-top">
+          <h2 class="mono" style="margin:0;font-size:1rem">Mal_DragonReturn_NVDA_Staging</h2>
+<span class="tag">DragonReturn</span>        </div>
+        <p class="muted small" style="margin:0.5rem 0 0">Matches DragonReturn&#39;s NVDA sideloading stage by requiring the MixedSvc service-creation command alongside NVDA injection exports. The NVDA strings alone appear in legitimate NV Access installations and are not sufficient on their own — the service command is what makes a hit meaningful. Header-independent, so it runs against memory and string exports as well as files.</p>
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-12-17</p>
+      </a>
       <a class="row" href="/rules/mal_evolution_rat/">
         <div class="row-top">
           <h2 class="mono" style="margin:0;font-size:1rem">Mal_Evolution_RAT</h2>

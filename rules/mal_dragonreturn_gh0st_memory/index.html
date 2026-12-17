@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mal_DragonReturn_Gh0st_Memory — YARA — Dylan Main</title>
+<meta name="description" content="Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/rules/mal_dragonreturn_gh0st_memory/">
+<meta property="og:title" content="Mal_DragonReturn_Gh0st_Memory — YARA — Dylan Main">
+<meta property="og:description" content="Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/rules/mal_dragonreturn_gh0st_memory/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">Mal_DragonReturn_Gh0st_Memory</h1>
+      <p class="muted">Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.</p>
+
+      <dl class="meta-grid">
+<div><dt>Family</dt><dd>DragonReturn</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-12-17</dd></div><div><dt>Reference</dt><dd>/families/dragonreturn/</dd></div>      </dl>
+
+      <div class="prose">
+        <pre><code>/*
+    name: Mal_DragonReturn_Gh0st_Memory
+    family: DragonReturn
+    author: Dylan Main
+    date: 2026-12-17
+    description: Matches the Gh0st derivative recovered from DragonReturn process memory. Requires a hard anchor — the C2 domain or the single-instance lock path — plus two of three component markers covering the VTCP transport and the desktop-capture module. Header-independent, so it runs against memory and string exports as well as files.
+    reference: /families/dragonreturn/
+*/
+
+rule Mal_DragonReturn_Gh0st_Memory
+{
+    meta:
+        description = &#34;Gh0st branch with VTCP and capture artifacts&#34;
+        author      = &#34;Dylan Main&#34;
+        date        = &#34;2026-12-17&#34;
+        family      = &#34;DragonReturn&#34;
+        severity    = &#34;high&#34;
+        reference   = &#34;https://dmain.co/families/dragonreturn/&#34;
+
+    strings:
+        // Hard anchors. One of these is required.
+        $host = &#34;kkxqbh.top&#34; ascii wide nocase
+        $lock = &#34;c:\\kkooPPP&#34; ascii wide nocase
+
+        // Component markers. Two of three required.
+        $m1 = &#34;vtcp_server.pdb&#34; ascii wide nocase
+        $m2 = &#34;CameraUtil.dll&#34; ascii wide nocase
+        $m3 = &#34;dsc_getpbmp&#34; ascii wide
+
+    condition:
+        ($host or $lock) and 2 of ($m*)
+}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
