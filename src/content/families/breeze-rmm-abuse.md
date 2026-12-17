@@ -272,11 +272,15 @@ to a legitimate Breeze release. It is recorded here to identify this sample duri
 triage, not to be fed to a blocklist — doing so would flag every legitimate Breeze
 deployment that uses the same release.
 
-**The enrollment token is withheld.** The source analysis flagged it as sensitive
-enrollment information to exclude from public reporting, and that judgement holds up:
-if the receiving workspace belongs to a compromised legitimate organisation rather
-than to the operator, the token identifies that victim. The detection patterns above
-key on the token's *shape*, which is what the hunt actually needs.
+**The enrollment token is withheld, because it is a credential rather than an
+identifier.** A bootstrap token is the value that authorizes an agent to enroll into
+a workspace — publishing it distributes a capability, not a pivot, and that holds
+regardless of who controls the receiving workspace. This library's rule is to publish
+tenant, team and workspace *identifiers*, which name an account and are what
+defenders pivot on, and to withhold anything that authorizes enrollment or
+authentication. The detection patterns above key on the token's *shape*, which is
+what the hunt actually needs; the management server hostname is the discriminating
+indicator here, and it is published in full.
 
 **Product strings prove Breeze, not abuse.** `breeze-agent.exe`, `BreezeWatchdog`,
 `\\.\pipe\breeze-agent-ipc` and the rest identify the product with high confidence and

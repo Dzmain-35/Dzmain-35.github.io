@@ -98,6 +98,46 @@ IPs, domains and URLs are defanged automatically at build time
 (`1.2.3.4` → `1[.]2[.]3[.]4`, `http://` → `hxxp[://]`). The transform is idempotent,
 so writing them already-defanged in the source is fine too.
 
+Code spans and code blocks are **deliberately exempt**, so literal artifacts (paths,
+assembly versions, JSON, command lines) aren't corrupted. If an indicator appears
+only inside a code block, defang it by hand in the source.
+
+### Identifiers vs. credentials
+
+Abused-RMM and MDM cases turn up enrollment values, and the two kinds get opposite
+treatment:
+
+- **Identifiers** — tenant, team and workspace IDs, management server hostnames —
+  are **published in full**. They name an account, they are frequently the only thing
+  distinguishing an abusive deployment from an authorized one, and acting on them
+  still requires the vendor's own authentication.
+- **Credentials** — bootstrap and enrollment tokens, API keys, agent secrets — are
+  **withheld**, and the entry describes the value's *shape* instead so hunts can key
+  on it. Publishing one distributes a capability rather than a pivot. This holds even
+  when the receiving account appears to belong to the operator.
+
+Where an identifier's controller is unknown — a tenant inside a legitimate
+multi-tenant platform may belong to a compromised organisation rather than to the
+operator — publish it, and say in the entry that ownership is unestablished. Don't
+let an unresolved attribution question become an implicit accusation.
+
+Worked examples: [Swif.ai MDM Abuse](src/content/families/swif-mdm-abuse.md) (team ID
+published) and [Breeze RMM Abuse](src/content/families/breeze-rmm-abuse.md)
+(bootstrap token withheld, management hostname published).
+
+### Legitimate shared services
+
+Infrastructure that malware borrows but does not control is flagged in the entry as
+**not to be alerted on**, with the reason. Recurring cases so far: the Telegram Bot
+API, `checkip.dyndns.org`, `reallyfreegeoip.org`, Cloudflare and AliDNS DoH
+endpoints, DuckDNS, public Ethereum RPC providers, Let's Encrypt revocation
+infrastructure (`c.lencr.org`), vendor CDNs, and compromised legitimate hosts used as
+C2 — scope those to the host and path, never the parent domain.
+
+The same applies to **validly signed vendor binaries** abused as sideloading hosts.
+Record the hash as a correlation key and say explicitly that it is not a block
+indicator, since blocking it breaks the legitimate software.
+
 ## Adding a YARA rule
 
 Drop a `.yar` file in `src/content/rules/`. A leading block comment supplies metadata

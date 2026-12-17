@@ -84,6 +84,19 @@ the helper, the CDN, the install paths, the agent — is identical to a legitima
 deployment. The team ID is what ties this delivery to a particular tenant, and it is
 the value to pivot on.
 
+It is published in full because it is an **identifier, not a credential**: it names a
+tenant, and acting on that tenant still requires the vendor's own authentication.
+Values that *authorize* enrollment or authentication — bootstrap tokens, API keys —
+are withheld from this library even when the receiving account appears to belong to
+the operator, because publishing one distributes a capability rather than a pivot.
+
+One caveat belongs with this value: **the evidence does not establish who controlled
+the configured team.** If it turns out to be a compromised legitimate tenant rather
+than one the operator registered, this identifier names that organisation. It is
+published because a defender cannot distinguish an authorized Swif enrollment from
+this one without it, and because an identifier alone grants no access — but it should
+be treated as pointing at an account of unknown ownership, not at a known actor.
+
 ## Network Indicators and Roles
 
 | Indicator | Observed role |

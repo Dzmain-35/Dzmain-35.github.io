@@ -429,11 +429,15 @@ before deploying it.</p>
 to a legitimate Breeze release. It is recorded here to identify this sample during
 triage, not to be fed to a blocklist — doing so would flag every legitimate Breeze
 deployment that uses the same release.</p>
-<p><strong>The enrollment token is withheld.</strong> The source analysis flagged it as sensitive
-enrollment information to exclude from public reporting, and that judgement holds up:
-if the receiving workspace belongs to a compromised legitimate organisation rather
-than to the operator, the token identifies that victim. The detection patterns above
-key on the token's <em>shape</em>, which is what the hunt actually needs.</p>
+<p><strong>The enrollment token is withheld, because it is a credential rather than an
+identifier.</strong> A bootstrap token is the value that authorizes an agent to enroll into
+a workspace — publishing it distributes a capability, not a pivot, and that holds
+regardless of who controls the receiving workspace. This library's rule is to publish
+tenant, team and workspace <em>identifiers</em>, which name an account and are what
+defenders pivot on, and to withhold anything that authorizes enrollment or
+authentication. The detection patterns above key on the token's <em>shape</em>, which is
+what the hunt actually needs; the management server hostname is the discriminating
+indicator here, and it is published in full.</p>
 <p><strong>Product strings prove Breeze, not abuse.</strong> <code>breeze-agent.exe</code>, <code>BreezeWatchdog</code>,
 <code>\\.\pipe\breeze-agent-ipc</code> and the rest identify the product with high confidence and
 say nothing about intent. The question in an abused-RMM case is never "is this binary
