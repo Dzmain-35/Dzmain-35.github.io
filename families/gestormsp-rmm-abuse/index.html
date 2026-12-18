@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GestorMSP RMM Abuse — Dylan Main</title>
+<meta name="description" content="Brazilian MSP management platform found running as SYSTEM with nine established sessions to its backend. The product identification is certain; whether the deployment was authorized is unresolved, and nothing in the capture distinguishes this from a legitimate installation.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/gestormsp-rmm-abuse/">
+<meta property="og:title" content="GestorMSP RMM Abuse — Dylan Main">
+<meta property="og:description" content="Brazilian MSP management platform found running as SYSTEM with nine established sessions to its backend. The product identification is certain; whether the deployment was authorized is unresolved, and nothing in the capture distinguishes this from a legitimate installation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/gestormsp-rmm-abuse/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">GestorMSP RMM Abuse</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>GestorMSP, GestorMSP Agent</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-18</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 806" class="flow" role="img"
+     aria-label="GestorMSP capture boundary: installer launch and service registration were not captured, three services were observed running, and enrollment, session and operator activity were not observed">
+  <title>GestorMSP observed activity and the limits of the capture</title>
+
+  <defs>
+    <marker id="gm-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .gm-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .gm-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .gm-box-out{ fill: #09090d; stroke: #2a2a3a; stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .gm-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .gm-dim    { fill: #5a5e74; font-size: 13px; font-weight: 600; }
+    .gm-sub    { fill: #8b8fa8; font-size: 11px; }
+    .gm-sub2   { fill: #5a5e74; font-size: 11px; }
+    .gm-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .gm-out    { fill: #5a5e74; font-size: 10px; letter-spacing: 0.18em; }
+    .gm-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#gm-arrow); }
+    .gm-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .gm-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="gm-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="gm-sub" x="90" y="23">in the capture</text>
+  <rect class="gm-box-out" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="gm-sub" x="330" y="23">outside the capture</text>
+
+  <!-- before -->
+  <text class="gm-out" x="10" y="58">BEFORE THE CAPTURE WINDOW</text>
+  <rect class="gm-box-out" x="10" y="66" width="600" height="68" rx="3"/>
+  <text class="gm-dim" x="26" y="90">Installer launch &#183; service registration</text>
+  <text class="gm-sub2" x="26" y="108">how the MSI arrived, who ran it, how the services were created</text>
+  <text class="gm-sub2" x="26" y="124">none of this was recorded &#8212; the authorization question lives here</text>
+  <path class="gm-line" d="M 310 134 L 310 160" stroke-dasharray="4 5"/>
+
+  <!-- observed -->
+  <text class="gm-stage" x="10" y="154">OBSERVED</text>
+  <rect class="gm-box" x="10" y="162" width="600" height="56" rx="3"/>
+  <text class="gm-lbl" x="26" y="186">services.exe</text>
+  <text class="gm-sub" x="26" y="204">both agent services started from the service control manager</text>
+
+  <path class="gm-plain" d="M 310 218 L 310 232"/>
+  <path class="gm-plain" d="M 157 232 L 462 232"/>
+  <path class="gm-line" d="M 157 232 L 157 246"/>
+  <path class="gm-line" d="M 462 232 L 462 246"/>
+
+  <rect class="gm-box" x="10" y="248" width="295" height="96" rx="3"/>
+  <text class="gm-lbl" x="24" y="272" style="font-size:12px">Management agent</text>
+  <text class="gm-sub" x="24" y="290">SYSTEM &#183; running &#183; --config agent.yaml</text>
+  <text class="gm-sub" x="24" y="306">8 established sessions, TCP 443</text>
+  <text class="gm-sub" x="24" y="322">2 loopback listeners: 6060, 8082</text>
+  <text class="gm-tag" x="24" y="338">CONFIG CONTENTS NOT SUPPLIED</text>
+
+  <rect class="gm-box" x="315" y="248" width="295" height="96" rx="3"/>
+  <text class="gm-lbl" x="329" y="272" style="font-size:12px">Connect host</text>
+  <text class="gm-sub" x="329" y="290">SYSTEM &#183; running &#183; --service</text>
+  <text class="gm-sub" x="329" y="306">started ~80 s after the agent</text>
+  <text class="gm-sub" x="329" y="322">1 established session, TCP 443</text>
+  <text class="gm-tag" x="329" y="338">ON-DISK HASH &#8800; INVENTORY HASH</text>
+
+  <path class="gm-plain" d="M 157 344 L 157 358"/>
+  <path class="gm-plain" d="M 462 344 L 462 358"/>
+  <path class="gm-plain" d="M 157 358 L 462 358"/>
+  <path class="gm-line" d="M 310 358 L 310 384"/>
+
+  <rect class="gm-box-hi" x="10" y="386" width="600" height="62" rx="3"/>
+  <text class="gm-lbl" x="26" y="410">Nine outbound sessions to one Cloudflare proxy address</text>
+  <text class="gm-tag" x="26" y="432">SHARED ADDRESS &#183; NEVER BLOCK OR ATTRIBUTE ON ITS OWN</text>
+
+  <!-- third service: a sibling of the two above, not downstream of the network box -->
+  <text class="gm-stage" x="10" y="470">SEPARATELY OBSERVED</text>
+  <rect class="gm-box" x="10" y="478" width="600" height="62" rx="3"/>
+  <text class="gm-lbl" x="26" y="502">Endpoint MFA service &#8212; started, wrote a 645-byte log, exited</text>
+  <text class="gm-sub" x="26" y="522">no exit code, service account or start time supplied</text>
+
+  <!-- after -->
+  <path class="gm-line" d="M 310 540 L 310 570" stroke-dasharray="4 5"/>
+  <text class="gm-out" x="10" y="564">NOT OBSERVED</text>
+  <rect class="gm-box-out" x="10" y="572" width="600" height="96" rx="3"/>
+  <text class="gm-dim" x="26" y="596">Enrollment outcome &#183; interactive session &#183; operator activity</text>
+  <text class="gm-sub2" x="26" y="616">no registration acknowledgment, no remote desktop use, no file transfer</text>
+  <text class="gm-sub2" x="26" y="632">no hostname, protocol, payload or session duration behind the TCP sessions</text>
+  <text class="gm-sub2" x="26" y="654">five further components present on disk, none seen executing</text>
+
+  <text class="gm-sub" x="10" y="704">What the capture shows is a management agent running with SYSTEM privilege and</text>
+  <text class="gm-sub" x="10" y="724">talking to its platform. That is also what an authorized deployment looks like.</text>
+  <text class="gm-sub" x="10" y="752">Whether this is abuse is decided in the two dashed boxes, and neither was captured.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Company-specific installer — filename withheld, see Deployment Identifiers</span>
+<code class="sample-ext">.msi</code><span class="sample-size">71,061,504 bytes (67.77 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>4056ad43c7e40b91ba47afbbad1b03bd23ad1b37d376afe93e1208d1b5ee5da3</code></dd>
+            <dt>MD5</dt><dd><code>296a494b7dc28660ce728fefeb1d4917</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Management agent (observed running as SYSTEM)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">90,021,176 bytes (85.85 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>95a025ae3de8e0aba78e7d360ce2bafc2ba46be647b322e0edf9faf6a73b5c2e</code></dd>
+            <dt>MD5</dt><dd><code>42f1af03b6033447a0a48a0883c3d210</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Connect host — inventory copy</span>
+<code class="sample-ext">.exe</code><span class="sample-size">29,502,264 bytes (28.14 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>ff07a854b0b09e9f0bd589c11128cd64681ea027520f275bc62bca3e9aa42ebb</code></dd>
+            <dt>MD5</dt><dd><code>8db856f22f676943b5261bc989d358fb</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Connect host — on-disk copy for the running process (differs from inventory)</span>
+<code class="sample-ext">.exe</code>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>2ea2b4d8b7ea81e42f84c8cfac5ee6679678aa489f67cbd244962706d8ce468d</code></dd>
+            <dt>MD5</dt><dd><code>a2e50b258b5ed7a2cf1980f5a2b73dab</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Activity session component (present, not seen executing)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">13,161,784 bytes (12.55 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>b988322f2573bdc0bfa551896cd1579e5c57760538103781cddd0b53204a34b2</code></dd>
+            <dt>MD5</dt><dd><code>8b2c9c7fec470f3b33ffd4b52d24e928</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Screen capture component (present, not seen executing)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">5,020,472 bytes (4.79 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>42336b7f67d7f188358fd433f519e69147dfb73ee1e2c332b30e1b8a496f6ab6</code></dd>
+            <dt>MD5</dt><dd><code>a8aed2d2af136877eadbdc2c101b8217</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Endpoint MFA service (started, wrote a log, exited)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">10,961,208 bytes (10.45 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>5d34c13f7f7ca5e96ee5da599f3dc56c9ee1bf1edcc5065594ced62cf0653c77</code></dd>
+            <dt>MD5</dt><dd><code>e2ffda72b75f26810589c15289ebed09</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Endpoint MFA shell (present, not seen executing)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">4,803,384 bytes (4.58 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>733bef898d2d2505b01b27c65d4ea56f84a84d4414c07761d5b51173eee3cbd4</code></dd>
+            <dt>MD5</dt><dd><code>5d4df40d8a366882ddae87f3ec2cb7da</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Session host (present, not seen executing)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">6,770,488 bytes (6.46 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>ae036ed886948435aff82ca7bfabe607c204aab4f57f582ecf6220f541f83751</code></dd>
+            <dt>MD5</dt><dd><code>649ed1b9aa06226c23b927195831e296</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Session UI (present, not seen executing)</span>
+<code class="sample-ext">.exe</code><span class="sample-size">6,100,280 bytes (5.82 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>becaa4b6da485ac472227152f5cf5dfcfeef2cf3ddc8d596eb2fda54bfcac9d3</code></dd>
+            <dt>MD5</dt><dd><code>18dad1d5046c9f02351fad653b4724db</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>GestorMSP is a Brazilian remote monitoring and management platform. On the examined
+endpoint, its management agent and Connect host were running as
+<code>NT AUTHORITY\SYSTEM</code>, started by the service control manager, holding nine
+established outbound TCP sessions to a single address on port 443. A third component,
+the endpoint MFA service, started, wrote a short log and exited.</p>
+<p><strong>Nothing observed distinguishes this from an authorized deployment.</strong> That is not a
+hedge — it is the finding. The capture establishes that a legitimate management
+product is installed and talking to its platform with full privilege. Whether it
+belongs there is decided by records that were not captured.</p>
+<blockquote>
+<p>This entry is filed under abused RMM software because that is the question it
+raises, not because abuse was established. The <code>suspected</code> badge refers to the
+abuse, not the product: GestorMSP is identified with certainty.</p>
+</blockquote>
+<h2 id="what-was-and-was-not-captured">What Was and Was Not Captured</h2>
+<p>The capture is a snapshot of running state. It does not include the installer
+launch, the service registration, or any record of who initiated either — which is
+where authorization would be established or ruled out. It equally does not include
+evidence of enrollment succeeding, an interactive session, or any operator action.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Established</th>
+<th>Not established</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two services running as SYSTEM under the service control manager</td>
+<td>That the installation was unauthorized</td>
+</tr>
+<tr>
+<td>Nine outbound sessions on TCP 443 to one address</td>
+<td>The hostname, protocol, contents or duration behind those sessions</td>
+</tr>
+<tr>
+<td>A third service started, wrote a 645-byte log and exited</td>
+<td>Why it exited — no exit code was supplied</td>
+</tr>
+<tr>
+<td>Nine product binaries present on disk</td>
+<td>Execution of five of them</td>
+</tr>
+<tr>
+<td>The Connect host on disk differs from the inventory record</td>
+<td>Whether an update or a replacement explains it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both conclusions — "this is a real GestorMSP install" and "this might be entirely
+legitimate" — are supported. Neither weakens the other.</p>
+<h2 id="service-execution">Service Execution</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Management agent</th>
+<th>Connect host</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent</td>
+<td><code>services.exe</code></td>
+<td><code>services.exe</code></td>
+</tr>
+<tr>
+<td>Account</td>
+<td><code>NT AUTHORITY\SYSTEM</code></td>
+<td><code>NT AUTHORITY\SYSTEM</code></td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Running</td>
+<td>Running</td>
+</tr>
+<tr>
+<td>Sockets</td>
+<td>8 established, 2 listening</td>
+<td>1 established</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-text">C:\Program Files\GestorMSP\Agent\gestormsp-agent.exe --config C:\ProgramData\GestorMSP\Agent\agent.yaml
+C:\Program Files\GestorMSP\Agent\gestormsp-connect-host.exe --service
+</code></pre>
+<p>The Connect host started roughly <strong>80 seconds after</strong> the agent. Process identifiers
+and absolute capture timestamps are not published — both are per-capture values with
+no meaning outside the original investigation. The interval is the durable
+observation.</p>
+<p>The parent process confirms the services <em>ran</em>. It does not confirm they are
+registered to start at boot. Check service names, start modes, recovery settings and
+installation events before concluding persistence.</p>
+<h3 id="the-configuration-file-is-the-highest-value-artifact-not-yet-read">The configuration file is the highest-value artifact not yet read</h3>
+<p><code>agent.yaml</code> is named directly on the agent command line and its contents were not
+supplied. It should carry the management hostname, the company and device
+identifiers, and the registration state — which is most of what this case is missing.
+Redact secrets before sharing it.</p>
+<p>Likewise, <code>C:\ProgramData\GestorMSP\Logs\endpoint-mfa-service.log</code> is 645 bytes and
+explains why that service exited. The vendor offers optional Windows logon protection
+under the SecureLogon feature; <strong>file presence alone cannot establish that the policy
+was active or that credentials were collected.</strong></p>
+<h2 id="network">Network</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peer</td>
+<td><code>172[.]67[.]170[.]165</code> on TCP 443</td>
+</tr>
+<tr>
+<td>Loopback listeners</td>
+<td><code>127[.]0[.]0[.]1</code> on 6060 and 8082</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The peer address is Cloudflare proxy infrastructure</strong> — it sits in
+<code>172[.]64[.]0[.]0/13</code>, and Cloudflare shares these addresses across its entire
+customer base. Use it to correlate process, time, DNS and TLS server-name records.
+<strong>Never block it or attribute on it alone</strong>; doing so affects an arbitrary set of
+unrelated sites. The two services could be reaching different hostnames behind the
+same address.</p>
+<p>Ephemeral source ports are not published. The two loopback listeners are, because
+fixed local ports are product behaviour and are reusable for identifying a GestorMSP
+install; the export did not identify their protocols.</p>
+<h2 id="deployment-identifiers">Deployment Identifiers</h2>
+<p>The installer filename follows a vendor-generated pattern, and the vendor instructs
+administrators to preserve it, because it associates the device with a specific
+account:</p>
+<pre><code class="language-text">GestorMSP-Agent-&lt;company-label&gt;__dep_&lt;deployment-value&gt;.msi
+</code></pre>
+<p>In this sample <code>&lt;deployment-value&gt;</code> was a 43-character high-entropy string.</p>
+<p><strong>Both the company label and the deployment value are withheld.</strong> The reasoning
+differs for each, and the second case refines the library's rule:</p>
+<p>The <strong>deployment value</strong> is treated as a credential. The vendor documentation
+reviewed does not define its exact role, but a high-entropy value that automatically
+associates a device with an account functions as a bearer value — anyone holding this
+installer enrolls a device into that account. Where the role of such a value is
+unknown, this library treats it as a credential rather than an identifier, because
+the cost of being wrong runs one way.</p>
+<p>The <strong>company label</strong> is an identifier, and the library's stated rule is to publish
+identifiers. It is withheld anyway, for two reasons that the rule did not anticipate:</p>
+<ol>
+<li><strong>It adds nothing a third party can use.</strong> The library publishes identifiers
+   because they are usually the only thing separating an abusive deployment from an
+   authorized one. Here they are not — the filename <em>pattern</em> does that work, and it
+   is published below in full.</li>
+<li><strong>It is a human-readable organisation name, in a case where abuse is unresolved.</strong>
+   An opaque tenant identifier names an account; a company name names a company. If
+   this deployment turns out to be authorized, or to be an abused legitimate MSP
+   client, publishing the label attaches an RMM-abuse entry to an organisation that
+   did nothing wrong.</li>
+</ol>
+<p>What <em>is</em> published is the part that works as a hunting pivot anywhere:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pivot</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GestorMSP-Agent-</code> … <code>__dep_</code></td>
+<td>The naming pattern. Search attachment names, download records and installer command lines.</td>
+</tr>
+<tr>
+<td><code>__dep_</code> + 43-character value</td>
+<td>Shape of the deployment suffix, for pattern matching without the literal.</td>
+</tr>
+<tr>
+<td>Installer SHA-256 <em>(in frontmatter)</em></td>
+<td>Opaque and company-specific, so it correlates this deployment without naming anyone.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Investigators holding the original filename should <strong>verify the account with the
+endpoint owner or the authorized MSP before attributing anything</strong>, and use the
+company label to scope other installations internally.</p>
+<h2 id="the-connect-host-hash-discrepancy">The Connect Host Hash Discrepancy</h2>
+<p>Two records exist for <code>gestormsp-connect-host.exe</code>, differing in <strong>both MD5 and
+SHA-256</strong>. One came from the file inventory, the other from the on-disk file backing
+the running process.</p>
+<p>This is the most interesting unresolved artifact here, and it has two readings:</p>
+<ul>
+<li>A <strong>vendor update</strong> landed between the inventory and the process capture. Ordinary,
+  and the likelier explanation for RMM agents, which self-update.</li>
+<li>The on-disk binary was <strong>replaced</strong>.</li>
+</ul>
+<p>Preserve both copies and compare signatures, publisher, version resources, file
+timestamps and updater logs. A documented update in the vendor's release history
+settles it quickly; its absence makes this the thread to pull.</p>
+<p>Note that both values are <strong>reported file hashes, not hashes of process memory</strong> — so
+they say nothing about whether the running image matches either copy.</p>
+<h2 id="the-scanner-verdict-is-misleading">The Scanner Verdict Is Misleading</h2>
+<p>A local scan rated both processes <strong>75 / Critical</strong> against a rule named
+<code>Mal_GestorMSP_RMM</code>. The threat-intelligence lookup returned <strong>no family
+attribution</strong>.</p>
+<p>The matched strings were, in full: <code>GestorMSP Agent</code>, <code>GestorMSPAgent</code>,
+<code>gestormspagent</code>, <code>gestormsp-agent</code>, <code>GestorMSP-Agent</code>.</p>
+<p>Those are <strong>five case and spacing variants of the product name.</strong> They identify the
+software. They say nothing whatsoever about malicious use, and they will match every
+legitimate GestorMSP installation on earth.</p>
+<p>Two problems follow, and they compound:</p>
+<ul>
+<li><strong>The <code>Mal_</code> prefix asserts malware.</strong> By this library's convention a rule that
+  identifies a legitimate product takes an <code>RMM_</code> prefix and <code>informational</code>
+  severity, as <code>RMM_Breeze_Agent</code> does. A <code>Mal_</code> name on a product-identification rule
+  will be read as a family attribution by anyone downstream of the alert.</li>
+<li><strong>Enumerating case variants inflates the match count.</strong> Five strings that one
+  <code>nocase</code> string covers produce a "5 matched strings" figure, and where a score is
+  derived from match volume, that number does real damage — it is what turns product
+  identification into "Critical."</li>
+</ul>
+<p>A corrected rule is published with this entry as
+<a href="/rules/rmm_gestormsp_agent/"><code>RMM_GestorMSP_Agent</code></a>: <code>informational</code> severity,
+consolidated product name, and a condition requiring component or path corroboration
+rather than the name alone. It was compile-tested and confirmed not to fire on the
+product name by itself.</p>
+<blockquote>
+<p>This replaces nothing in production — it is a convention-correct version of the
+same identification, published so the entry and the rule library agree with each
+other.</p>
+</blockquote>
+<h2 id="indicator-handling">Indicator Handling</h2>
+<p><strong>Every hash in this entry is an unmodified vendor binary.</strong> They are correlation
+keys for locating GestorMSP deployments and determining which build is present. They
+are <strong>not block indicators</strong>. Blocking them breaks the product for every organisation
+legitimately running it, which — for a management agent holding SYSTEM on fleets of
+endpoints — is a significantly worse outcome than the one being investigated.</p>
+<p>The same applies to the YARA rule, the install paths, the component filenames and the
+loopback ports. None of them indicate abuse. In an abused-RMM case the question is
+never <em>is this binary malicious</em>; it is <strong>did this enrollment belong here</strong>, answered
+against the organisation's own deployment records and tenant inventory.</p>
+<h2 id="components-not-seen-executing">Components Not Seen Executing</h2>
+<p>Five binaries were present on disk with no execution recorded. Their names suggest
+activity monitoring, screen capture, an authentication UI, and session handling.</p>
+<p>Their <em>capability</em> is worth knowing — a management platform that can capture the
+screen and host interactive sessions is exactly what makes unauthorized RMM
+dangerous. But <strong>presence on disk establishes capability, not use.</strong> These ship with
+the product. Finding them proves an install, not an action.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Services: Service Execution</td>
+<td>T1569.002</td>
+<td>Supported — use for triage</td>
+</tr>
+<tr>
+<td>Create or Modify System Process: Windows Service</td>
+<td>T1543.003</td>
+<td><strong>Reserve</strong> until service creation or modification is verified</td>
+</tr>
+<tr>
+<td>Remote Access Tools: Remote Desktop Software</td>
+<td>T1219.002</td>
+<td><strong>Reserve</strong> until remote desktop use is evidenced</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mapping the latter two from installation alone would assert activity the capture does
+not show.</p>
+<h2 id="evidence-to-collect-next">Evidence to Collect Next</h2>
+<ol>
+<li><strong>Read <code>agent.yaml</code>.</strong> The management hostname, company and device identifiers and
+   registration state are the fastest route to resolving authorization.</li>
+<li><strong>Read the MFA service log.</strong> 645 bytes, and it explains the exit.</li>
+<li><strong>Compare the two Connect host copies.</strong> Signatures, publisher, version, file
+   timestamps, updater logs. Check the vendor release history for an update that
+   accounts for the difference.</li>
+<li><strong>Correlate DNS and TLS server names</strong> with the service start times to identify
+   what the sessions actually reached, and look for a registration acknowledgment.</li>
+<li><strong>Verify the account with the endpoint owner.</strong> If the deployment was
+   unauthorized, isolate the endpoint, preserve the configuration, logs and service
+   records, review session history for remote actions, and scope other installations
+   using the company label and deployment identifier.</li>
+</ol>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: GestorMSP is installed; its agent and Connect host are running as SYSTEM
+under the service control manager; nine outbound TLS-port sessions to one Cloudflare
+proxy address; a third service started, logged and exited; nine product binaries on
+disk; the Connect host on disk differs from the inventory record.</p>
+<p>Not established: that the deployment was unauthorized, that enrollment succeeded,
+that any interactive session or operator action occurred, what the network sessions
+carried, why the MFA service exited, whether any component persists across boot, and
+whether an update or a replacement explains the hash difference.</p>
+<p>The useful observation is that a correctly functioning RMM agent and an abused one
+produce <strong>the same telemetry</strong>. The product is designed to run with full privilege,
+reach out to its platform, and offer remote control — so no amount of looking at the
+endpoint resolves this. The answer lives in deployment records, and an investigation
+that keeps examining the binaries instead of the authorization will stay stuck.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>GestorMSP — <a href="https://gestormsp.com.br/como-instalar-o-primeiro-agente-no-gestormsp/">Como instalar o primeiro agente</a></li>
+<li>GestorMSP — <a href="https://gestormsp.com.br/docs/primeiros-passos/">Primeiros passos</a></li>
+<li>GestorMSP — <a href="https://gestormsp.com.br/docs/acesso-remoto-e-sessoes/">Acesso remoto e sessões</a></li>
+<li>GestorMSP — <a href="https://gestormsp.com.br/securelogon/">SecureLogon</a></li>
+<li>Cloudflare — <a href="https://www.cloudflare.com/ips-v4/">IPv4 ranges</a> and <a href="https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/">IP address concepts</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1569/002/">MITRE ATT&amp;CK — System Services: Service Execution (T1569.002)</a></li>
+</ul>
+      </div>
+
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        <a class="row" href="/rules/rmm_gestormsp_agent/">
+          <h3 class="mono" style="font-size:0.95rem">RMM_GestorMSP_Agent</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Product identification for the GestorMSP management agent and its components. This is NOT a malware signature — it matches every legitimate GestorMSP deployment by design, and a hit means nothing without deployment-authorization context. Derived from strings observed in a live scan, consolidated so that case variants of the product name count once rather than inflating a match total.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

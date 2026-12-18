@@ -110,6 +110,13 @@
         <p class="muted small" style="margin:0.5rem 0 0">Detects the observed Breeze RMM campaign infrastructure. Requires the campaign domain plus a Breeze component string, so it does not fire on legitimate Breeze deployments. Intended for process memory, configuration files and extracted artifacts — the enrollment domain may be absent from the original MSI.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-12-15</p>
       </a>
+      <a class="row" href="/rules/rmm_gestormsp_agent/">
+        <div class="row-top">
+          <h2 class="mono" style="margin:0;font-size:1rem">RMM_GestorMSP_Agent</h2>
+<span class="tag">GestorMSP</span>        </div>
+        <p class="muted small" style="margin:0.5rem 0 0">Product identification for the GestorMSP management agent and its components. This is NOT a malware signature — it matches every legitimate GestorMSP deployment by design, and a hit means nothing without deployment-authorization context. Derived from strings observed in a live scan, consolidated so that case variants of the product name count once rather than inflating a match total.</p>
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-12-18</p>
+      </a>
     </div>
   </div>
 </section>

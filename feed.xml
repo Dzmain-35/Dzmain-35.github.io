@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>GestorMSP RMM Abuse</title>
+    <link href="https://dmain.co/families/gestormsp-rmm-abuse/"/>
+    <id>https://dmain.co/families/gestormsp-rmm-abuse/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Brazilian MSP management platform found running as SYSTEM with nine established sessions to its backend. The product identification is certain; whether the deployment was authorized is unresolved, and nothing in the capture distinguishes this from a legitimate installation.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
   <entry>
     <title>DragonReturn</title>
     <link href="https://dmain.co/families/dragonreturn/"/>

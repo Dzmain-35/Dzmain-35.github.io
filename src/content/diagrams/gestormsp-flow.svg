@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 806" class="flow" role="img"
+     aria-label="GestorMSP capture boundary: installer launch and service registration were not captured, three services were observed running, and enrollment, session and operator activity were not observed">
+  <title>GestorMSP observed activity and the limits of the capture</title>
+
+  <defs>
+    <marker id="gm-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .gm-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .gm-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .gm-box-out{ fill: #09090d; stroke: #2a2a3a; stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .gm-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .gm-dim    { fill: #5a5e74; font-size: 13px; font-weight: 600; }
+    .gm-sub    { fill: #8b8fa8; font-size: 11px; }
+    .gm-sub2   { fill: #5a5e74; font-size: 11px; }
+    .gm-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .gm-out    { fill: #5a5e74; font-size: 10px; letter-spacing: 0.18em; }
+    .gm-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#gm-arrow); }
+    .gm-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .gm-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="gm-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="gm-sub" x="90" y="23">in the capture</text>
+  <rect class="gm-box-out" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="gm-sub" x="330" y="23">outside the capture</text>
+
+  <!-- before -->
+  <text class="gm-out" x="10" y="58">BEFORE THE CAPTURE WINDOW</text>
+  <rect class="gm-box-out" x="10" y="66" width="600" height="68" rx="3"/>
+  <text class="gm-dim" x="26" y="90">Installer launch &#183; service registration</text>
+  <text class="gm-sub2" x="26" y="108">how the MSI arrived, who ran it, how the services were created</text>
+  <text class="gm-sub2" x="26" y="124">none of this was recorded &#8212; the authorization question lives here</text>
+  <path class="gm-line" d="M 310 134 L 310 160" stroke-dasharray="4 5"/>
+
+  <!-- observed -->
+  <text class="gm-stage" x="10" y="154">OBSERVED</text>
+  <rect class="gm-box" x="10" y="162" width="600" height="56" rx="3"/>
+  <text class="gm-lbl" x="26" y="186">services.exe</text>
+  <text class="gm-sub" x="26" y="204">both agent services started from the service control manager</text>
+
+  <path class="gm-plain" d="M 310 218 L 310 232"/>
+  <path class="gm-plain" d="M 157 232 L 462 232"/>
+  <path class="gm-line" d="M 157 232 L 157 246"/>
+  <path class="gm-line" d="M 462 232 L 462 246"/>
+
+  <rect class="gm-box" x="10" y="248" width="295" height="96" rx="3"/>
+  <text class="gm-lbl" x="24" y="272" style="font-size:12px">Management agent</text>
+  <text class="gm-sub" x="24" y="290">SYSTEM &#183; running &#183; --config agent.yaml</text>
+  <text class="gm-sub" x="24" y="306">8 established sessions, TCP 443</text>
+  <text class="gm-sub" x="24" y="322">2 loopback listeners: 6060, 8082</text>
+  <text class="gm-tag" x="24" y="338">CONFIG CONTENTS NOT SUPPLIED</text>
+
+  <rect class="gm-box" x="315" y="248" width="295" height="96" rx="3"/>
+  <text class="gm-lbl" x="329" y="272" style="font-size:12px">Connect host</text>
+  <text class="gm-sub" x="329" y="290">SYSTEM &#183; running &#183; --service</text>
+  <text class="gm-sub" x="329" y="306">started ~80 s after the agent</text>
+  <text class="gm-sub" x="329" y="322">1 established session, TCP 443</text>
+  <text class="gm-tag" x="329" y="338">ON-DISK HASH &#8800; INVENTORY HASH</text>
+
+  <path class="gm-plain" d="M 157 344 L 157 358"/>
+  <path class="gm-plain" d="M 462 344 L 462 358"/>
+  <path class="gm-plain" d="M 157 358 L 462 358"/>
+  <path class="gm-line" d="M 310 358 L 310 384"/>
+
+  <rect class="gm-box-hi" x="10" y="386" width="600" height="62" rx="3"/>
+  <text class="gm-lbl" x="26" y="410">Nine outbound sessions to one Cloudflare proxy address</text>
+  <text class="gm-tag" x="26" y="432">SHARED ADDRESS &#183; NEVER BLOCK OR ATTRIBUTE ON ITS OWN</text>
+
+  <!-- third service: a sibling of the two above, not downstream of the network box -->
+  <text class="gm-stage" x="10" y="470">SEPARATELY OBSERVED</text>
+  <rect class="gm-box" x="10" y="478" width="600" height="62" rx="3"/>
+  <text class="gm-lbl" x="26" y="502">Endpoint MFA service &#8212; started, wrote a 645-byte log, exited</text>
+  <text class="gm-sub" x="26" y="522">no exit code, service account or start time supplied</text>
+
+  <!-- after -->
+  <path class="gm-line" d="M 310 540 L 310 570" stroke-dasharray="4 5"/>
+  <text class="gm-out" x="10" y="564">NOT OBSERVED</text>
+  <rect class="gm-box-out" x="10" y="572" width="600" height="96" rx="3"/>
+  <text class="gm-dim" x="26" y="596">Enrollment outcome &#183; interactive session &#183; operator activity</text>
+  <text class="gm-sub2" x="26" y="616">no registration acknowledgment, no remote desktop use, no file transfer</text>
+  <text class="gm-sub2" x="26" y="632">no hostname, protocol, payload or session duration behind the TCP sessions</text>
+  <text class="gm-sub2" x="26" y="654">five further components present on disk, none seen executing</text>
+
+  <text class="gm-sub" x="10" y="704">What the capture shows is a management agent running with SYSTEM privilege and</text>
+  <text class="gm-sub" x="10" y="724">talking to its platform. That is also what an authorized deployment looks like.</text>
+  <text class="gm-sub" x="10" y="752">Whether this is abuse is decided in the two dashed boxes, and neither was captured.</text>
+</svg>
