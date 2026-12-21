@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>GoCaracal</title>
+    <link href="https://dmain.co/families/gocaracal/"/>
+    <id>https://dmain.co/families/gocaracal/</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Two document-themed Windows Control Panel applets, collected a month apart, carrying byte-identical endpoint configurations. The campaign link is strong; the family name and the operator attribution rest on a single source, and the endpoint never answered.</summary>
+    <category term="Backdoor"/>
+  </entry>
   <entry>
     <title>GestorMSP RMM Abuse</title>
     <link href="https://dmain.co/families/gestormsp-rmm-abuse/"/>

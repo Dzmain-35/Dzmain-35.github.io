@@ -82,6 +82,13 @@
         <p class="muted small" style="margin:0.5rem 0 0">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.</p>
         <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-10-22</p>
       </a>
+      <a class="row" href="/rules/mal_gocaracal_config/">
+        <div class="row-top">
+          <h2 class="mono" style="margin:0;font-size:1rem">Mal_GoCaracal_Config</h2>
+<span class="tag">GoCaracal</span>        </div>
+        <p class="muted small" style="margin:0.5rem 0 0">Matches the GoCaracal endpoint configuration in either of the two forms observed in process memory — the assembled Base64 value and its decoded plaintext — or the three separated Base64 fragments recovered from the earlier build. Header-independent, so it runs against memory and string exports as well as files. The configuration is campaign-specific: a hit identifies this endpoint, not the family in general, and will go stale when the operator changes infrastructure.</p>
+        <p class="muted small mono" style="margin:0.6rem 0 0;opacity:0.7">2026-12-21</p>
+      </a>
       <a class="row" href="/rules/mal_lx_rat/">
         <div class="row-top">
           <h2 class="mono" style="margin:0;font-size:1rem">Mal_LX_RAT</h2>

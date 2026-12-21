@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 830" class="flow" role="img"
+     aria-label="GoCaracal flow: unverified short-link delivery, CAB to CPL, the Windows control panel launch chain, configuration recovered from memory, and eight connection attempts that never completed a handshake">
+  <title>GoCaracal execution chain and where the evidence stops</title>
+
+  <defs>
+    <marker id="gc-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .gc-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .gc-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .gc-box-out{ fill: #09090d; stroke: #2a2a3a; stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .gc-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .gc-dim    { fill: #5a5e74; font-size: 13px; font-weight: 600; }
+    .gc-sub    { fill: #8b8fa8; font-size: 11px; }
+    .gc-sub2   { fill: #5a5e74; font-size: 11px; }
+    .gc-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .gc-out    { fill: #5a5e74; font-size: 10px; letter-spacing: 0.18em; }
+    .gc-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#gc-arrow); }
+    .gc-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="gc-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="gc-sub" x="90" y="23">observed</text>
+  <rect class="gc-box-out" x="220" y="8" width="70" height="22" rx="3"/>
+  <text class="gc-sub" x="300" y="23">reported or not observed</text>
+
+  <!-- delivery -->
+  <text class="gc-out" x="10" y="58">DELIVERY &#8212; ANALYST-REPORTED</text>
+  <rect class="gc-box-out" x="10" y="66" width="600" height="62" rx="3"/>
+  <text class="gc-dim" x="26" y="90">Short link on a shared URL shortener</text>
+  <text class="gc-sub2" x="26" y="108">redirect destination unknown &#183; no redirect log &#183; shortener is not an indicator</text>
+  <path class="gc-line" d="M 310 128 L 310 154" stroke-dasharray="4 5"/>
+
+  <!-- execution -->
+  <text class="gc-stage" x="10" y="148">EXECUTION</text>
+  <rect class="gc-box" x="10" y="156" width="600" height="56" rx="3"/>
+  <text class="gc-lbl" x="26" y="180">Document-themed cabinet archive &#8594; Control Panel applet</text>
+  <text class="gc-sub" x="26" y="198">~12 MB archive expanding to a ~36 MB applet</text>
+  <path class="gc-line" d="M 310 212 L 310 238"/>
+
+  <rect class="gc-box" x="10" y="240" width="600" height="62" rx="3"/>
+  <text class="gc-lbl" x="26" y="264">explorer.exe &#8594; control.exe &#8594; rundll32.exe</text>
+  <text class="gc-sub" x="26" y="284">Shell32.dll,Control_RunDLL &#183; the ordinary OS path for opening a .cpl</text>
+  <path class="gc-line" d="M 310 302 L 310 328"/>
+
+  <!-- memory -->
+  <text class="gc-stage" x="10" y="322">PROCESS MEMORY</text>
+  <rect class="gc-box-hi" x="10" y="330" width="600" height="88" rx="3"/>
+  <text class="gc-lbl" x="26" y="354">Endpoint configuration, Base64 and decoded</text>
+  <text class="gc-sub" x="26" y="374">earlier build held it as three separated fragments</text>
+  <text class="gc-sub" x="26" y="390">later build held the assembled value</text>
+  <text class="gc-tag" x="26" y="410">ASSEMBLES LATE &#183; A ONE-TIME SCAN MISSES IT</text>
+  <path class="gc-line" d="M 310 418 L 310 444"/>
+
+  <!-- network -->
+  <text class="gc-stage" x="10" y="438">NETWORK</text>
+  <rect class="gc-box-hi" x="10" y="446" width="600" height="94" rx="3"/>
+  <text class="gc-lbl" x="26" y="470">Eight connection attempts to one endpoint on TCP 5050</text>
+  <text class="gc-sub" x="26" y="490">first attempt ~170 s after launch</text>
+  <text class="gc-sub" x="26" y="506">gaps, in seconds: 36 &#183; 24 &#183; 28 &#183; 46 &#183; 70 &#183; 74 &#183; 74</text>
+  <text class="gc-tag" x="26" y="528">EVERY ATTEMPT STAYED IN SYN_SENT</text>
+
+  <path class="gc-line" d="M 310 540 L 310 570" stroke-dasharray="4 5"/>
+
+  <!-- not observed -->
+  <text class="gc-out" x="10" y="564">NEVER REACHED</text>
+  <rect class="gc-box-out" x="10" y="572" width="600" height="86" rx="3"/>
+  <text class="gc-dim" x="26" y="596">Completed handshake &#183; tasking &#183; data transfer</text>
+  <text class="gc-sub2" x="26" y="616">no ESTABLISHED state, no send, one zero-length receive</text>
+  <text class="gc-sub2" x="26" y="632">no registry writes, file writes, child processes or persistence in the capture</text>
+  <text class="gc-sub2" x="26" y="650">everything the implant does after connecting is therefore unobserved</text>
+
+  <text class="gc-sub" x="10" y="694">The configuration match is solid and the launch chain is solid. The endpoint never</text>
+  <text class="gc-sub" x="10" y="714">answered, so capability beyond &quot;tries to call home&quot; rests on no evidence here.</text>
+  <text class="gc-sub" x="10" y="742">A configuration recovered from memory shows what the sample intended to contact.</text>
+  <text class="gc-sub" x="10" y="762">It does not show that anything was received, sent, or carried out.</text>
+</svg>

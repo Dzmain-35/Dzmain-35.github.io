@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mal_GoCaracal_Config — YARA — Dylan Main</title>
+<meta name="description" content="Matches the GoCaracal endpoint configuration in either of the two forms observed in process memory — the assembled Base64 value and its decoded plaintext — or the three separated Base64 fragments recovered from the earlier build. Header-independent, so it runs against memory and string exports as well as files. The configuration is campaign-specific: a hit identifies this endpoint, not the family in general, and will go stale when the operator changes infrastructure.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/rules/mal_gocaracal_config/">
+<meta property="og:title" content="Mal_GoCaracal_Config — YARA — Dylan Main">
+<meta property="og:description" content="Matches the GoCaracal endpoint configuration in either of the two forms observed in process memory — the assembled Base64 value and its decoded plaintext — or the three separated Base64 fragments recovered from the earlier build. Header-independent, so it runs against memory and string exports as well as files. The configuration is campaign-specific: a hit identifies this endpoint, not the family in general, and will go stale when the operator changes infrastructure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/rules/mal_gocaracal_config/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/rules/">&larr; All rules</a>
+    <div class="read">
+      <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">Mal_GoCaracal_Config</h1>
+      <p class="muted">Matches the GoCaracal endpoint configuration in either of the two forms observed in process memory — the assembled Base64 value and its decoded plaintext — or the three separated Base64 fragments recovered from the earlier build. Header-independent, so it runs against memory and string exports as well as files. The configuration is campaign-specific: a hit identifies this endpoint, not the family in general, and will go stale when the operator changes infrastructure.</p>
+
+      <dl class="meta-grid">
+<div><dt>Family</dt><dd>GoCaracal</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-12-21</dd></div><div><dt>Reference</dt><dd>/families/gocaracal/</dd></div>      </dl>
+
+      <div class="prose">
+        <pre><code>/*
+    name: Mal_GoCaracal_Config
+    family: GoCaracal
+    author: Dylan Main
+    date: 2026-12-21
+    description: Matches the GoCaracal endpoint configuration in either of the two forms observed in process memory — the assembled Base64 value and its decoded plaintext — or the three separated Base64 fragments recovered from the earlier build. Header-independent, so it runs against memory and string exports as well as files. The configuration is campaign-specific: a hit identifies this endpoint, not the family in general, and will go stale when the operator changes infrastructure.
+    reference: /families/gocaracal/
+*/
+
+rule Mal_GoCaracal_Config
+{
+    meta:
+        description = &#34;GoCaracal endpoint configuration, assembled or fragmented&#34;
+        author      = &#34;Dylan Main&#34;
+        date        = &#34;2026-12-21&#34;
+        family      = &#34;GoCaracal&#34;
+        severity    = &#34;high&#34;
+        note        = &#34;Campaign-specific. Matches one endpoint configuration; expect it to expire when infrastructure rotates. A hit proves the configuration is resident, not that a C2 session succeeded.&#34;
+        reference   = &#34;https://dmain.co/families/gocaracal/&#34;
+
+    strings:
+        // Assembled configuration, as recovered from the December build.
+        $cfg_b64   = &#34;dGNwfDg1LjE5Mi4zMC4yMjd8NTA1MA==&#34; ascii wide
+        $cfg_plain = &#34;tcp|85.192.30.227|5050&#34; ascii wide
+
+        // The same value split across three records in the November build.
+        // Required together — the third fragment alone is four characters of
+        // Base64 and far too common to carry a match.
+        $f1 = &#34;dGNwfDg1LjE5&#34; ascii wide
+        $f2 = &#34;Mi4zMC4yMjd8&#34; ascii wide
+        $f3 = &#34;NTA1MA==&#34; ascii wide
+
+    condition:
+        any of ($cfg*) or all of ($f*)
+}</code></pre>
+      </div>
+
+      <div class="notice">
+        Validate against your own malicious and benign corpus before deploying. Published
+        rules are readable by the operators they target and may be evaded accordingly.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
