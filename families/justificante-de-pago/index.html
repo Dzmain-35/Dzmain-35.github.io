@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justificante de Pago Campaign — Dylan Main</title>
+<meta name="description" content="Spanish payment-receipt lure delivering an HTA that drives PowerShell into compiling C# on the host. Probable Agent Tesla, identified by a scan whose matched strings were not supplied. The chain is well evidenced; what the compiled payload did is not.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/justificante-de-pago/">
+<meta property="og:title" content="Justificante de Pago Campaign — Dylan Main">
+<meta property="og:description" content="Spanish payment-receipt lure delivering an HTA that drives PowerShell into compiling C# on the host. Probable Agent Tesla, identified by a scan whose matched strings were not supplied. The chain is well evidenced; what the compiled payload did is not.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/justificante-de-pago/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Justificante de Pago Campaign</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Agent Tesla, justificantePago, Spanish payment receipt lure</dd></div>
+        <div><dt>Category</dt><dd>Information Stealer</dd></div>
+        <div><dt>Platform</dt><dd>Windows / HTA + PowerShell + runtime C#</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-22</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 880" class="flow" role="img"
+     aria-label="Justificante de Pago chain: RAR to HTA, mshta launching PowerShell, runtime C# compilation with the compiled DLLs deleted, a logon-script persistence branch, and an unconfirmed injection hypothesis">
+  <title>Justificante de Pago campaign execution chain</title>
+
+  <defs>
+    <marker id="jp-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+    <marker id="jp-arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .jp-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .jp-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .jp-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .jp-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .jp-sub    { fill: #8b8fa8; font-size: 11px; }
+    .jp-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .jp-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .jp-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#jp-arrow); }
+    .jp-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .jp-dash   { stroke: #fbbf24; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#jp-arrow-s); }
+    .jp-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="jp-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="jp-sub" x="90" y="23">observed</text>
+  <rect class="jp-box-sus" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="jp-sub" x="330" y="23">hypothesis, not established</text>
+
+  <!-- delivery -->
+  <text class="jp-stage" x="10" y="58">DELIVERY</text>
+  <rect class="jp-box" x="10" y="66" width="600" height="58" rx="3"/>
+  <text class="jp-lbl" x="26" y="90">RAR and HTA sharing one payment-receipt basename</text>
+  <text class="jp-sub" x="26" y="108">Spanish lure &#183; the capture begins at the HTA launch</text>
+  <path class="jp-line" d="M 310 124 L 310 150"/>
+
+  <!-- launch -->
+  <text class="jp-stage" x="10" y="144">LAUNCH</text>
+  <rect class="jp-box" x="10" y="152" width="600" height="56" rx="3"/>
+  <text class="jp-lbl" x="26" y="176">explorer.exe &#8594; mshta.exe</text>
+  <text class="jp-sub" x="26" y="194">32-bit HTA host, opening the file from the desktop</text>
+  <path class="jp-line" d="M 310 208 L 310 234"/>
+
+  <!-- powershell -->
+  <rect class="jp-box" x="10" y="236" width="600" height="76" rx="3"/>
+  <text class="jp-lbl" x="26" y="260">Three PowerShell processes</text>
+  <text class="jp-sub" x="26" y="278">window-control APIs &#183; script content read from an environment variable</text>
+  <text class="jp-sub" x="26" y="296">one accepting standard input</text>
+  <path class="jp-line" d="M 310 312 L 310 338"/>
+
+  <!-- compilation -->
+  <text class="jp-stage" x="10" y="332">RUNTIME COMPILATION</text>
+  <rect class="jp-box-hi" x="10" y="340" width="600" height="88" rx="3"/>
+  <text class="jp-lbl" x="26" y="364">Two csc.exe / cvtres.exe pairs build C# on the host</text>
+  <text class="jp-sub" x="26" y="384">source and DLLs written to the temp directory, then both DLLs deleted</text>
+  <text class="jp-tag" x="26" y="404">NO PAYLOAD BINARY EVER EXISTS TO SCAN OR HASH</text>
+  <text class="jp-tag" x="26" y="420">ABSENCE OF A DROPPED PAYLOAD IS EXPECTED HERE</text>
+
+  <!-- split -->
+  <path class="jp-plain" d="M 310 428 L 310 442"/>
+  <path class="jp-plain" d="M 157 442 L 462 442"/>
+  <path class="jp-line" d="M 157 442 L 157 456"/>
+  <path class="jp-dash" d="M 462 442 L 462 456"/>
+
+  <rect class="jp-box" x="10" y="458" width="295" height="120" rx="3"/>
+  <text class="jp-lbl" x="24" y="482" style="font-size:12px">Persistence</text>
+  <text class="jp-sub" x="24" y="500">HTA copied to Local AppData</text>
+  <text class="jp-sub" x="24" y="516">at the same byte size as the</text>
+  <text class="jp-sub" x="24" y="532">original &#183; logon-script key written</text>
+  <text class="jp-sus" x="24" y="552">VALUE DATA NOT CAPTURED</text>
+
+  <rect class="jp-box-sus" x="315" y="458" width="295" height="120" rx="3"/>
+  <text class="jp-lbl" x="329" y="482" style="font-size:12px">Injection?</text>
+  <text class="jp-sub" x="329" y="500">nslookup.exe stayed resident,</text>
+  <text class="jp-sub" x="329" y="516">which that tool does not do</text>
+  <text class="jp-sub" x="329" y="532">GetThreadContext seen in a</text>
+  <text class="jp-sub" x="329" y="548">commented code fragment only</text>
+  <text class="jp-sus" x="329" y="568">NEITHER ESTABLISHES HOLLOWING</text>
+
+  <!-- network -->
+  <rect class="jp-box-hi" x="10" y="596" width="600" height="62" rx="3"/>
+  <text class="jp-lbl" x="26" y="620">Single network destination: a public IP geolocation API</text>
+  <text class="jp-tag" x="26" y="642">HOSTING CHECK &#183; NOT A C2 &#183; DO NOT ALERT ON IT</text>
+
+  <!-- not observed -->
+  <text class="jp-stage" x="10" y="690">NOT ESTABLISHED</text>
+  <rect class="jp-box" x="10" y="698" width="600" height="80" rx="3" stroke-dasharray="4 5" stroke="#2a2a3a"/>
+  <text class="jp-sub" x="26" y="722">No password recovery, keylogging, command and control or data theft</text>
+  <text class="jp-sub" x="26" y="740">appears in the capture. The credential paths are strings in the export;</text>
+  <text class="jp-sub" x="26" y="758">no event shows a store being opened or a secret recovered.</text>
+
+  <text class="jp-sub" x="10" y="810">The chain is well evidenced. What the payload did once compiled is not, and the</text>
+  <text class="jp-sub" x="10" y="830">family identification rests on a scan whose matched strings were not supplied.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Delivery archive</span>
+<code class="sample-ext">.rar</code><span class="sample-size">455,744 bytes (445.06 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>2f78b7d2e6a6d810bc42e421e31ac50eef3a1c14f608c5071d00b581722ad33f</code></dd>
+            <dt>MD5</dt><dd><code>0e5bdfb92ccb5a8fb67505cde81cea82</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">HTA loader, extracted from the archive</span>
+<code class="sample-ext">.hta</code><span class="sample-size">491,057 bytes (479.55 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>f7d14f5e90cb8e2a183393d9ce52033bc2b1ef850fb234f98c03d8008e78ba45</code></dd>
+            <dt>MD5</dt><dd><code>a4c6b4f45e347e6ca17af63a8cd41503</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>This entry tracks a <strong>campaign</strong>, not a family. It is titled for the lure because
+that is what the evidence establishes: a Spanish payment-receipt (<code>justificante de
+pago</code>) theme delivering a RAR and an HTA that share one basename, an HTA that drives
+PowerShell, and PowerShell that compiles C# on the host.</p>
+<p><strong>Agent Tesla is the probable family.</strong> It is recorded here as an association rather
+than a title, for a reason set out below.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The sample is malicious</td>
+<td><strong>High confidence.</strong> Runtime compilation, logon-script persistence, anti-analysis checks.</td>
+</tr>
+<tr>
+<td>The chain ran as described</td>
+<td><strong>Observed.</strong></td>
+</tr>
+<tr>
+<td>The family is Agent Tesla</td>
+<td><strong>Probable, not verified.</strong> See the next section.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-the-family-is-not-confirmed">Why the Family Is Not Confirmed</h2>
+<p>The identification originates in an analyst-reported YARA hit. <strong>The matched strings,
+their offsets and the scan target were not supplied with the exports</strong> — and that
+last omission is the one that matters.</p>
+<p>A rule can match an Agent Tesla loader or it can match unpacked payload memory, and
+the two support very different conclusions:</p>
+<ul>
+<li>A hit on <strong>the HTA or loader</strong> means the delivery resembles Agent Tesla campaigns.
+  Loaders are shared, sold and reused across unrelated payloads.</li>
+<li>A hit on <strong>in-memory payload content</strong> after the C# stage would be strong, because
+  it would be matching the thing that actually does the stealing.</li>
+</ul>
+<p>Nothing in the supplied material distinguishes these. <strong>Recovering the rule, its
+matched strings and offsets, and what was scanned is the single highest-value next
+step</strong> — it is the difference between a probable family and a confirmed one.</p>
+<h3 id="the-credential-target-list-is-corroborating-not-conclusive">The credential target list is corroborating, not conclusive</h3>
+<p>The strongest supporting evidence is the <em>combination</em> of less common credential
+targets with the exact hosting query, rather than any individual indicator:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Targets in the strings export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chromium family</td>
+<td>Chrome, Brave, 360Chrome, CentBrowser, CocCoc, Elements, Epic Privacy Browser, Opera — default and alternate <code>Login Data</code> paths</td>
+</tr>
+<tr>
+<td>Mozilla family</td>
+<td>Firefox, Cyberfox, IceDragon, Flock, K-Meleon, Pale Moon, SeaMonkey, IceCat, Waterfox, BlackHawk</td>
+</tr>
+<tr>
+<td>Mail and Apple</td>
+<td>Mailbird, Postbox, Thunderbird, plus <code>plutil.exe</code> and a partial keychain path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Published Agent Tesla analysis documents overlapping targets including Mailbird,
+Postbox and BlackHawk, so the overlap is real. One caution belongs with it:
+<strong>credential-recovery code of this kind is heavily reused across commodity stealers</strong>,
+including forks and clones of Agent Tesla itself. An overlapping target list narrows
+the candidate set; it does not isolate one family.</p>
+<blockquote>
+<p><strong>The counts describe string entries only.</strong> Fifty-six lines referencing <code>Login
+Data</code> is fifty-six strings in an export. It is not a count of accounts, databases
+opened, or passwords recovered — no event in the capture shows a credential store
+being opened at all.</p>
+</blockquote>
+<h2 id="execution-chain">Execution Chain</h2>
+<pre><code class="language-text">RAR → HTA → mshta.exe → PowerShell → csc.exe → compiled DLL → deleted
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the capture shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>A RAR and an HTA sharing the basename <code>justificantePago_es_&lt;digits&gt;</code>. The capture begins at the HTA launch.</td>
+</tr>
+<tr>
+<td>Launch</td>
+<td><code>explorer.exe</code> → <code>mshta.exe</code>, 32-bit, opening the file from the desktop.</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Three processes: one using window-control APIs, one invoking script content held in an environment variable, one accepting standard input.</td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td>Two <code>csc.exe</code> / <code>cvtres.exe</code> pairs producing temporary C# source and DLLs. <strong>Both DLLs were deleted.</strong></td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>An HTA written to Local AppData and a logon-script registry key written.</td>
+</tr>
+<tr>
+<td>Injection</td>
+<td><code>nslookup.exe</code> remained resident. Not established — see below.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Process identifiers, temporary filenames and the analysis host name are not
+published: all are per-run values. The compiler's temporary names are randomly
+generated each execution, so the DLLs are referenced by size and role.</p>
+<p>The numeric suffix in the lure basename is likely a per-recipient reference number.
+Hunt on the <code>justificantePago_es_</code> prefix rather than the full string.</p>
+<h3 id="runtime-compilation-is-the-technique-worth-carrying-forward">Runtime compilation is the technique worth carrying forward</h3>
+<p>Two things follow from PowerShell invoking the C# compiler, and both change how this
+should be hunted:</p>
+<p><strong>There is never a payload binary to scan.</strong> The payload is compiled from source on
+the victim machine and the compiled DLLs are deleted after loading. File-hash
+blocklists and signature scanning of dropped executables have nothing to act on.
+<strong>The absence of a payload binary in this capture is the technique succeeding, not a
+collection gap</strong> — and an investigation that treats it as a gap will keep looking for
+a file that was never written in a durable form.</p>
+<p><strong>The behaviour itself is the signal.</strong> <code>csc.exe</code> and <code>cvtres.exe</code> spawning beneath a
+PowerShell session on a user desktop, with source and output in the temp directory
+followed by deletion, is rare in legitimate use outside development machines. That
+chain is a far better detection than any hash in this entry.</p>
+<h2 id="persistence">Persistence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry</td>
+<td><code>HKCU\Environment\UserInitMprLogonScript</code></td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>%LOCALAPPDATA%\justificantePago_es_&lt;digits&gt;.hta</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>UserInitMprLogonScript</code> runs a script at user logon. It is a <strong>less-commonly
+monitored key</strong> than the Run keys, requires no elevation, and lives under <code>HKCU</code> — so
+it affects one user and raises no UAC prompt.</p>
+<p><strong>The value data was not captured, so what it runs is unknown.</strong> One observation
+narrows it considerably: the HTA written to Local AppData is <strong>491,057 bytes, exactly
+the size of the delivered HTA</strong>. Size identity across a write like that makes a
+self-copy the leading explanation, and a logon script pointing at that copy would give
+the chain a complete, self-contained persistence mechanism — HTA re-launched at every
+logon, re-running the whole PowerShell and compilation sequence.</p>
+<blockquote>
+<p>That is a <strong>hypothesis</strong>, not an observation. Two cheap checks settle it: read the
+logon-script value data, and hash the Local AppData HTA against the original.</p>
+</blockquote>
+<p>A string referencing <code>%APPDATA%\eXCXES\eXCXES.exe</code> also appears in the export. <strong>No
+creation or execution event confirms it</strong> — it is a string, and may be an unused code
+path or a stage that never ran.</p>
+<h2 id="network-and-anti-analysis">Network and Anti-Analysis</h2>
+<pre><code class="language-text">http://ip-api[.]com/line/?fields=hosting
+</code></pre>
+<p>The single recorded network destination was a public IP geolocation API, resolving to
+<code>208[.]95[.]112[.]1</code> on port 80, with 291 bytes transferred. Published Agent Tesla
+traces associate the same address with the same query.</p>
+<p><strong>This is a hosting check, not command and control.</strong> <code>ip-api[.]com</code> is a free public
+geolocation service used by an enormous amount of legitimate software. <strong>Never alert
+on it or treat it as a C2 indicator.</strong> Its value here is narrow and real: the exact
+query string — <code>/line/?fields=hosting</code> — is characteristic, and malware asks it to
+find out whether it is running in a datacenter, which is a proxy for "am I in a
+sandbox."</p>
+<p>That is the whole of the observed network activity. <strong>No command and control
+destination was recorded at all.</strong></p>
+<p>Environment checks in the capture:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wireshark</td>
+<td>Found on the host</td>
+</tr>
+<tr>
+<td>Fiddler</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>WMI</td>
+<td><code>Win32_Processor</code>, <code>Win32_BaseBoard</code>, <code>Win32_NetworkAdapterConfiguration</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Finding Wireshark did not visibly stop execution — the chain continued through
+compilation and persistence. But <strong>the capture does not show whether any check altered
+behaviour</strong>, and a payload that quietly withholds its C2 traffic on a host that looks
+instrumented would produce exactly the network silence seen here. That is one
+explanation among several, and it is worth holding in mind when reading the absence of
+C2 as evidence of nothing happening.</p>
+<h3 id="a-false-lead-worth-recording">A false lead worth recording</h3>
+<p>A <code>SmtpSection</code> string appears in the export. <strong>It is .NET configuration boilerplate</strong>
+— part of the standard framework configuration schema — and it <strong>cannot establish SMTP
+exfiltration</strong>. Agent Tesla commonly does exfiltrate over SMTP, which is exactly why
+this string invites a conclusion it does not support. Correlate any recovered
+destination against packet data instead.</p>
+<h2 id="the-injection-question">The Injection Question</h2>
+<p><code>nslookup.exe</code> remained running at the end of the capture. A <code>GetThreadContext</code>
+reference appears in a <strong>commented-out code fragment</strong>.</p>
+<p><strong>Neither establishes process hollowing</strong>, and the commented fragment establishes
+almost nothing — commented code is code that did not run.</p>
+<p>What does deserve attention is the behavioural anomaly on its own terms: <code>nslookup</code> is
+a short-lived query tool that exits as soon as it has an answer. <strong>A resident
+<code>nslookup.exe</code> is abnormal regardless of this case</strong>, and it makes a good cheap hunting
+signal independent of any family attribution.</p>
+<p>Resolving it requires comparing the in-memory image against the expected on-disk
+<code>nslookup.exe</code> and looking for a mapped .NET payload — not inferring from process
+lifetime.</p>
+<h2 id="what-the-capture-does-not-establish">What the Capture Does Not Establish</h2>
+<p>Roughly 17,000 events across 11 processes were summarised, and within them there is
+<strong>no evidence of successful password recovery, keylogging, command and control, or
+data theft.</strong></p>
+<p>The credential paths are strings in a binary. The capability they imply is real and
+the intent is clear, but <strong>a path in a strings export is not a store that was opened</strong>,
+and the gap between the two is where this case currently sits.</p>
+<h2 id="follow-up-checks">Follow-Up Checks</h2>
+<ol>
+<li><strong>Recover the YARA rule, matched strings, offsets and scan target.</strong> Determine
+   whether the hit identifies the HTA loader or an in-memory payload — this decides
+   whether the family identification is weak or strong.</li>
+<li><strong>Read the logon-script value data and hash the Local AppData HTA</strong> against the
+   original. Two quick checks that confirm or kill the self-copy persistence
+   hypothesis.</li>
+<li><strong>Review the resident <code>nslookup.exe</code> memory</strong> for a mapped .NET payload and its
+   configuration. Compare against the expected image before naming an injection
+   technique.</li>
+<li><strong>Start with the largest PowerShell transcript.</strong> Transcripts survive where the
+   deleted DLLs do not, and the compiled source may be recoverable from them.</li>
+<li><strong>Correlate any recovered destination with packet data.</strong> Do not infer the
+   exfiltration channel from framework strings.</li>
+</ol>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Binary Proxy Execution: Mshta</td>
+<td>T1218.005</td>
+<td>Observed</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: PowerShell</td>
+<td>T1059.001</td>
+<td>Observed</td>
+</tr>
+<tr>
+<td>Boot or Logon Autostart Execution</td>
+<td>T1547</td>
+<td>Registry write observed; value data unknown</td>
+</tr>
+<tr>
+<td>System Information Discovery</td>
+<td>T1082</td>
+<td>WMI queries observed</td>
+</tr>
+<tr>
+<td>Virtualization/Sandbox Evasion</td>
+<td>T1497</td>
+<td>Hosting check and analysis-tool checks observed</td>
+</tr>
+<tr>
+<td>Credentials from Password Stores</td>
+<td>T1555.003</td>
+<td><strong>Capability indicated by strings only</strong> — no store access observed</td>
+</tr>
+<tr>
+<td>Process Injection</td>
+<td>T1055.012</td>
+<td><strong>Reserve.</strong> Neither indicator establishes hollowing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="campaign-log">Campaign Log</h2>
+<p>This entry accumulates observations of this campaign. Each row is one capture.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Delivery</th>
+<th>Chain</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12</td>
+<td><code>.rar</code> → <code>.hta</code></td>
+<td><code>mshta.exe</code> → PowerShell → <code>csc.exe</code> → deleted DLL</td>
+<td>Logon-script persistence; hosting check only; no C2 recorded</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: a Spanish payment-receipt lure delivering a RAR and HTA with a shared
+basename; execution through <code>mshta.exe</code> into three PowerShell processes; two rounds of
+C# compilation on the host with both compiled DLLs deleted; an HTA written to Local
+AppData at the same size as the original; a <code>UserInitMprLogonScript</code> registry write;
+checks for analysis tooling and a datacenter-hosting lookup.</p>
+<p>Not established: the family identification beyond probable; what the logon script
+runs; whether the Local AppData HTA is a copy; whether injection occurred; any command
+and control destination; and any credential access, keylogging or exfiltration.</p>
+<p>The lesson this case carries is about where identification comes from. The chain here
+is thoroughly evidenced and the malicious verdict is not in question — but the <em>name</em>
+rests entirely on a scan result whose details did not travel with the exports. A rule
+name in a report is a claim, and it inherits the strength of whatever it matched. When
+the matched strings are not recorded alongside the verdict, a confident-sounding family
+attribution becomes unfalsifiable downstream, and every later report that cites it
+inherits a confidence nobody can check.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.splunk.com/en_us/blog/security/inside-the-mind-of-a-rat-agent-tesla-detection-and-analysis.html">Splunk — Inside the Mind of a 'Rat': Agent Tesla Detection and Analysis</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1218/005/">MITRE ATT&amp;CK — System Binary Proxy Execution: Mshta (T1218.005)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1555/003/">MITRE ATT&amp;CK — Credentials from Password Stores: Credentials from Web Browsers (T1555.003)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1497/">MITRE ATT&amp;CK — Virtualization/Sandbox Evasion (T1497)</a></li>
+<li>Related entry in this library: <a href="/families/remcos/">Remcos</a> — records a 2023 chain where one loader delivered Remcos and Agent Tesla together</li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

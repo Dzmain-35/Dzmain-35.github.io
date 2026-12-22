@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 880" class="flow" role="img"
+     aria-label="Justificante de Pago chain: RAR to HTA, mshta launching PowerShell, runtime C# compilation with the compiled DLLs deleted, a logon-script persistence branch, and an unconfirmed injection hypothesis">
+  <title>Justificante de Pago campaign execution chain</title>
+
+  <defs>
+    <marker id="jp-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+    <marker id="jp-arrow-s" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .jp-box    { fill: #0d0d14; stroke: #1e1e2e; stroke-width: 1.5; }
+    .jp-box-hi { fill: #0d0d14; stroke: #e63946; stroke-width: 1.5; }
+    .jp-box-sus{ fill: #0d0d14; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .jp-lbl    { fill: #ffffff; font-size: 13px; font-weight: 600; }
+    .jp-sub    { fill: #8b8fa8; font-size: 11px; }
+    .jp-tag    { fill: #e63946; font-size: 10px; letter-spacing: 0.1em; }
+    .jp-sus    { fill: #fbbf24; font-size: 10px; letter-spacing: 0.1em; }
+    .jp-line   { stroke: #8b8fa8; stroke-width: 1.5; fill: none; marker-end: url(#jp-arrow); }
+    .jp-plain  { stroke: #8b8fa8; stroke-width: 1.5; fill: none; }
+    .jp-dash   { stroke: #fbbf24; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#jp-arrow-s); }
+    .jp-stage  { fill: #8b8fa8; font-size: 10px; letter-spacing: 0.18em; }
+  </style>
+
+  <!-- legend -->
+  <rect class="jp-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="jp-sub" x="90" y="23">observed</text>
+  <rect class="jp-box-sus" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="jp-sub" x="330" y="23">hypothesis, not established</text>
+
+  <!-- delivery -->
+  <text class="jp-stage" x="10" y="58">DELIVERY</text>
+  <rect class="jp-box" x="10" y="66" width="600" height="58" rx="3"/>
+  <text class="jp-lbl" x="26" y="90">RAR and HTA sharing one payment-receipt basename</text>
+  <text class="jp-sub" x="26" y="108">Spanish lure &#183; the capture begins at the HTA launch</text>
+  <path class="jp-line" d="M 310 124 L 310 150"/>
+
+  <!-- launch -->
+  <text class="jp-stage" x="10" y="144">LAUNCH</text>
+  <rect class="jp-box" x="10" y="152" width="600" height="56" rx="3"/>
+  <text class="jp-lbl" x="26" y="176">explorer.exe &#8594; mshta.exe</text>
+  <text class="jp-sub" x="26" y="194">32-bit HTA host, opening the file from the desktop</text>
+  <path class="jp-line" d="M 310 208 L 310 234"/>
+
+  <!-- powershell -->
+  <rect class="jp-box" x="10" y="236" width="600" height="76" rx="3"/>
+  <text class="jp-lbl" x="26" y="260">Three PowerShell processes</text>
+  <text class="jp-sub" x="26" y="278">window-control APIs &#183; script content read from an environment variable</text>
+  <text class="jp-sub" x="26" y="296">one accepting standard input</text>
+  <path class="jp-line" d="M 310 312 L 310 338"/>
+
+  <!-- compilation -->
+  <text class="jp-stage" x="10" y="332">RUNTIME COMPILATION</text>
+  <rect class="jp-box-hi" x="10" y="340" width="600" height="88" rx="3"/>
+  <text class="jp-lbl" x="26" y="364">Two csc.exe / cvtres.exe pairs build C# on the host</text>
+  <text class="jp-sub" x="26" y="384">source and DLLs written to the temp directory, then both DLLs deleted</text>
+  <text class="jp-tag" x="26" y="404">NO PAYLOAD BINARY EVER EXISTS TO SCAN OR HASH</text>
+  <text class="jp-tag" x="26" y="420">ABSENCE OF A DROPPED PAYLOAD IS EXPECTED HERE</text>
+
+  <!-- split -->
+  <path class="jp-plain" d="M 310 428 L 310 442"/>
+  <path class="jp-plain" d="M 157 442 L 462 442"/>
+  <path class="jp-line" d="M 157 442 L 157 456"/>
+  <path class="jp-dash" d="M 462 442 L 462 456"/>
+
+  <rect class="jp-box" x="10" y="458" width="295" height="120" rx="3"/>
+  <text class="jp-lbl" x="24" y="482" style="font-size:12px">Persistence</text>
+  <text class="jp-sub" x="24" y="500">HTA copied to Local AppData</text>
+  <text class="jp-sub" x="24" y="516">at the same byte size as the</text>
+  <text class="jp-sub" x="24" y="532">original &#183; logon-script key written</text>
+  <text class="jp-sus" x="24" y="552">VALUE DATA NOT CAPTURED</text>
+
+  <rect class="jp-box-sus" x="315" y="458" width="295" height="120" rx="3"/>
+  <text class="jp-lbl" x="329" y="482" style="font-size:12px">Injection?</text>
+  <text class="jp-sub" x="329" y="500">nslookup.exe stayed resident,</text>
+  <text class="jp-sub" x="329" y="516">which that tool does not do</text>
+  <text class="jp-sub" x="329" y="532">GetThreadContext seen in a</text>
+  <text class="jp-sub" x="329" y="548">commented code fragment only</text>
+  <text class="jp-sus" x="329" y="568">NEITHER ESTABLISHES HOLLOWING</text>
+
+  <!-- network -->
+  <rect class="jp-box-hi" x="10" y="596" width="600" height="62" rx="3"/>
+  <text class="jp-lbl" x="26" y="620">Single network destination: a public IP geolocation API</text>
+  <text class="jp-tag" x="26" y="642">HOSTING CHECK &#183; NOT A C2 &#183; DO NOT ALERT ON IT</text>
+
+  <!-- not observed -->
+  <text class="jp-stage" x="10" y="690">NOT ESTABLISHED</text>
+  <rect class="jp-box" x="10" y="698" width="600" height="80" rx="3" stroke-dasharray="4 5" stroke="#2a2a3a"/>
+  <text class="jp-sub" x="26" y="722">No password recovery, keylogging, command and control or data theft</text>
+  <text class="jp-sub" x="26" y="740">appears in the capture. The credential paths are strings in the export;</text>
+  <text class="jp-sub" x="26" y="758">no event shows a store being opened or a secret recovered.</text>
+
+  <text class="jp-sub" x="10" y="810">The chain is well evidenced. What the payload did once compiled is not, and the</text>
+  <text class="jp-sub" x="10" y="830">family identification rests on a scan whose matched strings were not supplied.</text>
+</svg>

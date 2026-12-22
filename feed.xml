@@ -4,8 +4,16 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-21T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>Justificante de Pago Campaign</title>
+    <link href="https://dmain.co/families/justificante-de-pago/"/>
+    <id>https://dmain.co/families/justificante-de-pago/</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Spanish payment-receipt lure delivering an HTA that drives PowerShell into compiling C# on the host. Probable Agent Tesla, identified by a scan whose matched strings were not supplied. The chain is well evidenced; what the compiled payload did is not.</summary>
+    <category term="Information Stealer"/>
+  </entry>
   <entry>
     <title>GoCaracal</title>
     <link href="https://dmain.co/families/gocaracal/"/>
