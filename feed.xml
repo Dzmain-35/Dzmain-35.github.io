@@ -4,8 +4,24 @@
   <link href="https://dmain.co/families/"/>
   <link rel="self" href="https://dmain.co/feed.xml"/>
   <id>https://dmain.co/families/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
+  <entry>
+    <title>OwlJS Loader</title>
+    <link href="https://dmain.co/families/owljs-loader/"/>
+    <id>https://dmain.co/families/owljs-loader/</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>JScript template that hides Windows Script Host calls among repeated owl artwork and Portuguese padding, carrying PowerShell that stages a managed loader. Both payloads travel as comma-separated decimal text. Delivers the Xgandon payload in the ITZ campaign.</summary>
+    <category term="Loader"/>
+  </entry>
+  <entry>
+    <title>Xgandon</title>
+    <link href="https://dmain.co/families/xgandon/"/>
+    <id>https://dmain.co/families/xgandon/</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Native x64 RAT with an enabled cryptocurrency clipper covering eight assets, recovered from a decimal-encoded carrier and observed assembling a host registration message in memory. Delivered by the OwlJS loader in the ITZ campaign.</summary>
+    <category term="Remote Access Trojan (RAT) / Cryptocurrency Clipper"/>
+  </entry>
   <entry>
     <title>Justificante de Pago Campaign</title>
     <link href="https://dmain.co/families/justificante-de-pago/"/>

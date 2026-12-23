@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 790" class="flow" role="img"
+     aria-label="Xgandon runtime evidence: the configuration block, what the capture populated, the large capability list that it did not, and the unresolved question of where the wallet addresses came from">
+  <title>Xgandon: configuration, populated evidence, and the capability gap</title>
+  <defs>
+    <marker id="xg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .xg-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .xg-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .xg-out { fill:#09090d; stroke:#2a2a3a; stroke-width:1.5; stroke-dasharray:4 5; }
+    .xg-sus { fill:#0d0d14; stroke:#fbbf24; stroke-width:1.5; stroke-dasharray:5 4; }
+    .xg-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .xg-dim { fill:#5a5e74; font-size:13px; font-weight:600; }
+    .xg-sub { fill:#8b8fa8; font-size:11px; }
+    .xg-sub2{ fill:#5a5e74; font-size:11px; }
+    .xg-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .xg-sus-t{ fill:#fbbf24; font-size:10px; letter-spacing:0.1em; }
+    .xg-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#xg-arrow); }
+    .xg-plain{ stroke:#8b8fa8; stroke-width:1.5; fill:none; }
+    .xg-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+  </style>
+
+  <rect class="xg-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="xg-sub" x="90" y="23">populated evidence</text>
+  <rect class="xg-out" x="280" y="8" width="70" height="22" rx="3"/>
+  <text class="xg-sub" x="360" y="23">string only, no event</text>
+
+  <text class="xg-st" x="10" y="58">STATIC CONFIGURATION</text>
+  <rect class="xg-box" x="10" y="66" width="600" height="110" rx="3"/>
+  <text class="xg-lbl" x="26" y="90">BOTCFG block, decoded from the native image</text>
+  <text class="xg-sub" x="26" y="112">two DDNS hostnames &#183; port 8080 &#183; campaign tag ITZ</text>
+  <text class="xg-sub" x="26" y="128">process name svchost &#183; persistence method: registry</text>
+  <text class="xg-sub" x="26" y="148">rootkit = 0 &#183; uefi = 0 &#183; elevate = 0 &#183; exploit field empty</text>
+  <text class="xg-tag" x="26" y="168">THE ALARMING FEATURES ARE SWITCHED OFF IN THIS BUILD</text>
+  <path class="xg-line" d="M 310 176 L 310 202"/>
+
+  <text class="xg-st" x="10" y="196">RUNTIME, FROM MEMORY</text>
+  <rect class="xg-hi" x="10" y="204" width="295" height="112" rx="3"/>
+  <text class="xg-lbl" x="24" y="228" style="font-size:12px">HELLO registration</text>
+  <text class="xg-sub" x="24" y="248">host, account, OS, hardware,</text>
+  <text class="xg-sub" x="24" y="264">machine GUID, campaign tag</text>
+  <text class="xg-sub" x="24" y="280">assembled and populated</text>
+  <text class="xg-tag" x="24" y="302">BUILT &#8212; NOT SHOWN SENT</text>
+
+  <rect class="xg-hi" x="315" y="204" width="295" height="112" rx="3"/>
+  <text class="xg-lbl" x="329" y="228" style="font-size:12px">CLIPPER_CONFIG</text>
+  <text class="xg-sub" x="329" y="248">enabled at both levels</text>
+  <text class="xg-sub" x="329" y="264">eight wallet addresses</text>
+  <text class="xg-sub" x="329" y="280">three identical copies</text>
+  <text class="xg-tag" x="329" y="302">NOT PRESENT IN THE IMAGE</text>
+
+  <path class="xg-plain" d="M 462 316 L 462 332"/>
+  <path class="xg-plain" d="M 310 332 L 462 332"/>
+  <path class="xg-line" d="M 310 332 L 310 358"/>
+
+  <rect class="xg-sus" x="10" y="360" width="600" height="92" rx="3"/>
+  <text class="xg-lbl" x="26" y="384">So where did the wallet addresses come from?</text>
+  <text class="xg-sub" x="26" y="404">decoded locally from the binary &#8212; or delivered by the C2 at runtime</text>
+  <text class="xg-sus-t" x="26" y="426">IF DELIVERED, A C2 SESSION SUCCEEDED</text>
+  <text class="xg-sus-t" x="26" y="442">THIS IS THE HIGHEST-VALUE UNRESOLVED QUESTION IN THE CASE</text>
+
+  <text class="xg-st" x="10" y="486">ANNOUNCED BUT NEVER EXERCISED</text>
+  <rect class="xg-out" x="10" y="494" width="600" height="114" rx="3"/>
+  <text class="xg-dim" x="26" y="518">Screencast &#183; shell &#183; terminal &#183; file manager &#183; injection</text>
+  <text class="xg-dim" x="26" y="538">Passkey enumeration &#183; rootkit &#183; UEFI &#183; privilege elevation</text>
+  <text class="xg-sub2" x="26" y="562">these are protocol message names in the binary &#8212; a feature list the</text>
+  <text class="xg-sub2" x="26" y="578">developer wrote, with no populated record for any of them</text>
+  <text class="xg-sub2" x="26" y="598">persistence paths and a scheduled task appear as strings, unconfirmed</text>
+
+  <text class="xg-sub" x="10" y="646">Two things are solidly evidenced: the host profile this build assembled, and a</text>
+  <text class="xg-sub" x="10" y="666">clipper configuration that was switched on. Everything else is a capability the</text>
+  <text class="xg-sub" x="10" y="686">binary can announce, not an action the capture recorded.</text>
+  <text class="xg-sub" x="10" y="714">No socket log or packet capture confirms a connection, and the phrase</text>
+  <text class="xg-sub" x="10" y="734">&quot;tcp connect failed&quot; is in the binary already &#8212; so finding it proves nothing.</text>
+  <text class="xg-sub" x="10" y="762">No loss of funds is established.</text>
+</svg>

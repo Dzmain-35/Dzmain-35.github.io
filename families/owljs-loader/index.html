@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwlJS Loader — Dylan Main</title>
+<meta name="description" content="JScript template that hides Windows Script Host calls among repeated owl artwork and Portuguese padding, carrying PowerShell that stages a managed loader. Both payloads travel as comma-separated decimal text. Delivers the Xgandon payload in the ITZ campaign.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/owljs-loader/">
+<meta property="og:title" content="OwlJS Loader — Dylan Main">
+<meta property="og:description" content="JScript template that hides Windows Script Host calls among repeated owl artwork and Portuguese padding, carrying PowerShell that stages a managed loader. Both payloads travel as comma-separated decimal text. Delivers the Xgandon payload in the ITZ campaign.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/owljs-loader/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">OwlJS Loader</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>OwlJS, ClassLibrary3 stager, ITZ</dd></div>
+        <div><dt>Category</dt><dd>Loader</dd></div>
+        <div><dt>Platform</dt><dd>Windows / JScript + PowerShell + .NET</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-23</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 720" class="flow" role="img"
+     aria-label="OwlJS delivery chain: JScript source, embedded PowerShell, managed stager, and the unverified handoff to the native payload">
+  <title>OwlJS delivery chain and the limits of the evidence</title>
+  <defs>
+    <marker id="ow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+    <marker id="ow-arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ow-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .ow-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .ow-sus { fill:#0d0d14; stroke:#fbbf24; stroke-width:1.5; stroke-dasharray:5 4; }
+    .ow-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .ow-sub { fill:#8b8fa8; font-size:11px; }
+    .ow-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .ow-sus-t{ fill:#fbbf24; font-size:10px; letter-spacing:0.1em; }
+    .ow-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#ow-arrow); }
+    .ow-dash{ stroke:#fbbf24; stroke-width:1.5; fill:none; stroke-dasharray:5 4; marker-end:url(#ow-arrow-s); }
+    .ow-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+  </style>
+
+  <rect class="ow-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="ow-sub" x="90" y="23">embedded content</text>
+  <rect class="ow-sus" x="270" y="8" width="70" height="22" rx="3"/>
+  <text class="ow-sub" x="350" y="23">inferred handoff</text>
+
+  <text class="ow-st" x="10" y="58">SOURCE</text>
+  <rect class="ow-box" x="10" y="66" width="600" height="78" rx="3"/>
+  <text class="ow-lbl" x="26" y="90">JScript template, ~332 KB</text>
+  <text class="ow-sub" x="26" y="110">Windows Script Host calls hidden among repeated owl artwork</text>
+  <text class="ow-sub" x="26" y="126">and Portuguese variable declarations &#183; delivery channel unknown</text>
+  <path class="ow-line" d="M 310 144 L 310 170"/>
+  <text class="ow-sub" x="320" y="162">the script embeds this stage</text>
+
+  <text class="ow-st" x="10" y="186">EMBEDDED SCRIPT</text>
+  <rect class="ow-box" x="10" y="194" width="600" height="92" rx="3"/>
+  <text class="ow-lbl" x="26" y="218">PowerShell: six-second delay, then network and log teardown</text>
+  <text class="ow-sub" x="26" y="238">DHCP release and renew &#183; Winsock and IP reset &#183; history suppression</text>
+  <text class="ow-sub" x="26" y="254">AMSI interference text fetched separately &#183; sandbox checks by name</text>
+  <text class="ow-tag" x="26" y="276">NO CHANGE, EXIT OR TRIGGERED CHECK WAS OBSERVED</text>
+  <path class="ow-dash" d="M 310 286 L 310 316"/>
+  <text class="ow-sus-t" x="320" y="306">SUPPLIED RESPONSE HAS NO %x% DELIMITER</text>
+
+  <text class="ow-st" x="10" y="332">MANAGED STAGER</text>
+  <rect class="ow-box" x="10" y="340" width="600" height="92" rx="3"/>
+  <text class="ow-lbl" x="26" y="364">ClassLibrary3.dll &#8212; Class1.prFVI</text>
+  <text class="ow-sub" x="26" y="384">arrives as 15.8 MB of comma-separated decimal bytes</text>
+  <text class="ow-sub" x="26" y="400">metadata confirms the exact five-string signature the script calls</text>
+  <text class="ow-tag" x="26" y="422">SHARED LOADER &#183; DOCUMENTED ACROSS UNRELATED DELIVERIES</text>
+  <path class="ow-dash" d="M 310 432 L 310 462"/>
+  <text class="ow-sus-t" x="320" y="452">RETRIEVAL UNVERIFIED</text>
+
+  <text class="ow-st" x="10" y="478">NATIVE PAYLOAD</text>
+  <rect class="ow-hi" x="10" y="486" width="600" height="76" rx="3"/>
+  <text class="ow-lbl" x="26" y="510">Native x64 executable, also decimal-encoded</text>
+  <text class="ow-sub" x="26" y="530">staged from an unrelated small-business website</text>
+  <text class="ow-tag" x="26" y="552">SEE THE XGANDON ENTRY FOR THE PAYLOAD AND ITS RUNTIME</text>
+
+  <text class="ow-sub" x="10" y="608">Every link below the first is an inference. The script embeds the PowerShell, and</text>
+  <text class="ow-sub" x="10" y="628">the stager matches the call the script makes &#8212; but no continuous process trace</text>
+  <text class="ow-sub" x="10" y="648">joins these stages, and both scripted-execution tests exited without a child.</text>
+  <text class="ow-sub" x="10" y="676">Both carriers travel as decimal text, which no rule written for PE headers can see.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Original JScript template</span>
+<code class="sample-ext">.js</code><span class="sample-size">332,258 bytes (324.47 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>25a20dd5bc297737e644771dea874d23904f2b446c08861dc195e52e835e02fa</code></dd>
+            <dt>MD5</dt><dd><code>f63b3129578e404ff084245d34fa0fda</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Managed carrier — decimal-encoded text</span>
+<code class="sample-ext">.txt</code><span class="sample-size">15,845,383 bytes (15.11 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>40091ec5b2d7a7510749f33870acfee5710548c1a50324cdd853636e64570e2f</code></dd>
+            <dt>MD5</dt><dd><code>509eb72d59e52050f885bcc4838fbd1f</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">ClassLibrary3.dll, decoded from the carrier</span>
+<code class="sample-ext">.dll</code><span class="sample-size">5,133,824 bytes (4.90 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>9d53acc12cf002293989ababcc6e1626022bb1c083c40a6e09a905366bbbbcd4</code></dd>
+            <dt>MD5</dt><dd><code>b2c2524110e51f0de608298a962bd9dd</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>OwlJS is the loader half of the <strong>ITZ</strong> campaign. It is a JScript template that
+conceals Windows Script Host operations inside repeated ASCII owl artwork and
+Portuguese variable declarations, carrying an embedded PowerShell stage that fetches
+and invokes a managed .NET loader. The payload it stages is documented separately as
+<a href="/families/xgandon/">Xgandon</a>.</p>
+<blockquote>
+<p><strong>OwlJS is a local template label.</strong> The owl artwork identifies a template — it does
+not identify the operator, the country of origin, or the final payload. The same
+template could carry something else entirely.</p>
+</blockquote>
+<p>The initial delivery channel is unknown. The chain is reconstructed from artifact
+relationships, not from a continuous process trace.</p>
+<h2 id="the-chain-is-reconstructed-not-traced">The Chain Is Reconstructed, Not Traced</h2>
+<p>Only the first link is direct: the script excerpts contain the encoded PowerShell. Every
+link after that is an inference from matching artifacts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Basis</th>
+<th>Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JScript → PowerShell</td>
+<td>The script embeds it</td>
+<td><strong>Direct</strong></td>
+</tr>
+<tr>
+<td>PowerShell → managed loader</td>
+<td>The assembly exposes exactly the method and signature the script calls</td>
+<td><strong>Strong inference</strong></td>
+</tr>
+<tr>
+<td>Managed loader → native payload</td>
+<td>The script passes the payload URL as an argument</td>
+<td><strong>Unverified retrieval</strong></td>
+</tr>
+<tr>
+<td>Either stage → the running process</td>
+<td>Matching hostnames and campaign tag</td>
+<td><strong>Correlation only</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two scripted-execution tests produced a <code>cscript.exe</code> child that exited with <strong>no
+further child process and no recorded exit reason</strong>. Removing the spaces from the
+original filename did not change the symptom. A script handoff, a silent exception
+and incomplete telemetry all remain possible.</p>
+<p>One forensic note from the attempt to trace it: <strong>a process identifier recurred in the
+ancestry</strong>, which makes the older parent chain unreliable. Identifiers are recycled by
+the OS, so correlate process start times before trusting any reconstructed lineage.</p>
+<h2 id="the-template">The Template</h2>
+<p>The script is roughly 332 KB, of which most is filler. A 65 KB excerpt contained 56
+owl drawings; a later 11 KB excerpt contained two. Between the padding blocks sit the
+operative lines: reading the script's own path, assembling and instantiating a shell
+object, and in the later excerpt a branch that deletes the original, launches another
+script through the script host and quits. <strong>The condition controlling that branch was
+not in the supplied excerpts.</strong></p>
+<p>The same twenty padding declarations recur throughout. Three values inside them —
+a Brazilian city name, a private-range address and a version string — are <strong>weak
+indicators</strong>: they are filler content, trivially changed, and meaningful only in
+combination with something else. The port they mention is independently corroborated
+by the payload's own configuration, which is the only reason it carries any weight.</p>
+<h3 id="embedded-powershell">Embedded PowerShell</h3>
+<p>The embedded stage opens with a six-second delay, then attempts DHCP release and
+renewal, Winsock and IP stack resets, and shell history suppression or deletion.
+Separately-fetched text targets PowerShell's AMSI internals, with syntax
+irregularities and an empty exception handler that limit what can be concluded about
+whether it would work.</p>
+<p>Comments name two public sandbox services, and conditional exits reference
+virtualization artifacts. <strong>No trace establishes that any check was triggered</strong>, and
+none of the attempted system changes were observed taking effect.</p>
+<p>Staging paths under the public user directory hold the download location, selected
+data, and the generated assembly-loading script.</p>
+<h2 id="the-response-format-mismatch">The Response-Format Mismatch</h2>
+<p>This is the most interesting unresolved detail in the chain, and it has a likely
+mundane explanation worth stating before the alarming one.</p>
+<p>The PowerShell splits the server response on a <code>%x%</code> marker and takes the second
+part. The supplied carrier is <strong>15,845,383 bytes of nothing but digits and commas —
+zero matching delimiters.</strong> The staging logic as written cannot consume the content
+as supplied.</p>
+<p>Three readings:</p>
+<ol>
+<li><strong>The file was collected differently than the malware would collect it.</strong> An
+   analyst fetching a staging URL directly often receives different bytes than the
+   malware does, because servers routinely gate responses on headers, referer or
+   timing. A wrapper containing the delimiter would simply not be served to a plain
+   request. This is the explanation the rest of the evidence favours — and the
+   case's own priority list already flags distinguishing analyst downloads from
+   process-initiated traffic.</li>
+<li>The operator's own chain is broken.</li>
+<li>The server's response varies and this capture caught one variant.</li>
+</ol>
+<p><strong>The mismatch cannot explain the early script exit</strong> either way, because nothing
+establishes that PowerShell ran and received this response at all.</p>
+<h2 id="both-carriers-are-decimal-text">Both Carriers Are Decimal Text</h2>
+<p>Both stages arrive as comma-separated decimal byte values in a <code>.txt</code> file — the
+managed assembly as 15.8 MB of digits, the native payload likewise. Decoding the
+first yields a 5,133,824-byte .NET assembly.</p>
+<p>This defeats a whole category of detection, and the case demonstrates it: the
+supplied rules matched the JScript source and each decoded image, but <strong>neither
+decimal carrier matched anything</strong>. Nothing in those files is a PE until something
+decodes it, so every rule anchored on <code>uint16(0) == 0x5A4D</code> is blind to the form the
+payload actually travels in.</p>
+<p>A technique rule for that carrier shape is published with this entry as
+<a href="/rules/hunt_decimal_encoded_pe/"><code>Hunt_Decimal_Encoded_PE</code></a>. It is campaign-
+independent — it matches any file beginning <code>77,90,</code> followed by a long decimal byte
+run, which is an executable rendered as text. Tested against ordinary CSV, short
+numeric data and real PE binaries without firing.</p>
+<h2 id="relationship-to-published-research">Relationship to Published Research</h2>
+<p>Huntress documented the same Portuguese padding, the same response-splitting pattern,
+the same generated <code>_01.ps1</code> script convention, and <strong>the same class and method</strong>
+across a delivery chain of its own.</p>
+<p>Two things follow:</p>
+<ul>
+<li><strong>This is shared loader infrastructure.</strong> A hit on the managed stager identifies the
+  loader, not an operator and not a final payload. Different operators using the same
+  loader should be expected.</li>
+<li><strong>A June correction to that research withdrew its RAT attribution.</strong> Do not
+  reintroduce the withdrawn family name from an older copy of the report. The
+  corrected position is that the loader evidence is shared and the payload
+  attribution did not hold.</li>
+</ul>
+<p>Nothing in that research identifies this operator.</p>
+<h2 id="detection">Detection</h2>
+<p>Three rules are published with this entry. All were compile-tested, and the negative
+controls below were run during review.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/rules/mal_owljs_loader/"><code>Mal_OwlJS_Loader</code></a></td>
+<td>Raw JScript source</td>
+</tr>
+<tr>
+<td><a href="/rules/mal_classlibrary3_stager/"><code>Mal_ClassLibrary3_Stager</code></a></td>
+<td>Decoded managed assembly</td>
+</tr>
+<tr>
+<td><a href="/rules/hunt_decimal_encoded_pe/"><code>Hunt_Decimal_Encoded_PE</code></a></td>
+<td>The text carrier, any family</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Mal_OwlJS_Loader</code> is well anchored. It requires <strong>two</strong> owl blocks, three padding
+markers, a script-host call and an obfuscation marker, and the controls confirm the
+discipline holds: owl artwork alone does not match, one owl block does not match, and
+dropping either the padding count or the obfuscation marker drops the match. Artwork
+is the memorable part of this template and the easiest thing to false-positive on;
+the rule correctly refuses to fire on it.</p>
+<blockquote>
+<p>Carried forward from the original rule notes: <strong>no broad benign corpus has been
+tested</strong> against these. Worth doing before fleet deployment.</p>
+</blockquote>
+<h3 id="one-brittleness-worth-knowing-about">One brittleness worth knowing about</h3>
+<p><code>Mal_ClassLibrary3_Stager</code> requires <strong>all four</strong> of its strings, one of which is the
+module name. In testing, a sample with the distinctive method, the class and the .NET
+metadata signature all present <strong>did not match</strong> once the assembly was renamed.</p>
+<p>Since the method name is the genuinely distinctive artifact and the module name is a
+build-time choice, a rebuild under a different assembly name evades the rule while
+remaining obviously the same loader. Relaxing the condition to require the method and
+metadata signature plus <strong>one</strong> of the name strings would survive a rename at no
+realistic cost in precision. The rule is published as authored, with that alternative
+recorded in its comments — the change is yours to make.</p>
+<h2 id="indicators">Indicators</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hxxps://animaiscuriosos[.]online/Plugs/T0033[.]txt</code></td>
+<td>Managed assembly carrier</td>
+</tr>
+<tr>
+<td><code>hxxps://animaiscuriosos[.]online/Plugs/Byy[.]txt</code></td>
+<td>AMSI interference text</td>
+</tr>
+<tr>
+<td><code>hxxps://animaiscuriosos[.]online/PlugsPeNo</code></td>
+<td>Constructed argument — <strong>no retrieval evidence</strong></td>
+</tr>
+<tr>
+<td><code>hxxps://atelier-brigitte-schroeder[.]de/c[.]txt</code></td>
+<td>Native payload carrier — see below</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The payload host is very likely a compromised legitimate website.</strong> It presents as a
+small design studio's site, and the staging path sits directly at its root. Treat the
+site owner as a second victim: <strong>scope detection to the full path, never block the
+domain</strong>, and expect the file to be removed or the host to be cleaned without the
+operator losing anything.</p>
+<p>Staging paths under <code>C:\Users\Public</code> (three files holding the download location,
+selected data and generated loading logic) are <strong>intended behaviour read from the
+script</strong>, not observed writes.</p>
+<p>Analyst evidence-copy hashes and lab process identifiers are not published.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command and Scripting Interpreter: JavaScript</td>
+<td>T1059.007</td>
+<td>Source confirmed; execution outcome unresolved</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: PowerShell</td>
+<td>T1059.001</td>
+<td>Embedded; execution not observed</td>
+</tr>
+<tr>
+<td>Obfuscated Files or Information</td>
+<td>T1027</td>
+<td>Padding, string concatenation, decimal encoding</td>
+</tr>
+<tr>
+<td>Deobfuscate/Decode Files or Information</td>
+<td>T1140</td>
+<td>Decimal carriers decode to PE images</td>
+</tr>
+<tr>
+<td>Impair Defenses: Disable or Modify Tools</td>
+<td>T1562.001</td>
+<td>AMSI text present; effect not established</td>
+</tr>
+<tr>
+<td>Indicator Removal: Clear Command History</td>
+<td>T1070.003</td>
+<td>Attempted in script; not observed</td>
+</tr>
+<tr>
+<td>Virtualization/Sandbox Evasion</td>
+<td>T1497</td>
+<td>Checks present; none observed triggering</td>
+</tr>
+<tr>
+<td>Reflective Code Loading</td>
+<td>T1620</td>
+<td>Managed assembly loaded by generated script</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: a JScript template with repeated owl padding and Portuguese filler
+containing Windows Script Host operations and an embedded PowerShell stage; a managed
+assembly whose exposed method matches exactly what the script calls; both payload
+stages encoded as decimal text; staging URLs referenced in the script.</p>
+<p>Not established: the initial delivery channel; that PowerShell executed; that any
+system change, AMSI interference or sandbox check took effect; that the managed
+loader retrieved the native payload; the reason the script host exited; and the path
+from this chain to the process examined in the <a href="/families/xgandon/">Xgandon</a> entry.</p>
+<p>The thing to carry forward is the carrier format. A decimal-encoded executable is not
+clever — it is a trivial transform — but it moves the payload outside the reach of
+every signature written against PE structure, and the case proves it: the rules here
+matched the source and the decoded images and sailed straight past the 15.8 MB file
+in between. Detection has to cover the form the payload travels in, not only the form
+it ends up in.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.huntress.com/blog/malspam-to-loader-delivery-chain-analysis">Huntress — Inside .NET Loader Analysis: From Malspam to In-Memory Loader</a></li>
+<li>Payload documented separately: <a href="/families/xgandon/">Xgandon</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1620/">MITRE ATT&amp;CK — Reflective Code Loading (T1620)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1027/">MITRE ATT&amp;CK — Obfuscated Files or Information (T1027)</a></li>
+</ul>
+      </div>
+
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        <a class="row" href="/rules/mal_owljs_loader/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_OwlJS_Loader</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Matches the OwlJS JScript template by requiring two repetitions of its commented owl artwork alongside Portuguese padding declarations, a Windows Script Host call and a string-concatenation obfuscation marker. Scans raw JScript source. A hit identifies source code, not successful execution or a final payload. Artwork or filler alone does not match — verified against negative controls.</p>
+        </a>
+        <a class="row" href="/rules/mal_classlibrary3_stager/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_ClassLibrary3_Stager</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Triage rule for the decoded managed assembly of the ITZ chain, matching its module name, class, entry method and .NET metadata signature. Requires a PE header, so it runs against decoded files and not against the decimal text carrier the assembly arrives in. The same class and method appear in published research on this delivery chain, so a hit identifies a shared loader rather than one operator.</p>
+        </a>
+        <a class="row" href="/rules/hunt_decimal_encoded_pe/">
+          <h3 class="mono" style="font-size:0.95rem">Hunt_Decimal_Encoded_PE</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Technique rule, not a family signature. Matches a text file whose contents are a Windows executable rendered as comma-separated decimal byte values, starting with 77,90 for the MZ signature. This carrier form defeats rules written for PE headers, because nothing in the file is a PE until it is decoded. Written while analysing the ITZ campaign, where both stages arrived this way, but it is campaign-independent.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

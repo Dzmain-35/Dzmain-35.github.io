@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xgandon — Dylan Main</title>
+<meta name="description" content="Native x64 RAT with an enabled cryptocurrency clipper covering eight assets, recovered from a decimal-encoded carrier and observed assembling a host registration message in memory. Delivered by the OwlJS loader in the ITZ campaign.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/xgandon/">
+<meta property="og:title" content="Xgandon — Dylan Main">
+<meta property="og:description" content="Native x64 RAT with an enabled cryptocurrency clipper covering eight assets, recovered from a decimal-encoded carrier and observed assembling a host registration message in memory. Delivered by the OwlJS loader in the ITZ campaign.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/xgandon/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">Xgandon</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>Xgandon, BotC2, ITZ</dd></div>
+        <div><dt>Category</dt><dd>Remote Access Trojan (RAT) / Cryptocurrency Clipper</dd></div>
+        <div><dt>Platform</dt><dd>Windows x64</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-23</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 790" class="flow" role="img"
+     aria-label="Xgandon runtime evidence: the configuration block, what the capture populated, the large capability list that it did not, and the unresolved question of where the wallet addresses came from">
+  <title>Xgandon: configuration, populated evidence, and the capability gap</title>
+  <defs>
+    <marker id="xg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .xg-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .xg-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .xg-out { fill:#09090d; stroke:#2a2a3a; stroke-width:1.5; stroke-dasharray:4 5; }
+    .xg-sus { fill:#0d0d14; stroke:#fbbf24; stroke-width:1.5; stroke-dasharray:5 4; }
+    .xg-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .xg-dim { fill:#5a5e74; font-size:13px; font-weight:600; }
+    .xg-sub { fill:#8b8fa8; font-size:11px; }
+    .xg-sub2{ fill:#5a5e74; font-size:11px; }
+    .xg-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .xg-sus-t{ fill:#fbbf24; font-size:10px; letter-spacing:0.1em; }
+    .xg-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#xg-arrow); }
+    .xg-plain{ stroke:#8b8fa8; stroke-width:1.5; fill:none; }
+    .xg-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+  </style>
+
+  <rect class="xg-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="xg-sub" x="90" y="23">populated evidence</text>
+  <rect class="xg-out" x="280" y="8" width="70" height="22" rx="3"/>
+  <text class="xg-sub" x="360" y="23">string only, no event</text>
+
+  <text class="xg-st" x="10" y="58">STATIC CONFIGURATION</text>
+  <rect class="xg-box" x="10" y="66" width="600" height="110" rx="3"/>
+  <text class="xg-lbl" x="26" y="90">BOTCFG block, decoded from the native image</text>
+  <text class="xg-sub" x="26" y="112">two DDNS hostnames &#183; port 8080 &#183; campaign tag ITZ</text>
+  <text class="xg-sub" x="26" y="128">process name svchost &#183; persistence method: registry</text>
+  <text class="xg-sub" x="26" y="148">rootkit = 0 &#183; uefi = 0 &#183; elevate = 0 &#183; exploit field empty</text>
+  <text class="xg-tag" x="26" y="168">THE ALARMING FEATURES ARE SWITCHED OFF IN THIS BUILD</text>
+  <path class="xg-line" d="M 310 176 L 310 202"/>
+
+  <text class="xg-st" x="10" y="196">RUNTIME, FROM MEMORY</text>
+  <rect class="xg-hi" x="10" y="204" width="295" height="112" rx="3"/>
+  <text class="xg-lbl" x="24" y="228" style="font-size:12px">HELLO registration</text>
+  <text class="xg-sub" x="24" y="248">host, account, OS, hardware,</text>
+  <text class="xg-sub" x="24" y="264">machine GUID, campaign tag</text>
+  <text class="xg-sub" x="24" y="280">assembled and populated</text>
+  <text class="xg-tag" x="24" y="302">BUILT &#8212; NOT SHOWN SENT</text>
+
+  <rect class="xg-hi" x="315" y="204" width="295" height="112" rx="3"/>
+  <text class="xg-lbl" x="329" y="228" style="font-size:12px">CLIPPER_CONFIG</text>
+  <text class="xg-sub" x="329" y="248">enabled at both levels</text>
+  <text class="xg-sub" x="329" y="264">eight wallet addresses</text>
+  <text class="xg-sub" x="329" y="280">three identical copies</text>
+  <text class="xg-tag" x="329" y="302">NOT PRESENT IN THE IMAGE</text>
+
+  <path class="xg-plain" d="M 462 316 L 462 332"/>
+  <path class="xg-plain" d="M 310 332 L 462 332"/>
+  <path class="xg-line" d="M 310 332 L 310 358"/>
+
+  <rect class="xg-sus" x="10" y="360" width="600" height="92" rx="3"/>
+  <text class="xg-lbl" x="26" y="384">So where did the wallet addresses come from?</text>
+  <text class="xg-sub" x="26" y="404">decoded locally from the binary &#8212; or delivered by the C2 at runtime</text>
+  <text class="xg-sus-t" x="26" y="426">IF DELIVERED, A C2 SESSION SUCCEEDED</text>
+  <text class="xg-sus-t" x="26" y="442">THIS IS THE HIGHEST-VALUE UNRESOLVED QUESTION IN THE CASE</text>
+
+  <text class="xg-st" x="10" y="486">ANNOUNCED BUT NEVER EXERCISED</text>
+  <rect class="xg-out" x="10" y="494" width="600" height="114" rx="3"/>
+  <text class="xg-dim" x="26" y="518">Screencast &#183; shell &#183; terminal &#183; file manager &#183; injection</text>
+  <text class="xg-dim" x="26" y="538">Passkey enumeration &#183; rootkit &#183; UEFI &#183; privilege elevation</text>
+  <text class="xg-sub2" x="26" y="562">these are protocol message names in the binary &#8212; a feature list the</text>
+  <text class="xg-sub2" x="26" y="578">developer wrote, with no populated record for any of them</text>
+  <text class="xg-sub2" x="26" y="598">persistence paths and a scheduled task appear as strings, unconfirmed</text>
+
+  <text class="xg-sub" x="10" y="646">Two things are solidly evidenced: the host profile this build assembled, and a</text>
+  <text class="xg-sub" x="10" y="666">clipper configuration that was switched on. Everything else is a capability the</text>
+  <text class="xg-sub" x="10" y="686">binary can announce, not an action the capture recorded.</text>
+  <text class="xg-sub" x="10" y="714">No socket log or packet capture confirms a connection, and the phrase</text>
+  <text class="xg-sub" x="10" y="734">&quot;tcp connect failed&quot; is in the binary already &#8212; so finding it proves nothing.</text>
+  <text class="xg-sub" x="10" y="762">No loss of funds is established.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Native carrier — decimal-encoded text</span>
+<code class="sample-ext">.txt</code><span class="sample-size">2,603,729 bytes (2.48 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>3cd9b74d900c371182d0bf688e9ab5c04dc8beacdfadfb706fec61abcb87933a</code></dd>
+            <dt>MD5</dt><dd><code>6524f0609b591906d26aea2e526b5eb4</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Native x64 PE, decoded from the carrier</span>
+<code class="sample-ext">.exe</code><span class="sample-size">836,096 bytes (816.50 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>98962e9ea71aa90f8dea9d791d145df292f752d369145537623f95f45007875c</code></dd>
+            <dt>MD5</dt><dd><code>4424949634a10b99dbc05da8d3be2c75</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p>Xgandon is the payload half of the <strong>ITZ</strong> campaign, delivered by the
+<a href="/families/owljs-loader/">OwlJS loader</a>. It is a native x64 remote access trojan
+with a cryptocurrency clipper, recovered by decoding a comma-separated decimal text
+file into an 836,096-byte PE with seven sections and no CLR header.</p>
+<blockquote>
+<p><strong>Xgandon and BotC2 are provisional names</strong>, taken from build paths left in the
+binary. They establish no developer identity. <strong>ITZ</strong> is better evidenced than
+either: it appears in the payload's own configuration block <em>and</em> in the host
+registration message it assembled at runtime.</p>
+</blockquote>
+<p>The strongest finding is the combination of two matching DDNS hostnames, the campaign
+tag and the registration format — enough to track these artifacts together. The
+capture does <strong>not</strong> establish a successful C2 session, a clipboard modification, or
+any loss of funds.</p>
+<h2 id="configuration">Configuration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary host</td>
+<td><code>axwtexa[.]ddns[.]net</code></td>
+</tr>
+<tr>
+<td>Fallback host</td>
+<td><code>back001xtc[.]ddns[.]net</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>8080</td>
+</tr>
+<tr>
+<td>Campaign tag</td>
+<td><code>ITZ</code></td>
+</tr>
+<tr>
+<td>Process name</td>
+<td><code>svchost</code> (the observed process used a different name)</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>registry</td>
+</tr>
+<tr>
+<td>Feature flags</td>
+<td><code>rootkit=0</code>, <code>uefi=0</code>, <code>elevate=0</code>, exploit field empty</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Both hostnames are on a shared dynamic DNS service.</strong> Block the specific names if
+warranted, but <strong>never block the parent DDNS domain</strong> — it is used by a very large
+number of legitimate deployments, and taking it out causes far more damage than the
+one host it would catch.</p>
+<p>The PE timestamp reads late November 2026. <strong>A timestamp is an attacker-controlled
+field and does not date the intrusion.</strong></p>
+<p>Build paths in the binary name a developer's working directory and two bench log
+files. They are legitimate pivots — a distinctive path string is worth hunting — but
+a username in a build path identifies a build machine, not a person.</p>
+<h2 id="what-the-capability-strings-do-and-dont-show">What the Capability Strings Do and Don't Show</h2>
+<p>The binary contains protocol message names covering host profiling, screencast, shell
+and terminal output, a file manager, persistence and elevation status, passkey
+enumeration, crypto discovery, clipper logging, rootkit status and UEFI status.</p>
+<p>Read as a list, that is alarming. Read correctly, it is <strong>a feature list the developer
+wrote</strong> — the set of messages this build is capable of emitting. It is not a record of
+anything happening.</p>
+<p>Two things cut it down sharply:</p>
+<p><strong>Only two records are actually populated</strong> in the supplied memory capture: the host
+registration message and the clipper configuration. Everything else is an
+unpopulated message name.</p>
+<p><strong>The configuration switches the alarming features off.</strong> <code>rootkit=0</code>, <code>uefi=0</code>,
+<code>elevate=0</code>, and an empty exploit field. The strings that would most alarm a reader
+describe code paths that this deployment disabled. The supplied data establishes no
+process injection, no rootkit installation, no credential theft and no firmware
+compromise — and for several of those, the configuration is positive evidence
+<em>against</em>.</p>
+<h2 id="runtime-evidence">Runtime Evidence</h2>
+<p>A memory export associates the examined process with a populated <code>HELLO</code> registration
+record containing a consistent process identifier, host and user across other process
+strings — which supports local profiling having run.</p>
+<p>The record's fields: image path, hostname, account name and an admin flag,
+a machine GUID, OS version and architecture, processor and RAM, the campaign tag,
+a build version, a protocol version and an idle field.</p>
+<p><strong>The field values are not published.</strong> They describe the analysis host — its name,
+account, hardware and machine GUID — and a machine GUID in particular is a
+host-correlation value with no reuse outside the original investigation. The
+<em>structure</em> is the indicator; hunt for the registration format and the campaign tag.</p>
+<p>One captured field was a window title reading <code>Threat Detected</code>. <strong>A window title
+proves nothing about an AV block</strong> — the malware was enumerating window titles as part
+of profiling, and that is all the capture shows.</p>
+<h3 id="persistence-and-masquerading">Persistence and masquerading</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\dccw.exe</code></td>
+<td>Real Windows binary name, wrong directory</td>
+</tr>
+<tr>
+<td><code>%PROGRAMDATA%\Microsoft\Windows\Caches\&lt;token&gt;\MicrosoftEdgeUpdate.exe</code></td>
+<td>Real Edge updater name, wrong directory</td>
+</tr>
+<tr>
+<td><code>Local\DO-&lt;token&gt;</code></td>
+<td>Possible named object sharing the same token</td>
+</tr>
+<tr>
+<td>Scheduled task XML</td>
+<td><code>dccw.exe</code> as command, logon trigger, hidden, enabled, <code>StartWhenAvailable</code>, <code>IgnoreNew</code>, 72-hour limit</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are <strong>strings, not confirmed writes</strong>. File creation and task registration both
+require independent confirmation, as does any registry value — the static <code>reg</code>
+setting and Run key strings justify looking, nothing more.</p>
+<p>The detection principle here is the one that matters: <code>dccw.exe</code> and
+<code>MicrosoftEdgeUpdate.exe</code> are <strong>legitimate filenames</strong>. Alerting on the names will
+drown you. The anomaly is entirely in the <strong>path</strong> — the real binaries live in
+<code>System32</code> and the Edge install directory respectively, never under a <code>Caches</code>
+folder. Alert on name-and-location together.</p>
+<p>The eight-character token shared between the Edge path and the named object is a
+useful <strong>host pivot</strong> for scoping within an investigation.</p>
+<h3 id="network">Network</h3>
+<p>Both configured hostnames appear in memory. The string <code>tcp connect failed</code> also
+appears — <strong>but that text is present in the static binary already</strong>, so finding it in
+memory establishes nothing about whether a connection failed. No socket log or packet
+capture confirms a connection, a sent registration, or where the clipper settings came
+from.</p>
+<h2 id="the-clipper-and-the-question-it-raises">The Clipper, and the Question It Raises</h2>
+<p>The capture contains three identical copies of one clipper configuration object, with
+enabled set true at both levels, carrying replacement addresses for eight assets:
+Bitcoin, Ethereum, Tron, Solana, Monero, Litecoin, Dogecoin and Ripple.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Replacement address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTC</td>
+<td><code>1HqnanFdKM7hEg1WHS7x3FQAQ4DWfBnY4i</code></td>
+</tr>
+<tr>
+<td>ETH</td>
+<td><code>0xa76C798739efE826d128c654AaBc9133cC72C506</code></td>
+</tr>
+<tr>
+<td>TRX</td>
+<td><code>TW6b6s4sAGEpozdSUzZZhBBrg2hrdLknnQ</code></td>
+</tr>
+<tr>
+<td>SOL</td>
+<td><code>5rceRcfBBsHDW77hpapDVM1RrMRLGYznLhUvEzQiWYVx</code></td>
+</tr>
+<tr>
+<td>XMR</td>
+<td><code>4BFMJeNyuWsGSokVrjrbcm9WpbHyLTwgeCVbCGMF2FriX9hRLnMrpaNWyN3Hr2KFcD8tRZ6DMFRHu1UUf2d1xFzWAJVsHH7</code></td>
+</tr>
+<tr>
+<td>LTC</td>
+<td><code>LS32D9o37V744RRXQjktbkxzvBDZMBdprL</code></td>
+</tr>
+<tr>
+<td>DOGE</td>
+<td><code>DSSDfveFEsSmPKWoUkiQS7U8vHjF9ojgnE</code></td>
+</tr>
+<tr>
+<td>XRP</td>
+<td><code>rKKLEziQP4zYfWfK9YuPZeafvR6aM5MjW9</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are exact values — search them literally in memory captures, proxy content and
+other case exports. <strong>Ownership and transaction history are unknown</strong>, and an address
+appearing here does not establish that it received anything. <strong>The three copies do not
+establish three separate network deliveries</strong> — one parse into several buffers
+produces the same picture.</p>
+<h3 id="none-of-the-eight-addresses-are-in-the-decoded-binary">None of the eight addresses are in the decoded binary</h3>
+<p>This is the detail that deserves more weight than it first appears to carry. The
+addresses do not appear as plaintext ASCII or UTF-16 anywhere in the decoded image, so
+they reached memory one of two ways:</p>
+<ul>
+<li><strong>Decoded locally</strong> from an encrypted or encoded blob inside the binary, or</li>
+<li><strong>Delivered by the C2 at runtime.</strong></li>
+</ul>
+<p>The capture cannot distinguish them — but notice what the second option means. <strong>If
+the addresses were delivered, then a C2 session succeeded</strong>, which would resolve the
+single largest open question in this case and change the assessment from "attempted"
+to "established." The same evidence that looks like a minor provenance footnote is
+actually the lever on the biggest unknown.</p>
+<p>That makes it a priority: search the decoded image for encrypted or encoded blobs of
+the right size, and correlate memory timestamps against any process-linked network
+activity. Either answer is valuable; one of them is a finding.</p>
+<h3 id="wallet-and-browser-discovery">Wallet and browser discovery</h3>
+<p>The export references Chrome extension and local storage paths plus Brave, Opera,
+Opera GX and Yandex profiles. Wallet strings name Trezor Suite, Atomic Wallet, Trust
+Wallet and PancakeSwap, with MetaMask, Phantom, Electrum, Exodus, Coinbase Wallet and
+Ledger Live in the native image.</p>
+<p>An enabled clipper configuration supports a cryptocurrency theft objective. It does
+not establish an altered clipboard, an installed wallet, a transfer, or financial
+loss.</p>
+<h2 id="detection">Detection</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/rules/mal_xgandon_native/"><code>Mal_Xgandon_Native</code></a></td>
+<td>Decoded PE images</td>
+</tr>
+<tr>
+<td><a href="/rules/mal_xgandon_memory/"><code>Mal_Xgandon_Memory</code></a></td>
+<td>Process memory and strings exports</td>
+</tr>
+<tr>
+<td><a href="/rules/hunt_decimal_encoded_pe/"><code>Hunt_Decimal_Encoded_PE</code></a></td>
+<td>The text carrier, any family</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Mal_Xgandon_Native</code> is published as authored: it requires the configuration marker
+plus three of four protocol and build-path strings, with a PE header check. Testing
+confirms it fires correctly on a decoded image and holds back at two markers.</p>
+<p><strong>It has a deliberate scope limit worth stating plainly</strong>, because the case shows why
+it matters. The rule requires a PE header and its strings are ASCII-only, so it cannot
+match a live strings export or UTF-16 memory content — which is exactly where this
+case's only populated runtime evidence lived. The original notes record that the live
+strings export matched nothing, and this is why.</p>
+<p><code>Mal_Xgandon_Memory</code> fills that gap: no header requirement, <code>ascii wide</code> throughout,
+anchored on the configuration marker, the clipper object or the build path plus two
+corroborating strings, with a second branch for the configured hostnames. Tested to
+confirm it fires on UTF-16 content with no PE header and holds back on any single
+string or hostname alone.</p>
+<p>Combine the registration format and campaign tag when hunting memory. <strong>Do not hunt
+the tag alone</strong> — three characters will match anything.</p>
+<h2 id="prioritised-checks">Prioritised Checks</h2>
+<ol>
+<li><strong>Network.</strong> DNS, firewall and process-linked socket logs for both hostnames and
+   port 8080. Preserve timestamps and resolved addresses. This is also the fastest
+   route to the clipper-provenance question above.</li>
+<li><strong>Host.</strong> Hashes and signatures for the executable and both cache paths. Review
+   task registration, logon actions and user Run key changes.</li>
+<li><strong>Scope.</strong> Search for the wallet addresses and the shared token. Distinguish
+   analyst downloads from process-initiated traffic.</li>
+<li><strong>Response.</strong> For confirmed activity outside a lab, isolate under the incident
+   process, preserve evidence, and review any affected transfers.</li>
+</ol>
+<p>Avoid broad blocking of shared DDNS services or legitimate Windows filenames. Full
+paths and correlated events carry the evidence.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deobfuscate/Decode Files or Information</td>
+<td>T1140</td>
+<td>Decimal carrier decodes to a PE</td>
+</tr>
+<tr>
+<td>System Information Discovery</td>
+<td>T1082</td>
+<td>Populated registration record</td>
+</tr>
+<tr>
+<td>Masquerading: Match Legitimate Name or Location</td>
+<td>T1036.005</td>
+<td>Legitimate filenames in non-standard paths — strings only</td>
+</tr>
+<tr>
+<td>Scheduled Task/Job</td>
+<td>T1053.005</td>
+<td>Task XML present; registration unconfirmed</td>
+</tr>
+<tr>
+<td>Boot or Logon Autostart Execution: Registry Run Keys</td>
+<td>T1547.001</td>
+<td>Configuration specifies registry; no write observed</td>
+</tr>
+<tr>
+<td>Clipboard Data</td>
+<td>T1115</td>
+<td>Enabled configuration; no clipboard change observed</td>
+</tr>
+<tr>
+<td>Financial Theft</td>
+<td>T1657</td>
+<td>Objective supported; no transfer or loss established</td>
+</tr>
+<tr>
+<td>Process Injection</td>
+<td>T1055</td>
+<td><strong>Reserve</strong> — announced in strings, disabled in configuration</td>
+</tr>
+<tr>
+<td>Rootkit / Pre-OS Boot</td>
+<td>T1014, T1542</td>
+<td><strong>Reserve</strong> — announced in strings, disabled in configuration</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: an 836,096-byte native x64 PE recovered from a decimal-encoded carrier; a
+configuration block naming two DDNS hosts, port 8080 and the campaign tag, with
+rootkit, UEFI and elevation disabled; a populated host registration record assembled
+in memory; an enabled clipper configuration with eight wallet addresses; build paths
+naming the project.</p>
+<p>Not established: a successful C2 connection; that the registration was sent; where
+the wallet addresses came from; any clipboard modification, transfer or loss of
+funds; persistence file creation, task registration or registry writes; injection,
+rootkit, credential theft or firmware compromise; and the path from the
+<a href="/families/owljs-loader/">OwlJS loader</a> chain to the process examined here.</p>
+<p>What this case is really about is the distance between a capability list and an
+event. The binary announces screencast, shell access, file management, passkey
+enumeration, rootkit and UEFI functions — and a reader who stops at the string table
+walks away believing all of it happened. Two records were populated, and the
+configuration had deliberately switched several of the frightening ones off. The
+honest reading is narrower and more useful than the alarming one: this build was
+configured to profile a host and swap cryptocurrency addresses, and the capture shows
+it preparing to do the first of those.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Delivery chain documented separately: <a href="/families/owljs-loader/">OwlJS Loader</a></li>
+<li><a href="https://www.huntress.com/blog/malspam-to-loader-delivery-chain-analysis">Huntress — Inside .NET Loader Analysis: From Malspam to In-Memory Loader</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1036/005/">MITRE ATT&amp;CK — Masquerading: Match Legitimate Name or Location (T1036.005)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1115/">MITRE ATT&amp;CK — Clipboard Data (T1115)</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1657/">MITRE ATT&amp;CK — Financial Theft (T1657)</a></li>
+</ul>
+      </div>
+
+      <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
+      <div class="listing">
+        <a class="row" href="/rules/mal_xgandon_native/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_Xgandon_Native</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Triage rule for the decoded native x64 payload, requiring the configuration block marker plus three of four protocol and build-path strings. Requires a PE header, so it runs against decoded images and not against the decimal text carrier or a live strings export — use Mal_Xgandon_Memory for those.</p>
+        </a>
+        <a class="row" href="/rules/mal_xgandon_memory/">
+          <h3 class="mono" style="font-size:0.95rem">Mal_Xgandon_Memory</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Header-independent companion to Mal_Xgandon_Native, for process memory and strings exports where no PE header is present and strings may be UTF-16. Requires the configuration marker or a populated registration record, plus corroboration. Covers the one place the runtime evidence in this case actually lived, which the PE-anchored triage rules cannot reach.</p>
+        </a>
+        <a class="row" href="/rules/hunt_decimal_encoded_pe/">
+          <h3 class="mono" style="font-size:0.95rem">Hunt_Decimal_Encoded_PE</h3>
+          <p class="muted small" style="margin:0.5rem 0 0">Technique rule, not a family signature. Matches a text file whose contents are a Windows executable rendered as comma-separated decimal byte values, starting with 77,90 for the MZ signature. This carrier form defeats rules written for PE headers, because nothing in the file is a PE until it is decoded. Written while analysing the ITZ campaign, where both stages arrived this way, but it is campaign-independent.</p>
+        </a>
+      </div>
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
