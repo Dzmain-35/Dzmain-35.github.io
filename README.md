@@ -92,6 +92,41 @@ any particular set.
 Use it honestly — `suspected` and `unconfirmed` are what make the library worth
 citing.
 
+### Scrubbing: employer, internal tooling, customers
+
+**This is a public site, and every entry is written from work-product analysis.**
+Nothing in a family entry, a rule or a diagram identifies the employer, internal
+systems, or any customer. Scrub, every time, without being asked:
+
+- **Employer and org references.** Cofense, PDC / Phishing Defense Center, MPDR, and
+  any team or department name.
+- **Internal tooling.** MAD, YarWatch, ThreatHQ, internal dashboards and their
+  exports — product names, export identifiers, query syntax, screenshot and figure
+  references, and tool-generated filenames. Describe what the tool showed
+  ("the process summary recorded…"), never which tool showed it.
+- **Customers and clients.** Any organisation name, domain, ticket or case
+  identifier arriving with a submission. If a company label is the pivot, publish
+  the *pattern* and withhold the literal — see
+  [GestorMSP](src/content/families/gestormsp-rmm-abuse.md).
+- **Analysis environment.** Analyst VM hostnames and usernames, host IPs, machine
+  GUIDs, process identifiers, ephemeral ports, absolute capture timestamps, and
+  hashes of evidence copies. Keep the durable shape instead: intervals rather than
+  timestamps, record structure rather than field values, fixed listener ports rather
+  than ephemeral ones.
+
+The **homepage is the exception** — `src/content/site.yml` is Dylan's own CV and
+names Cofense, the PDC and MAD deliberately. The rule governs the research library,
+not the bio.
+
+Attacker-side artifacts are **not** scrubbed and are often the best indicators:
+developer build paths, self-reported agent types and lab branding chosen by the
+malware, operator infrastructure, and campaign tags.
+
+Third-party organisations that appear as **victims** — a compromised government host,
+a hacked small-business website — are a separate judgement. Publish the host and path
+because defenders need them, scope detection to the path, never block the parent
+domain, and say in the entry that the site owner is a second victim.
+
 ### Indicator defanging
 
 IPs, domains and URLs are defanged automatically at build time
