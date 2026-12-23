@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustDesk — WinBaseConsole — Dylan Main</title>
+<meta name="description" content="Rebranded RustDesk client running as SYSTEM against operator-controlled infrastructure, delivered under an installer named for a document-signing service. Configured for unattended access. The server answered; no session was observed.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="/assets/style.css?v=8d3580f022">
+<link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
+<link rel="canonical" href="https://dmain.co/families/rustdesk-winbaseconsole/">
+<meta property="og:title" content="RustDesk — WinBaseConsole — Dylan Main">
+<meta property="og:description" content="Rebranded RustDesk client running as SYSTEM against operator-controlled infrastructure, delivered under an installer named for a document-signing service. Configured for unattended access. The server answered; no session was observed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmain.co/families/rustdesk-winbaseconsole/">
+<meta property="og:image" content="https://dmain.co/assets/logo-512.png">
+<meta property="og:site_name" content="Dylan Main">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://dmain.co/assets/logo-512.png">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Dylan Main — home">
+      <img class="brand-mark" src="/assets/logo-512.png" alt="DMain" width="512" height="512">
+    </a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/families/">Families</a>
+<a href="/rules/">Rules</a>      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <a class="back" href="/families/">&larr; All families</a>
+
+    <div class="read">
+      <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap">
+        <h1 style="font-size:clamp(1.9rem,5vw,2.75rem);margin:0">RustDesk — WinBaseConsole</h1>
+        <span class="conf conf-suspected">Suspected</span>
+      </div>
+
+      <dl class="meta-grid">
+        <div><dt>Aliases</dt><dd>WinBaseConsole, WSafeService, RustDesk abuse</dd></div>
+        <div><dt>Category</dt><dd>Abused RMM Software</dd></div>
+        <div><dt>Platform</dt><dd>Windows</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-23</dd></div>
+      </dl>
+
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 830" class="flow" role="img"
+     aria-label="RustDesk WinBaseConsole flow: inferred installer, service running as SYSTEM, startup within ten milliseconds, a rendezvous server that replied, unattended-access configuration, and no observed session">
+  <title>WinBaseConsole deployment: what ran, what answered, and what was never observed</title>
+  <defs>
+    <marker id="rd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rd-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .rd-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .rd-out { fill:#09090d; stroke:#2a2a3a; stroke-width:1.5; stroke-dasharray:4 5; }
+    .rd-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .rd-dim { fill:#5a5e74; font-size:13px; font-weight:600; }
+    .rd-sub { fill:#8b8fa8; font-size:11px; }
+    .rd-sub2{ fill:#5a5e74; font-size:11px; }
+    .rd-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .rd-out-t{ fill:#5a5e74; font-size:10px; letter-spacing:0.18em; }
+    .rd-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#rd-arrow); }
+    .rd-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+  </style>
+
+  <rect class="rd-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="rd-sub" x="90" y="23">observed</text>
+  <rect class="rd-out" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="rd-sub" x="330" y="23">outside the capture</text>
+
+  <text class="rd-out-t" x="10" y="58">INFERRED</text>
+  <rect class="rd-out" x="10" y="66" width="600" height="62" rx="3"/>
+  <text class="rd-dim" x="26" y="90">Installer named for a document-signing service</text>
+  <text class="rd-sub2" x="26" y="110">delivery channel and package contents unverified &#183; the name conflicts with the function</text>
+  <path class="rd-line" d="M 310 128 L 310 154" stroke-dasharray="4 5"/>
+
+  <text class="rd-st" x="10" y="148">SERVICE</text>
+  <rect class="rd-box" x="10" y="156" width="600" height="62" rx="3"/>
+  <text class="rd-lbl" x="26" y="180">Rebranded RustDesk client runs as SYSTEM in --server mode</text>
+  <text class="rd-sub" x="26" y="200">self-reported build 2.1.7 &#183; 24 MB &#183; started by the service control manager</text>
+  <path class="rd-line" d="M 310 218 L 310 244"/>
+
+  <text class="rd-st" x="10" y="238">FIRST TEN MILLISECONDS</text>
+  <rect class="rd-box" x="10" y="246" width="600" height="80" rx="3"/>
+  <text class="rd-lbl" x="26" y="270">Named pipe &#183; UDP to the rendezvous host &#183; LAN discovery</text>
+  <text class="rd-sub" x="26" y="290">all three within ten milliseconds of service start &#8212; no user interaction,</text>
+  <text class="rd-sub" x="26" y="306">no prompt, nothing on screen</text>
+  <path class="rd-line" d="M 310 326 L 310 352"/>
+
+  <rect class="rd-hi" x="10" y="354" width="600" height="62" rx="3"/>
+  <text class="rd-lbl" x="26" y="378">One second later: the rendezvous server replied</text>
+  <text class="rd-tag" x="26" y="400">OPERATOR INFRASTRUCTURE IS LIVE AND REACHABLE</text>
+  <path class="rd-line" d="M 310 416 L 310 442"/>
+
+  <text class="rd-st" x="10" y="436">CONFIGURED INTENT</text>
+  <rect class="rd-hi" x="10" y="444" width="600" height="92" rx="3"/>
+  <text class="rd-lbl" x="26" y="468">Approval by password, not by a local click</text>
+  <text class="rd-sub" x="26" y="488">master password and device token set &#183; ordinary password left empty</text>
+  <text class="rd-sub" x="26" y="504">logon-screen password allowed &#183; privacy mode enabled</text>
+  <text class="rd-tag" x="26" y="526">CONFIGURED FOR ACCESS WITH NOBODY AT THE KEYBOARD</text>
+
+  <text class="rd-st" x="10" y="578">TRAFFIC, 28,924 BYTES TOTAL</text>
+  <rect class="rd-box" x="10" y="586" width="600" height="80" rx="3"/>
+  <text class="rd-sub" x="26" y="610">HTTPS to the management host &#8212; 28,796 bytes</text>
+  <rect x="26" y="620" width="568" height="10" rx="2" fill="#e63946" opacity="0.75"/>
+  <text class="rd-sub" x="26" y="650">RustDesk rendezvous and NAT-test ports &#8212; 128 bytes</text>
+  <rect x="26" y="658" width="3" height="4" rx="1" fill="#8b8fa8"/>
+
+  <text class="rd-out-t" x="10" y="700">NOT OBSERVED</text>
+  <rect class="rd-out" x="10" y="708" width="600" height="68" rx="3"/>
+  <text class="rd-dim" x="26" y="732">Enrollment outcome &#183; operator login &#183; screen control &#183; file transfer</text>
+  <text class="rd-sub2" x="26" y="752">no relay session &#183; the relay port carried no traffic at all</text>
+  <text class="rd-sub2" x="26" y="768">byte counts alone establish no data theft</text>
+
+  <text class="rd-sub" x="10" y="812">The client registered its presence and the server answered. Nothing shows a session.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Sample Hashes</h2>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Installer, named for a document-signing service</span>
+<code class="sample-ext">.msi</code><span class="sample-size">7,176,192 bytes (6.84 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>8a043587a9d62c13944f86d0d38dd982c5cd11c3bccf9d8c771b640e7bbbf58b</code></dd>
+            <dt>MD5</dt><dd><code>6c1d6b700eab2114a1a6fd634dc9e2c0</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">Rebranded RustDesk client, observed running as SYSTEM</span>
+<code class="sample-ext">.exe</code><span class="sample-size">24,232,448 bytes (23.11 MB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>86ca3722ea6d3c61cadbd8e55a7906eaa57fded16d12adb0d10de1b4b445a79c</code></dd>
+            <dt>MD5</dt><dd><code>a0282e27ed145a9646af45794000ca94</code></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h2 id="overview">Overview</h2>
+<p><a href="https://rustdesk.com/">RustDesk</a> is open-source remote desktop software supporting
+screen control, file transfer and clipboard sharing. This deployment is a <strong>rebranded
+client</strong> — branded <code>WinBaseConsole</code>, installed as <code>WSafeService.exe</code> — running as
+<code>NT AUTHORITY\SYSTEM</code> against infrastructure the operator controls.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The binary is RustDesk</td>
+<td><strong>High confidence.</strong> Assignment flags match the source; the runtime log names RustDesk source files.</td>
+</tr>
+<tr>
+<td>The infrastructure is live</td>
+<td><strong>Observed.</strong> The rendezvous server replied in 414 ms.</td>
+</tr>
+<tr>
+<td>It was configured for unattended access</td>
+<td><strong>Observed in the recovered configuration.</strong></td>
+</tr>
+<tr>
+<td>The deployment is unauthorized</td>
+<td><strong>Suspected.</strong> See below — authorization is not visible from the endpoint.</td>
+</tr>
+<tr>
+<td>Anyone actually connected</td>
+<td><strong>Not established.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>suspected</code> badge refers to the deployment, not the software. RustDesk is
+identified with certainty.</p>
+<h2 id="why-this-reads-as-malicious">Why This Reads as Malicious</h2>
+<p>Rebranding is <strong>not</strong> the signal. RustDesk explicitly supports white-labelling for
+self-hosted and managed deployments, so a client branded for a provider is ordinary.
+Custom rendezvous and relay servers are likewise a documented, supported
+configuration.</p>
+<p>Three things together are what do not fit an authorized deployment:</p>
+<ol>
+<li><strong>The installer is named for a document-signing service.</strong> A remote access client
+   has no reason to arrive under that name. Nothing else in this case conflicts with
+   its own function the way the filename does.</li>
+<li><strong>The configuration removes the human from the approval loop</strong> — detailed below.</li>
+<li><strong>No public product exists under this brand.</strong> A search for the branding returned
+   no commercial product or provider. That is a null result rather than proof, and a
+   small provider's internal branding would look the same.</li>
+</ol>
+<p><strong>Authorization cannot be settled from the endpoint.</strong> As with every abused-RMM case
+in this library, the question is not whether the binary is malicious — it is whether
+this enrollment belonged here, and that is answered against deployment records, not
+against the host.</p>
+<h2 id="the-configuration-is-the-intent-evidence">The Configuration Is the Intent Evidence</h2>
+<p>This is the clearest statement of purpose in the case. Recovered from memory:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>approve-mode</code></td>
+<td><code>password</code></td>
+<td>Connections are approved by password — <strong>no local user clicks Accept</strong></td>
+</tr>
+<tr>
+<td><code>master-password</code></td>
+<td>populated</td>
+<td>Set</td>
+</tr>
+<tr>
+<td><code>device-token</code></td>
+<td>populated</td>
+<td>Set</td>
+</tr>
+<tr>
+<td>ordinary password</td>
+<td><strong>empty</strong></td>
+<td>The normal per-session password was not used</td>
+</tr>
+<tr>
+<td><code>allow-logon-screen-password</code></td>
+<td><code>Y</code></td>
+<td>Access is possible <strong>at the logon screen</strong>, before anyone signs in</td>
+</tr>
+<tr>
+<td><code>enable-privacy-mode</code></td>
+<td><code>Y</code></td>
+<td>The local screen can be blanked during a session</td>
+</tr>
+<tr>
+<td><code>allow-auto-update</code></td>
+<td><code>Y</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>allow-hide-cm</code></td>
+<td><code>N</code></td>
+<td>The connection manager window is <em>not</em> hidden</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read together: someone configured this so that <strong>no one at the keyboard has to
+approve a connection, and no one needs to be signed in for a connection to happen.</strong>
+That is the definition of unattended access, and it is a deliberate configuration
+choice rather than a default.</p>
+<p>Two honest qualifications. The accepted password type is unknown, and the custom
+authentication logic behind the populated master-password and device-token fields is
+unverified — so <em>how</em> approval works here is not established, only that it bypasses a
+local click. And <strong>no event shows privacy mode actually in use</strong>; <code>allow-hide-cm</code> being
+left off is mildly inconsistent with a stealth configuration, which is worth noting
+rather than explaining away.</p>
+<p>Credential values are withheld. They are credentials, not identifiers, and publishing
+one distributes a capability — see the
+<a href="https://github.com/Dzmain-35/Dzmain-35.github.io#identifiers-vs-credentials">identifiers vs. credentials</a>
+convention.</p>
+<h2 id="execution">Execution</h2>
+<pre><code class="language-text">C:\Program Files\WSafeService\WSafeService.exe --server
+</code></pre>
+<p>The capture begins at the Windows service tree. The client ran as <code>SYSTEM</code> and
+reported build <code>2.1.7+2026-12-03 21:42</code> — <strong>a self-reported string</strong>, not a verified
+build.</p>
+<p>Within <strong>ten milliseconds</strong> of service start the client had opened its IPC named pipe
+at <code>\\.\pipe\WinBaseConsole\query</code>, begun UDP communication with the rendezvous host
+on 21116, and started its LAN discovery listener. About a second later it recorded a
+rendezvous response time of 414.742 ms.</p>
+<p>That timing matters more than it looks. All of it happens at service start, with no
+user interaction, no prompt and nothing on screen. <strong>A remote access client that
+reaches its control infrastructure before anyone has logged in is operating exactly
+as unattended-access software is meant to</strong> — which is why the authorization question
+is the whole case.</p>
+<p><code>cmd.exe</code>, <code>conhost.exe</code> and <code>taskkill.exe</code> are listed as exited. <strong>The capture does
+not identify what <code>taskkill</code> targeted.</strong> A <code>SoftwareSASGeneration</code> registry command
+and a taskkill target appear as static strings; execution of those exact commands is
+unverified.</p>
+<p>Process identifiers, the analysis host name and its address are not published.</p>
+<h2 id="artifacts">Artifacts</h2>
+<pre><code class="language-text">C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\WinBaseConsole\
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relative path</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config\WinBaseConsole.toml</code></td>
+<td>4 renames; last temporary write 982 bytes</td>
+</tr>
+<tr>
+<td><code>config\WinBaseConsole2.toml</code></td>
+<td>23 renames; last temporary write 1,032 bytes</td>
+</tr>
+<tr>
+<td><code>log\server\WSafeService_rCURRENT.log</code></td>
+<td>3,121 bytes written</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 27 renames are <strong>two configuration files being replaced repeatedly</strong> — RustDesk
+writes configuration atomically by writing a temporary file and renaming it over the
+original, so a high rename count on a small TOML in a service profile is a usable
+behavioural signal in its own right.</p>
+<p>The configuration lives under the <strong>LocalService</strong> profile while the runtime log
+identifies <strong>SYSTEM</strong> as the process account. Both are worth recording; they describe
+storage location and execution context respectively, and they are not in conflict.</p>
+<p><strong>The log is the highest-value artifact not yet read.</strong> At 3,121 bytes it is small,
+and it is where peer IDs, authentication results and session times would appear — the
+exact evidence needed to settle whether anyone connected.</p>
+<h2 id="operator-console-labels">Operator Console Labels</h2>
+<p>The client carried its assignment into the operator's own console:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address book</td>
+<td><code>WinBase Client</code></td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>Client Group</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>Client Workstation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are <strong>operator-chosen labels</strong> and good pivots — they appear in every endpoint
+the same operator enrolls with the same strategy, so they scope an investigation
+across hosts. The device alias and note carried a generated per-endpoint identifier,
+which is <strong>withheld</strong>: it identifies one machine inside the operator's address book
+and matches nothing elsewhere.</p>
+<h2 id="network">Network</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rs-ny[.]winbaseconsole[.]com</code></td>
+<td>Rendezvous and relay host — 6 DNS events</td>
+</tr>
+<tr>
+<td><code>api[.]winbaseconsole[.]com</code></td>
+<td>Management host — 10 DNS events</td>
+</tr>
+<tr>
+<td><code>185[.]197[.]194[.]7</code></td>
+<td>Both names resolve here</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Events</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>443</td>
+<td>5</td>
+<td>28,796</td>
+</tr>
+<tr>
+<td>21116</td>
+<td>2</td>
+<td>114</td>
+</tr>
+<tr>
+<td>21115</td>
+<td>1</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Over 99% of the traffic was HTTPS to the management host.</strong> The RustDesk protocol
+ports carried 128 bytes between them — consistent with registration and a NAT-type
+test, and nothing more. Memory held <code>/api/heartbeat</code> and <code>/api/sysinfo</code> URLs for the
+management host plus a separate <code>POST /api/register.php</code> string. HTTP 200 and 404
+strings cannot be tied to individual requests, and <strong>byte counts alone establish no
+data theft.</strong></p>
+<p><strong>Port 21117 — the relay port — carried no traffic at all</strong>, which independently
+supports the absence of a relay session.</p>
+<blockquote>
+<p><strong>21115 and 21116 are stock RustDesk ports</strong>, not operator choices: 21115 is the
+NAT type test and 21116 carries ID registration and heartbeat. Detection built on
+these ports alone will match every legitimate RustDesk deployment. Pair them with
+the hostnames or the process.</p>
+</blockquote>
+<p><strong>Check IP ownership before broad blocking.</strong> A single address serving both names may
+be shared hosting, in which case blocking it reaches further than intended.</p>
+<h2 id="indicator-handling">Indicator Handling</h2>
+<p><strong>This entry breaks the pattern of the other abused-RMM cases here</strong>, and the
+difference matters.</p>
+<p>In <a href="/families/breeze-rmm-abuse/">Breeze</a>, <a href="/families/netlock-rmm-abuse/">NetLock</a>,
+<a href="/families/gestormsp-rmm-abuse/">GestorMSP</a> and <a href="/families/swif-mdm-abuse/">Swif</a>,
+the hashes were <strong>unmodified vendor binaries</strong> — correlation keys only, never block
+indicators, because blocking them breaks the product for everyone legitimately
+running it.</p>
+<p>Here, both hashes are <strong>operator-specific builds</strong>: a rebranded client and a
+custom-packaged installer. Neither is a stock RustDesk release, so blocking them does
+not affect anyone else's RustDesk. In an environment where the deployment is
+unauthorized, these are usable block indicators.</p>
+<p>The decision is still authorization rather than the binary — but the blast radius of
+getting it wrong is far smaller than in the entries above.</p>
+<h3 id="not-indicators">Not indicators</h3>
+<ul>
+<li><strong>Public STUN lookups.</strong> Google, Cloudflare and Nextcloud STUN servers appear in
+  the traffic. These are public NAT-traversal infrastructure used by essentially
+  every WebRTC application. <strong>Exclude as standalone indicators.</strong></li>
+<li><strong>The tool and VM registry reads.</strong> <code>KProcessHacker3</code>, <code>PROCMON23</code>, <code>vmhgfs</code>,
+  <code>vmmouse</code> and <code>VMTools</code> look like sandbox and analysis-tool detection. <strong>They all
+  targeted Performance subkeys</strong> — which is what ordinary performance-counter
+  enumeration does. Evasion is unconfirmed, and this is a good false lead to have
+  caught before it became a finding.</li>
+<li><strong>RustDesk itself</strong>, its source filenames, its standard ports, and the TOML
+  configuration format. All are the legitimate product.</li>
+</ul>
+<h2 id="static-detection-leads">Static Detection Leads</h2>
+<p>For file triage, pair the <code>WinBaseConsole</code> branding — 34 static string occurrences,
+and both configuration filenames — with <code>RuntimeBroker_WinSafeService.exe</code> and the
+assignment flags <code>--address_book_name</code>, <code>--device_group_name</code> and <code>--strategy_name</code>.</p>
+<p>The runtime log names <code>rendezvous_mediator.rs</code> and <code>core_main.rs</code>, which is what
+establishes RustDesk lineage rather than merely resembling it.</p>
+<p>For hunting, prioritise <strong>matches across multiple signals</strong>: <code>WSafeService.exe
+--server</code> correlated with the <code>WinBaseConsole</code> named pipe, the TOML write-and-rename
+pattern, or traffic to the listed address. Any one alone is weak.</p>
+<h2 id="response">Response</h2>
+<p>If unauthorized: isolate the endpoint and preserve the service definition, logs and
+configuration securely. Review service installation events, installer records and
+remote session history. Remove the client and revoke exposed access credentials under
+incident response procedures.</p>
+<p>Confirming persistence needs one more thing: service execution is established, but
+<strong>automatic startup after reboot requires the service configuration or a subsequent
+boot record.</strong> Neither was supplied.</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>ID</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote Access Tools: Remote Desktop Software</td>
+<td>T1219.002</td>
+<td>Client confirmed running</td>
+</tr>
+<tr>
+<td>Create or Modify System Process: Windows Service</td>
+<td>T1543.003</td>
+<td>Execution confirmed; auto-start unverified</td>
+</tr>
+<tr>
+<td>Masquerading: Match Legitimate Name or Location</td>
+<td>T1036.005</td>
+<td>Installer named for an unrelated service</td>
+</tr>
+<tr>
+<td>System Services: Service Execution</td>
+<td>T1569.002</td>
+<td>Observed</td>
+</tr>
+<tr>
+<td>Proxy: External Proxy</td>
+<td>T1090.002</td>
+<td>Relay configured; <strong>no relay session observed</strong></td>
+</tr>
+<tr>
+<td>Virtualization/Sandbox Evasion</td>
+<td>T1497</td>
+<td><strong>Reserve</strong> — the registry reads are explained by counter enumeration</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="assessment">Assessment</h2>
+<p>Confirmed: a rebranded RustDesk client running as SYSTEM in server mode; an IPC named
+pipe, rendezvous UDP traffic and LAN discovery all within ten milliseconds of start;
+a rendezvous server that replied; two configuration files rewritten 27 times; a
+configuration set for password approval with logon-screen access and privacy mode
+enabled; DNS and traffic to two operator hostnames on one address.</p>
+<p>Not established: that the deployment was unauthorized; successful enrollment; any
+operator login, screen control or file transfer; the delivery channel or installer
+contents; automatic startup after reboot; what <code>taskkill</code> targeted; whether privacy
+mode was ever used; and whether the static registry and SAS-generation commands ever
+executed.</p>
+<p>The distinction worth carrying out of this case is between <strong>capability, intent and
+action</strong>. RustDesk supplies the capability and does so legitimately. The
+configuration supplies the intent, and it is unusually legible here — someone
+deliberately arranged for connections that need no local approval and no logged-in
+user. What is missing is the action: the server answered, and then nothing in the
+capture shows anyone walking through the door that was held open. The 3,121-byte log
+is where that answer lives.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://rustdesk.com/docs/en/self-host/client-configuration/advanced-settings/">RustDesk — advanced client settings</a></li>
+<li><a href="https://rustdesk.com/docs/en/self-host/">RustDesk — self-hosting and server ports</a></li>
+<li><a href="https://github.com/rustdesk/rustdesk/blob/master/src/core_main.rs">RustDesk — assignment flags in <code>core_main.rs</code></a></li>
+<li><a href="https://attack.mitre.org/techniques/T1219/002/">MITRE ATT&amp;CK — Remote Access Tools: Remote Desktop Software (T1219.002)</a></li>
+<li>Other abused-RMM entries: <a href="/families/breeze-rmm-abuse/">Breeze</a> · <a href="/families/netlock-rmm-abuse/">NetLock</a> · <a href="/families/gestormsp-rmm-abuse/">GestorMSP</a> · <a href="/families/swif-mdm-abuse/">Swif</a></li>
+</ul>
+      </div>
+
+
+      <div class="notice">
+        Indicators above are defanged and reflect the specific sample and campaign analyzed.
+        Treat them as campaign indicators rather than universal family identifiers, and validate
+        any derived signature against additional malicious and benign samples.
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>&copy; 2026 Dylan Main. Built with precision.</div>
+    <div class="foot-links">
+      <a href="https://github.com/Dzmain-35">GitHub</a>
+      <a href="https://www.linkedin.com/in/dylan-main-5b1000116/">LinkedIn</a>
+      <a href="mailto:dylan@dmain.co">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

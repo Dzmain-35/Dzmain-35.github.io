@@ -15,6 +15,14 @@
     <category term="Loader"/>
   </entry>
   <entry>
+    <title>RustDesk — WinBaseConsole</title>
+    <link href="https://dmain.co/families/rustdesk-winbaseconsole/"/>
+    <id>https://dmain.co/families/rustdesk-winbaseconsole/</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Rebranded RustDesk client running as SYSTEM against operator-controlled infrastructure, delivered under an installer named for a document-signing service. Configured for unattended access. The server answered; no session was observed.</summary>
+    <category term="Abused RMM Software"/>
+  </entry>
+  <entry>
     <title>Xgandon</title>
     <link href="https://dmain.co/families/xgandon/"/>
     <id>https://dmain.co/families/xgandon/</id>

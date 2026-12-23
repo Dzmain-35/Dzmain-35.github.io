@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 830" class="flow" role="img"
+     aria-label="RustDesk WinBaseConsole flow: inferred installer, service running as SYSTEM, startup within ten milliseconds, a rendezvous server that replied, unattended-access configuration, and no observed session">
+  <title>WinBaseConsole deployment: what ran, what answered, and what was never observed</title>
+  <defs>
+    <marker id="rd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rd-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .rd-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .rd-out { fill:#09090d; stroke:#2a2a3a; stroke-width:1.5; stroke-dasharray:4 5; }
+    .rd-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .rd-dim { fill:#5a5e74; font-size:13px; font-weight:600; }
+    .rd-sub { fill:#8b8fa8; font-size:11px; }
+    .rd-sub2{ fill:#5a5e74; font-size:11px; }
+    .rd-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .rd-out-t{ fill:#5a5e74; font-size:10px; letter-spacing:0.18em; }
+    .rd-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#rd-arrow); }
+    .rd-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+  </style>
+
+  <rect class="rd-box" x="10" y="8" width="70" height="22" rx="3"/>
+  <text class="rd-sub" x="90" y="23">observed</text>
+  <rect class="rd-out" x="250" y="8" width="70" height="22" rx="3"/>
+  <text class="rd-sub" x="330" y="23">outside the capture</text>
+
+  <text class="rd-out-t" x="10" y="58">INFERRED</text>
+  <rect class="rd-out" x="10" y="66" width="600" height="62" rx="3"/>
+  <text class="rd-dim" x="26" y="90">Installer named for a document-signing service</text>
+  <text class="rd-sub2" x="26" y="110">delivery channel and package contents unverified &#183; the name conflicts with the function</text>
+  <path class="rd-line" d="M 310 128 L 310 154" stroke-dasharray="4 5"/>
+
+  <text class="rd-st" x="10" y="148">SERVICE</text>
+  <rect class="rd-box" x="10" y="156" width="600" height="62" rx="3"/>
+  <text class="rd-lbl" x="26" y="180">Rebranded RustDesk client runs as SYSTEM in --server mode</text>
+  <text class="rd-sub" x="26" y="200">self-reported build 2.1.7 &#183; 24 MB &#183; started by the service control manager</text>
+  <path class="rd-line" d="M 310 218 L 310 244"/>
+
+  <text class="rd-st" x="10" y="238">FIRST TEN MILLISECONDS</text>
+  <rect class="rd-box" x="10" y="246" width="600" height="80" rx="3"/>
+  <text class="rd-lbl" x="26" y="270">Named pipe &#183; UDP to the rendezvous host &#183; LAN discovery</text>
+  <text class="rd-sub" x="26" y="290">all three within ten milliseconds of service start &#8212; no user interaction,</text>
+  <text class="rd-sub" x="26" y="306">no prompt, nothing on screen</text>
+  <path class="rd-line" d="M 310 326 L 310 352"/>
+
+  <rect class="rd-hi" x="10" y="354" width="600" height="62" rx="3"/>
+  <text class="rd-lbl" x="26" y="378">One second later: the rendezvous server replied</text>
+  <text class="rd-tag" x="26" y="400">OPERATOR INFRASTRUCTURE IS LIVE AND REACHABLE</text>
+  <path class="rd-line" d="M 310 416 L 310 442"/>
+
+  <text class="rd-st" x="10" y="436">CONFIGURED INTENT</text>
+  <rect class="rd-hi" x="10" y="444" width="600" height="92" rx="3"/>
+  <text class="rd-lbl" x="26" y="468">Approval by password, not by a local click</text>
+  <text class="rd-sub" x="26" y="488">master password and device token set &#183; ordinary password left empty</text>
+  <text class="rd-sub" x="26" y="504">logon-screen password allowed &#183; privacy mode enabled</text>
+  <text class="rd-tag" x="26" y="526">CONFIGURED FOR ACCESS WITH NOBODY AT THE KEYBOARD</text>
+
+  <text class="rd-st" x="10" y="578">TRAFFIC, 28,924 BYTES TOTAL</text>
+  <rect class="rd-box" x="10" y="586" width="600" height="80" rx="3"/>
+  <text class="rd-sub" x="26" y="610">HTTPS to the management host &#8212; 28,796 bytes</text>
+  <rect x="26" y="620" width="568" height="10" rx="2" fill="#e63946" opacity="0.75"/>
+  <text class="rd-sub" x="26" y="650">RustDesk rendezvous and NAT-test ports &#8212; 128 bytes</text>
+  <rect x="26" y="658" width="3" height="4" rx="1" fill="#8b8fa8"/>
+
+  <text class="rd-out-t" x="10" y="700">NOT OBSERVED</text>
+  <rect class="rd-out" x="10" y="708" width="600" height="68" rx="3"/>
+  <text class="rd-dim" x="26" y="732">Enrollment outcome &#183; operator login &#183; screen control &#183; file transfer</text>
+  <text class="rd-sub2" x="26" y="752">no relay session &#183; the relay port carried no traffic at all</text>
+  <text class="rd-sub2" x="26" y="768">byte counts alone establish no data theft</text>
+
+  <text class="rd-sub" x="10" y="812">The client registered its presence and the server answered. Nothing shows a session.</text>
+</svg>
