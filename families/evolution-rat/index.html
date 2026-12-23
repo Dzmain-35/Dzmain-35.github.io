@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolution RAT — Dylan Main</title>
-<meta name="description" content="Commercially distributed .NET remote access trojan with a native hidden-desktop component. Delivered by a Spanish-language judicial-summons lure through a script chain that reconstructs an AES-encrypted stage from 63 environment variables and compiles it at runtime, leaving RegSvcs.exe as the suspected payload host.">
+<meta name="description" content="Commercially distributed .NET remote access trojan with a native hidden-desktop component, delivered by Spanish-language judicial lures through a script chain that recovers an encrypted stage and compiles it at runtime. Two samples two months apart changed their staging entirely while keeping the same core; the December sample confirmed RegSvcs.exe as the payload host by memory scan.">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
 <link rel="canonical" href="https://dmain.co/families/evolution-rat/">
 <meta property="og:title" content="Evolution RAT — Dylan Main">
-<meta property="og:description" content="Commercially distributed .NET remote access trojan with a native hidden-desktop component. Delivered by a Spanish-language judicial-summons lure through a script chain that reconstructs an AES-encrypted stage from 63 environment variables and compiles it at runtime, leaving RegSvcs.exe as the suspected payload host.">
+<meta property="og:description" content="Commercially distributed .NET remote access trojan with a native hidden-desktop component, delivered by Spanish-language judicial lures through a script chain that recovers an encrypted stage and compiles it at runtime. Two samples two months apart changed their staging entirely while keeping the same core; the December sample confirmed RegSvcs.exe as the payload host by memory scan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dmain.co/families/evolution-rat/">
 <meta property="og:image" content="https://dmain.co/assets/logo-512.png">
@@ -56,15 +56,114 @@
         <div><dt>Aliases</dt><dd>Evolution</dd></div>
         <div><dt>Category</dt><dd>Remote Access Trojan (RAT)</dd></div>
         <div><dt>Platform</dt><dd>Windows / .NET</dd></div>
-        <div><dt>Latest analysis</dt><dd>2026-10-22</dd></div>
+        <div><dt>Latest analysis</dt><dd>2026-12-23</dd></div>
       </dl>
 
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 760" class="flow" role="img"
+     aria-label="Evolution RAT, two samples two months apart: the staging mechanism changed completely while the delivery theme, runtime compilation, host process and persistence stayed the same">
+  <title>Evolution RAT: what changed and what held across two samples</title>
+  <defs>
+    <marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ev-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .ev-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .ev-ok  { fill:#0d0d14; stroke:#3f8f5f; stroke-width:1.5; }
+    .ev-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .ev-sub { fill:#8b8fa8; font-size:11px; }
+    .ev-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .ev-ok-t{ fill:#5fbf85; font-size:10px; letter-spacing:0.1em; }
+    .ev-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#ev-arrow); }
+    .ev-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+    .ev-hd  { fill:#8b8fa8; font-size:11px; font-weight:600; letter-spacing:0.1em; }
+  </style>
+
+  <text class="ev-hd" x="150" y="28">OCTOBER 2026</text>
+  <text class="ev-hd" x="400" y="28">DECEMBER 2026</text>
+
+  <text class="ev-st" x="10" y="60">ENTRY POINT</text>
+  <rect class="ev-hi" x="140" y="68" width="215" height="52" rx="3"/>
+  <text class="ev-lbl" x="154" y="92" style="font-size:12px">.wsf script</text>
+  <text class="ev-sub" x="154" y="110">judicial summons lure</text>
+  <rect class="ev-hi" x="375" y="68" width="235" height="52" rx="3"/>
+  <text class="ev-lbl" x="389" y="92" style="font-size:12px">.js script</text>
+  <text class="ev-sub" x="389" y="110">criminal complaint lure</text>
+
+  <text class="ev-st" x="10" y="148">STAGE RECOVERY</text>
+  <rect class="ev-hi" x="140" y="156" width="215" height="76" rx="3"/>
+  <text class="ev-lbl" x="154" y="180" style="font-size:12px">63 environment variables</text>
+  <text class="ev-sub" x="154" y="200">reassembled, then</text>
+  <text class="ev-sub" x="154" y="216">AES-256 ECB decrypt</text>
+  <rect class="ev-hi" x="375" y="156" width="235" height="76" rx="3"/>
+  <text class="ev-lbl" x="389" y="180" style="font-size:12px">local .xhtml files</text>
+  <text class="ev-sub" x="389" y="200">marked block, repeating</text>
+  <text class="ev-sub" x="389" y="216">32-byte XOR key</text>
+
+  <text class="ev-st" x="10" y="260">C2 HOST</text>
+  <rect class="ev-hi" x="140" y="268" width="215" height="52" rx="3"/>
+  <text class="ev-sub" x="154" y="290">envio20oct[.]duckdns[.]org</text>
+  <text class="ev-sub" x="154" y="308">port 1010</text>
+  <rect class="ev-hi" x="375" y="268" width="235" height="52" rx="3"/>
+  <text class="ev-sub" x="389" y="290">envio8-9[.]duckdns[.]org</text>
+  <text class="ev-sub" x="389" y="308">port not recorded</text>
+
+  <text class="ev-tag" x="10" y="352">EVERYTHING ABOVE ROTATED BETWEEN SAMPLES</text>
+
+  <line x1="10" y1="368" x2="610" y2="368" stroke="#1e1e2e" stroke-width="1"/>
+
+  <text class="ev-ok-t" x="10" y="396">EVERYTHING BELOW HELD ACROSS BOTH</text>
+
+  <rect class="ev-ok" x="10" y="410" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="434">Spanish-language judicial lure, Latin American target</text>
+  <text class="ev-sub" x="26" y="452">a legal document the recipient would feel obliged to open</text>
+
+  <rect class="ev-ok" x="10" y="472" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="496">Hidden PowerShell, then runtime C# compilation</text>
+  <text class="ev-sub" x="26" y="514">csc.exe and cvtres.exe &#183; no payload binary ever written durably</text>
+
+  <rect class="ev-ok" x="10" y="534" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="558">RegSvcs.exe as the payload host</text>
+  <text class="ev-sub" x="26" y="576">a legitimate .NET utility, running with the payload resident in it</text>
+
+  <rect class="ev-ok" x="10" y="596" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="620">Startup-folder VBScript persistence</text>
+  <text class="ev-sub" x="26" y="638">a per-run token shared across the dropped artifacts</text>
+
+  <text class="ev-sub" x="10" y="686">Detection built on the encoding mechanism or the C2 host would have expired in</text>
+  <text class="ev-sub" x="10" y="706">two months. Detection built on the lower four would have caught both samples.</text>
+  <text class="ev-sub" x="10" y="734">The October entry called RegSvcs a suspected host. December confirmed it.</text>
+</svg>
+
+        <figcaption>Execution flow. Sizes are this sample's; indicators are defanged.</figcaption>
+      </figure>
 
       <div class="prose">
         <h2>Sample Hashes</h2>
         <div class="sample">
           <div class="sample-head">
-            <span class="sample-role">Associated archive sharing the script&#39;s basename; contents not inspected</span>
+            <span class="sample-role">DEC 2026 — initial executed script (criminal-complaint lure)</span>
+<code class="sample-ext">.js</code><span class="sample-size">4,508 bytes (4.40 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>9a9269154f0ea9a31fd9d3c0a9f9b92a30bcfa5e4e78e3c79eb474ad545e9236</code></dd>
+            <dt>MD5</dt><dd><code>0708b97d784166f2301f7264fdee6619</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">DEC 2026 — archive sharing the script&#39;s basename</span>
+<code class="sample-ext">.zip</code><span class="sample-size">4,750 bytes (4.64 KB)</span>          </div>
+          <dl class="hash-list">
+            <dt>SHA-256</dt><dd><code>7cc2eef5fdbdc5bc91f0516ea1bb33340866799c9631bceca17d6145a5b8426a</code></dd>
+            <dt>MD5</dt><dd><code>c5b56a90726a269faa7d181fe94ad9ee</code></dd>
+          </dl>
+        </div>
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-role">OCT 2026 — archive sharing the script&#39;s basename; contents not inspected</span>
 <code class="sample-ext">.zip</code><span class="sample-size">5,126 bytes (5.01 KB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>5989eecd39f308f5d2097c6a7a047a989430d6464a4755d08be317c73d8414af</code></dd>
@@ -73,7 +172,7 @@
         </div>
         <div class="sample">
           <div class="sample-head">
-            <span class="sample-role">Initial executed script (confirmed entry point); later self-deleted</span>
+            <span class="sample-role">OCT 2026 — initial executed script (confirmed entry point); later self-deleted</span>
 <code class="sample-ext">.wsf</code><span class="sample-size">4,904 bytes (4.79 KB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>987665931f3800daf80cd3b59eb49410a98c3b737cb9fbbd3b8742b072a1b9d8</code></dd>
@@ -82,7 +181,7 @@
         </div>
         <div class="sample">
           <div class="sample-head">
-            <span class="sample-role">Associated artifact deleted alongside the entry point; loading role unverified</span>
+            <span class="sample-role">OCT 2026 — artifact deleted alongside the entry point; loading role unverified</span>
 <code class="sample-ext">.xhtml</code><span class="sample-size">4,231,387 bytes (4.04 MB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>3063eb0e24fcee1c298dfec3f0c777069cb96b77aee0259adef42de23f20b0d9</code></dd>
@@ -91,7 +190,7 @@
         </div>
         <div class="sample">
           <div class="sample-head">
-            <span class="sample-role">Decoy document opened in Chrome</span>
+            <span class="sample-role">OCT 2026 — decoy document opened in Chrome</span>
 <code class="sample-ext">.html</code><span class="sample-size">27,677 bytes (27.03 KB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>60304b5b7aeb6ebba66f080f09101087c81eb6ada6e9181b17b67b00af0bf9cb</code></dd>
@@ -100,7 +199,7 @@
         </div>
         <div class="sample">
           <div class="sample-head">
-            <span class="sample-role">Startup-folder persistence script</span>
+            <span class="sample-role">OCT 2026 — startup-folder persistence script</span>
 <code class="sample-ext">.vbs</code><span class="sample-size">3,588 bytes (3.50 KB)</span>          </div>
           <dl class="hash-list">
             <dt>SHA-256</dt><dd><code>ae8d72f58bf6dc9bd4de4592e55aa1d15d9d2e3f90cd50e21e8f85ae2b72777c</code></dd>
@@ -124,6 +223,159 @@ separates the two throughout.</p>
 <p>A native component sits alongside the .NET loader chain. The HVNC strings are C-style
 format strings and reference a user-mode hooking library, which places that code
 outside the managed payload.</p>
+<h2 id="sample-log">Sample Log</h2>
+<p>Two samples, two months apart. The comparison is the most useful thing in this entry,
+because it separates the indicators that rot from the ones that hold.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>October 2026</th>
+<th>December 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lure</td>
+<td>Judicial summons</td>
+<td>Criminal complaint — Colombian judicial branding</td>
+</tr>
+<tr>
+<td>Entry point</td>
+<td><code>.wsf</code> via <code>wscript.exe</code></td>
+<td><code>.js</code> via <code>wscript.exe</code></td>
+</tr>
+<tr>
+<td>Stage recovery</td>
+<td>63 environment variables, AES-256 ECB</td>
+<td>Local <code>.xhtml</code> files, repeating 32-byte XOR</td>
+</tr>
+<tr>
+<td>C2</td>
+<td><code>envio20oct[.]duckdns[.]org</code>, port 1010</td>
+<td><code>envio8-9[.]duckdns[.]org</code>, port not recorded</td>
+</tr>
+<tr>
+<td>Payload host</td>
+<td><code>RegSvcs.exe</code> — <strong>suspected</strong></td>
+<td><code>RegSvcs.exe</code> — <strong>confirmed by memory scan</strong></td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Startup-folder <code>.vbs</code></td>
+<td>Startup-folder <code>.vbs</code></td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td><code>csc.exe</code> at runtime</td>
+<td><code>csc.exe</code> + <code>cvtres.exe</code> at runtime</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The staging changed completely; the core did not.</strong> Detection built on the
+environment-variable trick, the AES key or the October C2 host would have expired
+within two months. Detection built on the lure theme, the runtime-compilation
+behaviour, <code>RegSvcs.exe</code> as host, or the Startup-folder script would have caught both.</p>
+<p>The October entry predicted the dynamic-DNS host would be "a rotating indicator rather
+than a durable one." It rotated.</p>
+<h2 id="december-2026-sample-colombian-criminal-complaint-lure">December 2026 Sample — Colombian Criminal-Complaint Lure</h2>
+<h3 id="what-this-sample-settles">What this sample settles</h3>
+<p>October left <code>RegSvcs.exe</code> as the <em>suspected</em> payload host. In December, a YARA scan
+of <code>RegSvcs.exe</code> process memory matched both Evolution RAT and its HVNC injection
+component, alongside the embedded build path:</p>
+<pre><code class="language-text">C:\Users\USER\Desktop\Evolution RAT\Overlord-Server\dist-clients\HVNCInjection.pdb
+</code></pre>
+<p><strong>The payload is confirmed resident in <code>RegSvcs.exe</code>.</strong> That is a real upgrade from the
+October position.</p>
+<p><strong>How it got there is still not established.</strong> Presence is not placement: nothing in
+the capture identifies the process that wrote the payload into <code>RegSvcs.exe</code>, and
+process hollowing remains unconfirmed. The October entry's "not confirmed: injection
+or hollowing" line stands unchanged.</p>
+<h3 id="the-injection-strings-are-templates-not-events">The injection strings are templates, not events</h3>
+<p>This deserves care, because the recovered strings read like a log of what happened:</p>
+<pre><code class="language-text">LaunchInjected: DLL injected into PID %u
+OK|PE64 injected PID=%lu base=0x%llX
+</code></pre>
+<p><strong>The PID fields are unfilled format placeholders.</strong> <code>%u</code> and <code>%lu</code> are what the
+message looks like <em>before</em> anything is substituted into it — so these are the message
+templates compiled into the binary, not records of an injection. Neither names
+<code>RegSvcs.exe</code> and neither records a PID. Related strings describe launching a browser
+with DLL hooks, which may belong to an entirely separate operation of the RAT.</p>
+<p>That gives a clean, general triage test: <strong>a format specifier means you found the
+template; a number means you found the event.</strong> <code>PID=%lu</code> is capability. <code>PID=4812</code> is
+evidence. The same distinction applies to any family that logs its own actions.</p>
+<p><code>NtUnmapViewOfSection</code> and PE-injection references appear nearby. They describe
+hollowing <em>capability</em> and are consistent with the family's known design; they are not
+observations of it occurring.</p>
+<h3 id="execution-chain">Execution chain</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JScript</td>
+<td><code>explorer.exe</code> launched <code>wscript.exe</code> with the criminal-complaint script. The loader searches for lowercase <code>.xhtml</code> files and decodes a marked block with a repeating 32-byte XOR key.</td>
+</tr>
+<tr>
+<td>VBScript</td>
+<td>A second <code>wscript.exe</code> ran a <code>.tmp</code> file from the user's Temp folder with <code>//B //E:vbscript</code>.</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>A hidden-window PowerShell ran a <code>.ps1</code> from Temp with execution policy bypassed. The transcript spans <strong>18 seconds</strong>.</td>
+</tr>
+<tr>
+<td>Compilation</td>
+<td><code>csc.exe</code> and <code>cvtres.exe</code> ran; temporary C# source and DLL files support runtime compilation.</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td><code>RegSvcs.exe</code> remained running, with Evolution RAT and the HVNC component matched in its memory.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-xor-decoded-stage">The XOR-decoded stage</h3>
+<p>The second stage is carried inside otherwise-ordinary <code>.xhtml</code> files, delimited by a
+marker pair and decoded with a repeating key:</p>
+<pre><code class="language-text">start marker:  /*e0fFB_dc23c3f4*/
+end marker:    /*e0fFE_dc23c3f4*/
+XOR key (hex): fbd8f86355cbedc02f016106f9a5708659bd96ac578670f378bf0d82c159249b
+</code></pre>
+<p>The key is published because it decodes the stage — it is an analysis capability, not
+a credential, and it grants access to nothing. The marker pair shares a suffix that
+may be per-build; the <code>e0fFB_</code> / <code>e0fFE_</code> start-and-end structure is the part to hunt.</p>
+<p>Two <code>.xhtml</code> files were dropped — one under the roaming profile, one under the public
+user directory — sharing a six-character token with the Startup script:</p>
+<pre><code class="language-text">%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\SvcHost&lt;token&gt;.vbs
+%APPDATA%\Microsoft\index_&lt;token&gt;.xhtml
+C:\Users\Public\index_&lt;token&gt;.xhtml
+</code></pre>
+<p><strong>Which of the two the Startup script reads at logon is unknown.</strong> The token itself is
+withheld — it is per-run, so it correlates the three files on one host and matches
+nothing elsewhere. The <em>pattern</em> is the indicator.</p>
+<p>Deleted during the run: the entry-point <code>.js</code> and a second <code>.xhtml</code> from the desktop,
+two <code>.ps1</code> files from Temp, and the compiler's <code>.cs</code>, <code>.dll</code>, <code>.cmdline</code>, <code>.out</code>,
+<code>.err</code> and <code>.tmp</code> artifacts.</p>
+<h3 id="the-lure-is-older-than-the-campaign">The lure is older than the campaign</h3>
+<p>The recovered SVG contained a PNG bearing Colombia's Rama Judicial branding and the
+date <strong>"Octubre 8 2025"</strong> — fourteen months before this execution. A decoy <code>.html</code>
+was opened in Chrome.</p>
+<p>The simplest reading is that the lure asset is reused from an earlier campaign and was
+never updated. It is weak evidence on its own, but it suggests the kit predates this
+run substantially, and it is worth checking whether the same image appears in older
+Latin American judicial-lure activity.</p>
+<h3 id="powershell-transcript-limits">PowerShell transcript limits</h3>
+<p>The transcript printed <code>-1073741799</code> along with zeros and Boolean values across its
+18 seconds. Its unsigned form sits in the Windows error range, consistent with a
+failed API return — but <strong>the transcript identifies no API call and no target
+process</strong>, so what failed is unknown.</p>
+<p>One trap worth naming: the transcript ends with <code>True</code>. That describes <strong>only the last
+command</strong>. It is not a verdict on the operations before it, and reading it as one would
+manufacture a success the evidence does not show.</p>
 <h2 id="delivery-and-execution">Delivery and Execution</h2>
 <p>The confirmed process tree begins with a single parent-child pair:</p>
 <pre><code class="language-text">explorer.exe (3676) → wscript.exe (2764)
@@ -257,27 +509,49 @@ desktop operation and API hooking as <em>implemented functionality</em>. Three c
 <div class="table-wrap"><table>
 <thead>
 <tr>
+<th>Sample</th>
 <th>Indicator</th>
 <th>Observed role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>envio20oct[.]duckdns[.]org</td>
+<td>Oct 2026</td>
+<td><code>envio20oct[.]duckdns[.]org</code></td>
 <td>Suspected C2; 5 DNS resolutions</td>
 </tr>
 <tr>
-<td>103[.]195[.]102[.]28</td>
+<td>Oct 2026</td>
+<td><code>103[.]195[.]102[.]28</code></td>
 <td>Resolved address; 5 connections observed</td>
 </tr>
 <tr>
+<td>Oct 2026</td>
 <td>Port 1010</td>
 <td>Destination port for all five connections</td>
+</tr>
+<tr>
+<td>Dec 2026</td>
+<td><code>envio8-9[.]duckdns[.]org</code></td>
+<td>Analyst-confirmed C2 hostname</td>
+</tr>
+<tr>
+<td>Dec 2026</td>
+<td><code>38[.]247[.]185[.]116</code></td>
+<td>Resolved address</td>
 </tr>
 </tbody>
 </table></div>
 <p>The domain is dynamic-DNS, which puts registration beyond the operator's long-term
-control and makes the address a rotating indicator rather than a durable one.</p>
+control and makes the address a rotating indicator rather than a durable one. <strong>Two
+months later it had rotated</strong>, to a different host and a different address — so treat
+any specific name here as expired and the naming convention (<code>envio</code> plus a
+date-like suffix) as the thing that persists.</p>
+<p><strong>Never block the parent dynamic-DNS domain.</strong> It is a free shared service carrying an
+enormous volume of legitimate hosts; blocking it reaches far beyond this operator.</p>
+<p>For the December sample <strong>the capture establishes no port, protocol or
+process-to-socket association</strong> — the hostname and address come from the analyst's
+report rather than from correlated traffic.</p>
 <p>The connection summary <strong>does not identify the initiating process</strong>, and no
 application-layer protocol was recovered, so the traffic cannot be attributed to
 <code>RegSvcs.exe</code> or to any other process on this evidence. Lab-local addresses and
@@ -354,22 +628,52 @@ it independently establishes credential theft, security tampering or persistence
 <tr>
 <td>Domain</td>
 <td>envio20oct[.]duckdns[.]org</td>
-<td>Suspected C2; dynamic DNS</td>
+<td>Oct 2026 C2; dynamic DNS — <strong>rotated, expired</strong></td>
 </tr>
 <tr>
 <td>IP address</td>
 <td>103[.]195[.]102[.]28</td>
-<td>Resolved C2 address</td>
+<td>Oct 2026 resolved C2 address</td>
 </tr>
 <tr>
 <td>Port</td>
 <td>1010</td>
-<td>C2 destination port</td>
+<td>Oct 2026 C2 destination port</td>
 </tr>
 <tr>
 <td>AES-256 key (Base64)</td>
 <td><code>yMx7vMsZDm9rqpIoS6+4ikXbRKYBl54AUVyvp64K5Mk=</code></td>
-<td>Loader stage decryption; ECB, PKCS7</td>
+<td>Oct 2026 loader stage decryption; ECB, PKCS7</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>9a9269154f0ea9a31fd9d3c0a9f9b92a30bcfa5e4e78e3c79eb474ad545e9236</code></td>
+<td>Dec 2026 <code>.js</code> entry point</td>
+</tr>
+<tr>
+<td>File SHA-256</td>
+<td><code>7cc2eef5fdbdc5bc91f0516ea1bb33340866799c9631bceca17d6145a5b8426a</code></td>
+<td>Dec 2026 <code>.zip</code> sharing the basename</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>envio8-9[.]duckdns[.]org</td>
+<td>Dec 2026 C2; dynamic DNS</td>
+</tr>
+<tr>
+<td>IP address</td>
+<td>38[.]247[.]185[.]116</td>
+<td>Dec 2026 resolved C2 address</td>
+</tr>
+<tr>
+<td>XOR key (hex)</td>
+<td><code>fbd8f86355cbedc02f016106f9a5708659bd96ac578670f378bf0d82c159249b</code></td>
+<td>Dec 2026 stage decoding; repeating 32-byte key</td>
+</tr>
+<tr>
+<td>Marker pair</td>
+<td><code>/*e0fFB_dc23c3f4*/</code> … <code>/*e0fFE_dc23c3f4*/</code></td>
+<td>Dec 2026 encoded-block delimiters in <code>.xhtml</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -415,9 +719,21 @@ confidence; validate it against malicious and benign corpora before deploying.</
 <li>Evolution RAT identification, and the presence of HVNC component code, from
   embedded build-path and debug strings.</li>
 </ul>
+<p>Added by the December 2026 sample:</p>
+<ul>
+<li><strong>Evolution RAT and its HVNC component resident in <code>RegSvcs.exe</code> process memory</strong>,
+  confirmed by YARA scan — upgrading October's suspected payload host.</li>
+<li>A second, independent delivery chain reaching the same host process, using a
+  different entry-point type, a different stage-recovery mechanism and a different C2.</li>
+<li>A second dynamic-DNS C2, confirming the October prediction that the host would rotate.</li>
+<li>Stage decoding by repeating 32-byte XOR from local <code>.xhtml</code> files, with the key
+  recovered.</li>
+</ul>
 <p>Not confirmed:</p>
 <ul>
-<li>Injection or hollowing into <code>RegSvcs.exe</code>.</li>
+<li><strong>Injection or hollowing into <code>RegSvcs.exe</code>.</strong> The December sample confirms the
+  payload is <em>resident</em> there; nothing identifies the process that placed it, and the
+  recovered injection strings are unfilled message templates rather than logged events.</li>
 <li>Successful hidden-desktop operation.</li>
 <li>Browser-profile cloning or session access actually being performed.</li>
 <li>SniperX keystroke capture.</li>
@@ -431,13 +747,21 @@ confidence; validate it against malicious and benign corpora before deploying.</
 and that is the honest state of it: the strings show what the payload is built to
 do, and the run shows a loader reaching its host process and calling home. What
 happened after that was not captured.</p>
+<p>Two samples now make a second point the first could not. Everything the operator
+changed between October and December was <em>staging</em> — the script type, the encoding
+scheme, the key, the C2 host. Everything they kept was <em>structure</em> — a Spanish-language
+judicial lure, hidden PowerShell into runtime C# compilation, <code>RegSvcs.exe</code> as the
+host, a Startup-folder script for persistence. The parts that rotate are the parts
+cheapest to change, and detection weighted toward them ages out in weeks. That is an
+argument for building on the second list, and it is only visible because both samples
+are written down in the same place.</p>
       </div>
 
       <h2 style="font-size:1.3rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)">Related Rules</h2>
       <div class="listing">
         <a class="row" href="/rules/mal_evolution_rat/">
           <h3 class="mono" style="font-size:0.95rem">Mal_Evolution_RAT</h3>
-          <p class="muted small" style="margin:0.5rem 0 0">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.</p>
+          <p class="muted small" style="margin:0.5rem 0 0">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only. Header-independent and ascii wide, so it runs against process memory — which is where it matched on the December 2026 sample.</p>
         </a>
       </div>
 

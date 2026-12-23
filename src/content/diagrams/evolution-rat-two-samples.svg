@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 760" class="flow" role="img"
+     aria-label="Evolution RAT, two samples two months apart: the staging mechanism changed completely while the delivery theme, runtime compilation, host process and persistence stayed the same">
+  <title>Evolution RAT: what changed and what held across two samples</title>
+  <defs>
+    <marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b8fa8"/>
+    </marker>
+  </defs>
+  <style>
+    .flow text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ev-box { fill:#0d0d14; stroke:#1e1e2e; stroke-width:1.5; }
+    .ev-hi  { fill:#0d0d14; stroke:#e63946; stroke-width:1.5; }
+    .ev-ok  { fill:#0d0d14; stroke:#3f8f5f; stroke-width:1.5; }
+    .ev-lbl { fill:#ffffff; font-size:13px; font-weight:600; }
+    .ev-sub { fill:#8b8fa8; font-size:11px; }
+    .ev-tag { fill:#e63946; font-size:10px; letter-spacing:0.1em; }
+    .ev-ok-t{ fill:#5fbf85; font-size:10px; letter-spacing:0.1em; }
+    .ev-line{ stroke:#8b8fa8; stroke-width:1.5; fill:none; marker-end:url(#ev-arrow); }
+    .ev-st  { fill:#8b8fa8; font-size:10px; letter-spacing:0.18em; }
+    .ev-hd  { fill:#8b8fa8; font-size:11px; font-weight:600; letter-spacing:0.1em; }
+  </style>
+
+  <text class="ev-hd" x="150" y="28">OCTOBER 2026</text>
+  <text class="ev-hd" x="400" y="28">DECEMBER 2026</text>
+
+  <text class="ev-st" x="10" y="60">ENTRY POINT</text>
+  <rect class="ev-hi" x="140" y="68" width="215" height="52" rx="3"/>
+  <text class="ev-lbl" x="154" y="92" style="font-size:12px">.wsf script</text>
+  <text class="ev-sub" x="154" y="110">judicial summons lure</text>
+  <rect class="ev-hi" x="375" y="68" width="235" height="52" rx="3"/>
+  <text class="ev-lbl" x="389" y="92" style="font-size:12px">.js script</text>
+  <text class="ev-sub" x="389" y="110">criminal complaint lure</text>
+
+  <text class="ev-st" x="10" y="148">STAGE RECOVERY</text>
+  <rect class="ev-hi" x="140" y="156" width="215" height="76" rx="3"/>
+  <text class="ev-lbl" x="154" y="180" style="font-size:12px">63 environment variables</text>
+  <text class="ev-sub" x="154" y="200">reassembled, then</text>
+  <text class="ev-sub" x="154" y="216">AES-256 ECB decrypt</text>
+  <rect class="ev-hi" x="375" y="156" width="235" height="76" rx="3"/>
+  <text class="ev-lbl" x="389" y="180" style="font-size:12px">local .xhtml files</text>
+  <text class="ev-sub" x="389" y="200">marked block, repeating</text>
+  <text class="ev-sub" x="389" y="216">32-byte XOR key</text>
+
+  <text class="ev-st" x="10" y="260">C2 HOST</text>
+  <rect class="ev-hi" x="140" y="268" width="215" height="52" rx="3"/>
+  <text class="ev-sub" x="154" y="290">envio20oct[.]duckdns[.]org</text>
+  <text class="ev-sub" x="154" y="308">port 1010</text>
+  <rect class="ev-hi" x="375" y="268" width="235" height="52" rx="3"/>
+  <text class="ev-sub" x="389" y="290">envio8-9[.]duckdns[.]org</text>
+  <text class="ev-sub" x="389" y="308">port not recorded</text>
+
+  <text class="ev-tag" x="10" y="352">EVERYTHING ABOVE ROTATED BETWEEN SAMPLES</text>
+
+  <line x1="10" y1="368" x2="610" y2="368" stroke="#1e1e2e" stroke-width="1"/>
+
+  <text class="ev-ok-t" x="10" y="396">EVERYTHING BELOW HELD ACROSS BOTH</text>
+
+  <rect class="ev-ok" x="10" y="410" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="434">Spanish-language judicial lure, Latin American target</text>
+  <text class="ev-sub" x="26" y="452">a legal document the recipient would feel obliged to open</text>
+
+  <rect class="ev-ok" x="10" y="472" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="496">Hidden PowerShell, then runtime C# compilation</text>
+  <text class="ev-sub" x="26" y="514">csc.exe and cvtres.exe &#183; no payload binary ever written durably</text>
+
+  <rect class="ev-ok" x="10" y="534" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="558">RegSvcs.exe as the payload host</text>
+  <text class="ev-sub" x="26" y="576">a legitimate .NET utility, running with the payload resident in it</text>
+
+  <rect class="ev-ok" x="10" y="596" width="600" height="52" rx="3"/>
+  <text class="ev-lbl" x="26" y="620">Startup-folder VBScript persistence</text>
+  <text class="ev-sub" x="26" y="638">a per-run token shared across the dropped artifacts</text>
+
+  <text class="ev-sub" x="10" y="686">Detection built on the encoding mechanism or the C2 host would have expired in</text>
+  <text class="ev-sub" x="10" y="706">two months. Detection built on the lower four would have caught both samples.</text>
+  <text class="ev-sub" x="10" y="734">The October entry called RegSvcs a suspected host. December confirmed it.</text>
+</svg>

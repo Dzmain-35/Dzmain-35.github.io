@@ -3,40 +3,55 @@ title: Evolution RAT
 aliases: [Evolution]
 category: Remote Access Trojan (RAT)
 platform: Windows / .NET
-analysis_date: 2026-10-22
+analysis_date: 2026-12-23
 identification: confirmed
 summary: >-
   Commercially distributed .NET remote access trojan with a native hidden-desktop
-  component. Delivered by a Spanish-language judicial-summons lure through a script
-  chain that reconstructs an AES-encrypted stage from 63 environment variables and
-  compiles it at runtime, leaving RegSvcs.exe as the suspected payload host.
+  component, delivered by Spanish-language judicial lures through a script chain that
+  recovers an encrypted stage and compiles it at runtime. Two samples two months
+  apart changed their staging entirely while keeping the same core; the December
+  sample confirmed RegSvcs.exe as the payload host by memory scan.
+
+diagram: evolution-rat-two-samples.svg
+
+yara: [mal_evolution_rat]
 
 # Listed in delivery order. Operator-chosen filenames, staging directories and the
 # per-build random token in the dropped artifact names vary between builds and
 # campaigns, so components are referenced by extension and role in the body rather
 # than by name.
 hashes:
-  - role: Associated archive sharing the script's basename; contents not inspected
+  - role: "DEC 2026 — initial executed script (criminal-complaint lure)"
+    ext: .js
+    sha256: 9a9269154f0ea9a31fd9d3c0a9f9b92a30bcfa5e4e78e3c79eb474ad545e9236
+    md5: 0708b97d784166f2301f7264fdee6619
+    size: 4508
+  - role: "DEC 2026 — archive sharing the script's basename"
+    ext: .zip
+    sha256: 7cc2eef5fdbdc5bc91f0516ea1bb33340866799c9631bceca17d6145a5b8426a
+    md5: c5b56a90726a269faa7d181fe94ad9ee
+    size: 4750
+  - role: "OCT 2026 — archive sharing the script's basename; contents not inspected"
     ext: .zip
     sha256: 5989eecd39f308f5d2097c6a7a047a989430d6464a4755d08be317c73d8414af
     md5: 645516897dfbf342baf51eff35617c23
     size: 5126
-  - role: Initial executed script (confirmed entry point); later self-deleted
+  - role: "OCT 2026 — initial executed script (confirmed entry point); later self-deleted"
     ext: .wsf
     sha256: 987665931f3800daf80cd3b59eb49410a98c3b737cb9fbbd3b8742b072a1b9d8
     md5: c25d1216e3f42616b6871848c3406514
     size: 4904
-  - role: Associated artifact deleted alongside the entry point; loading role unverified
+  - role: "OCT 2026 — artifact deleted alongside the entry point; loading role unverified"
     ext: .xhtml
     sha256: 3063eb0e24fcee1c298dfec3f0c777069cb96b77aee0259adef42de23f20b0d9
     md5: 41ee4245ccc7d3227c0365e0e20b7238
     size: 4231387
-  - role: Decoy document opened in Chrome
+  - role: "OCT 2026 — decoy document opened in Chrome"
     ext: .html
     sha256: 60304b5b7aeb6ebba66f080f09101087c81eb6ada6e9181b17b67b00af0bf9cb
     md5: c4951c3047e335cba83cdd7d3e80061d
     size: 27677
-  - role: Startup-folder persistence script
+  - role: "OCT 2026 — startup-folder persistence script"
     ext: .vbs
     sha256: ae8d72f58bf6dc9bd4de4592e55aa1d15d9d2e3f90cd50e21e8f85ae2b72777c
     md5: cbc6a0a993b9eb572271db56e12329a2
@@ -65,6 +80,136 @@ separates the two throughout.
 A native component sits alongside the .NET loader chain. The HVNC strings are C-style
 format strings and reference a user-mode hooking library, which places that code
 outside the managed payload.
+
+## Sample Log
+
+Two samples, two months apart. The comparison is the most useful thing in this entry,
+because it separates the indicators that rot from the ones that hold.
+
+| | October 2026 | December 2026 |
+| --- | --- | --- |
+| Lure | Judicial summons | Criminal complaint — Colombian judicial branding |
+| Entry point | `.wsf` via `wscript.exe` | `.js` via `wscript.exe` |
+| Stage recovery | 63 environment variables, AES-256 ECB | Local `.xhtml` files, repeating 32-byte XOR |
+| C2 | `envio20oct[.]duckdns[.]org`, port 1010 | `envio8-9[.]duckdns[.]org`, port not recorded |
+| Payload host | `RegSvcs.exe` — **suspected** | `RegSvcs.exe` — **confirmed by memory scan** |
+| Persistence | Startup-folder `.vbs` | Startup-folder `.vbs` |
+| Compilation | `csc.exe` at runtime | `csc.exe` + `cvtres.exe` at runtime |
+
+**The staging changed completely; the core did not.** Detection built on the
+environment-variable trick, the AES key or the October C2 host would have expired
+within two months. Detection built on the lure theme, the runtime-compilation
+behaviour, `RegSvcs.exe` as host, or the Startup-folder script would have caught both.
+
+The October entry predicted the dynamic-DNS host would be "a rotating indicator rather
+than a durable one." It rotated.
+
+## December 2026 Sample — Colombian Criminal-Complaint Lure
+
+### What this sample settles
+
+October left `RegSvcs.exe` as the *suspected* payload host. In December, a YARA scan
+of `RegSvcs.exe` process memory matched both Evolution RAT and its HVNC injection
+component, alongside the embedded build path:
+
+```text
+C:\Users\USER\Desktop\Evolution RAT\Overlord-Server\dist-clients\HVNCInjection.pdb
+```
+
+**The payload is confirmed resident in `RegSvcs.exe`.** That is a real upgrade from the
+October position.
+
+**How it got there is still not established.** Presence is not placement: nothing in
+the capture identifies the process that wrote the payload into `RegSvcs.exe`, and
+process hollowing remains unconfirmed. The October entry's "not confirmed: injection
+or hollowing" line stands unchanged.
+
+### The injection strings are templates, not events
+
+This deserves care, because the recovered strings read like a log of what happened:
+
+```text
+LaunchInjected: DLL injected into PID %u
+OK|PE64 injected PID=%lu base=0x%llX
+```
+
+**The PID fields are unfilled format placeholders.** `%u` and `%lu` are what the
+message looks like *before* anything is substituted into it — so these are the message
+templates compiled into the binary, not records of an injection. Neither names
+`RegSvcs.exe` and neither records a PID. Related strings describe launching a browser
+with DLL hooks, which may belong to an entirely separate operation of the RAT.
+
+That gives a clean, general triage test: **a format specifier means you found the
+template; a number means you found the event.** `PID=%lu` is capability. `PID=4812` is
+evidence. The same distinction applies to any family that logs its own actions.
+
+`NtUnmapViewOfSection` and PE-injection references appear nearby. They describe
+hollowing *capability* and are consistent with the family's known design; they are not
+observations of it occurring.
+
+### Execution chain
+
+| Stage | Observed |
+| --- | --- |
+| JScript | `explorer.exe` launched `wscript.exe` with the criminal-complaint script. The loader searches for lowercase `.xhtml` files and decodes a marked block with a repeating 32-byte XOR key. |
+| VBScript | A second `wscript.exe` ran a `.tmp` file from the user's Temp folder with `//B //E:vbscript`. |
+| PowerShell | A hidden-window PowerShell ran a `.ps1` from Temp with execution policy bypassed. The transcript spans **18 seconds**. |
+| Compilation | `csc.exe` and `cvtres.exe` ran; temporary C# source and DLL files support runtime compilation. |
+| Payload | `RegSvcs.exe` remained running, with Evolution RAT and the HVNC component matched in its memory. |
+
+### The XOR-decoded stage
+
+The second stage is carried inside otherwise-ordinary `.xhtml` files, delimited by a
+marker pair and decoded with a repeating key:
+
+```text
+start marker:  /*e0fFB_dc23c3f4*/
+end marker:    /*e0fFE_dc23c3f4*/
+XOR key (hex): fbd8f86355cbedc02f016106f9a5708659bd96ac578670f378bf0d82c159249b
+```
+
+The key is published because it decodes the stage — it is an analysis capability, not
+a credential, and it grants access to nothing. The marker pair shares a suffix that
+may be per-build; the `e0fFB_` / `e0fFE_` start-and-end structure is the part to hunt.
+
+Two `.xhtml` files were dropped — one under the roaming profile, one under the public
+user directory — sharing a six-character token with the Startup script:
+
+```text
+%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\SvcHost<token>.vbs
+%APPDATA%\Microsoft\index_<token>.xhtml
+C:\Users\Public\index_<token>.xhtml
+```
+
+**Which of the two the Startup script reads at logon is unknown.** The token itself is
+withheld — it is per-run, so it correlates the three files on one host and matches
+nothing elsewhere. The *pattern* is the indicator.
+
+Deleted during the run: the entry-point `.js` and a second `.xhtml` from the desktop,
+two `.ps1` files from Temp, and the compiler's `.cs`, `.dll`, `.cmdline`, `.out`,
+`.err` and `.tmp` artifacts.
+
+### The lure is older than the campaign
+
+The recovered SVG contained a PNG bearing Colombia's Rama Judicial branding and the
+date **"Octubre 8 2025"** — fourteen months before this execution. A decoy `.html`
+was opened in Chrome.
+
+The simplest reading is that the lure asset is reused from an earlier campaign and was
+never updated. It is weak evidence on its own, but it suggests the kit predates this
+run substantially, and it is worth checking whether the same image appears in older
+Latin American judicial-lure activity.
+
+### PowerShell transcript limits
+
+The transcript printed `-1073741799` along with zeros and Boolean values across its
+18 seconds. Its unsigned form sits in the Windows error range, consistent with a
+failed API return — but **the transcript identifies no API call and no target
+process**, so what failed is unknown.
+
+One trap worth naming: the transcript ends with `True`. That describes **only the last
+command**. It is not a verdict on the operations before it, and reading it as one would
+manufacture a success the evidence does not show.
 
 ## Delivery and Execution
 
@@ -228,14 +373,26 @@ desktop operation and API hooking as *implemented functionality*. Three cautions
 
 ## Network Behavior
 
-| Indicator | Observed role |
-| --- | --- |
-| envio20oct[.]duckdns[.]org | Suspected C2; 5 DNS resolutions |
-| 103[.]195[.]102[.]28 | Resolved address; 5 connections observed |
-| Port 1010 | Destination port for all five connections |
+| Sample | Indicator | Observed role |
+| --- | --- | --- |
+| Oct 2026 | `envio20oct[.]duckdns[.]org` | Suspected C2; 5 DNS resolutions |
+| Oct 2026 | `103[.]195[.]102[.]28` | Resolved address; 5 connections observed |
+| Oct 2026 | Port 1010 | Destination port for all five connections |
+| Dec 2026 | `envio8-9[.]duckdns[.]org` | Analyst-confirmed C2 hostname |
+| Dec 2026 | `38[.]247[.]185[.]116` | Resolved address |
 
 The domain is dynamic-DNS, which puts registration beyond the operator's long-term
-control and makes the address a rotating indicator rather than a durable one.
+control and makes the address a rotating indicator rather than a durable one. **Two
+months later it had rotated**, to a different host and a different address — so treat
+any specific name here as expired and the naming convention (`envio` plus a
+date-like suffix) as the thing that persists.
+
+**Never block the parent dynamic-DNS domain.** It is a free shared service carrying an
+enormous volume of legitimate hosts; blocking it reaches far beyond this operator.
+
+For the December sample **the capture establishes no port, protocol or
+process-to-socket association** — the hostname and address come from the analyst's
+report rather than from correlated traffic.
 
 The connection summary **does not identify the initiating process**, and no
 application-layer protocol was recovered, so the traffic cannot be attributed to
@@ -295,10 +452,16 @@ it independently establishes credential theft, security tampering or persistence
 | File SHA-256 | `3063eb0e24fcee1c298dfec3f0c777069cb96b77aee0259adef42de23f20b0d9` | Associated `.xhtml`; role unverified |
 | File SHA-256 | `60304b5b7aeb6ebba66f080f09101087c81eb6ada6e9181b17b67b00af0bf9cb` | `.html` decoy opened in Chrome |
 | File SHA-256 | `ae8d72f58bf6dc9bd4de4592e55aa1d15d9d2e3f90cd50e21e8f85ae2b72777c` | `.vbs` Startup persistence script |
-| Domain | envio20oct[.]duckdns[.]org | Suspected C2; dynamic DNS |
-| IP address | 103[.]195[.]102[.]28 | Resolved C2 address |
-| Port | 1010 | C2 destination port |
-| AES-256 key (Base64) | `yMx7vMsZDm9rqpIoS6+4ikXbRKYBl54AUVyvp64K5Mk=` | Loader stage decryption; ECB, PKCS7 |
+| Domain | envio20oct[.]duckdns[.]org | Oct 2026 C2; dynamic DNS — **rotated, expired** |
+| IP address | 103[.]195[.]102[.]28 | Oct 2026 resolved C2 address |
+| Port | 1010 | Oct 2026 C2 destination port |
+| AES-256 key (Base64) | `yMx7vMsZDm9rqpIoS6+4ikXbRKYBl54AUVyvp64K5Mk=` | Oct 2026 loader stage decryption; ECB, PKCS7 |
+| File SHA-256 | `9a9269154f0ea9a31fd9d3c0a9f9b92a30bcfa5e4e78e3c79eb474ad545e9236` | Dec 2026 `.js` entry point |
+| File SHA-256 | `7cc2eef5fdbdc5bc91f0516ea1bb33340866799c9631bceca17d6145a5b8426a` | Dec 2026 `.zip` sharing the basename |
+| Domain | envio8-9[.]duckdns[.]org | Dec 2026 C2; dynamic DNS |
+| IP address | 38[.]247[.]185[.]116 | Dec 2026 resolved C2 address |
+| XOR key (hex) | `fbd8f86355cbedc02f016106f9a5708659bd96ac578670f378bf0d82c159249b` | Dec 2026 stage decoding; repeating 32-byte key |
+| Marker pair | `/*e0fFB_dc23c3f4*/` … `/*e0fFE_dc23c3f4*/` | Dec 2026 encoded-block delimiters in `.xhtml` |
 
 Host identifiers from the analysis environment — the lab username, machine SID and
 VM hardware strings — are excluded. They identify the sandbox, not the threat.
@@ -347,9 +510,21 @@ Confirmed in this analysis:
 - Evolution RAT identification, and the presence of HVNC component code, from
   embedded build-path and debug strings.
 
+Added by the December 2026 sample:
+
+- **Evolution RAT and its HVNC component resident in `RegSvcs.exe` process memory**,
+  confirmed by YARA scan — upgrading October's suspected payload host.
+- A second, independent delivery chain reaching the same host process, using a
+  different entry-point type, a different stage-recovery mechanism and a different C2.
+- A second dynamic-DNS C2, confirming the October prediction that the host would rotate.
+- Stage decoding by repeating 32-byte XOR from local `.xhtml` files, with the key
+  recovered.
+
 Not confirmed:
 
-- Injection or hollowing into `RegSvcs.exe`.
+- **Injection or hollowing into `RegSvcs.exe`.** The December sample confirms the
+  payload is *resident* there; nothing identifies the process that placed it, and the
+  recovered injection strings are unfilled message templates rather than logged events.
 - Successful hidden-desktop operation.
 - Browser-profile cloning or session access actually being performed.
 - SniperX keystroke capture.
@@ -363,3 +538,12 @@ The gap between implemented capability and observed behavior is wide in this ent
 and that is the honest state of it: the strings show what the payload is built to
 do, and the run shows a loader reaching its host process and calling home. What
 happened after that was not captured.
+
+Two samples now make a second point the first could not. Everything the operator
+changed between October and December was *staging* — the script type, the encoding
+scheme, the key, the C2 host. Everything they kept was *structure* — a Spanish-language
+judicial lure, hidden PowerShell into runtime C# compilation, `RegSvcs.exe` as the
+host, a Startup-folder script for persistence. The parts that rotate are the parts
+cheapest to change, and detection weighted toward them ages out in weeks. That is an
+argument for building on the second list, and it is only visible because both samples
+are written down in the same place.

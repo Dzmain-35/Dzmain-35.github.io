@@ -7,6 +7,14 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Dylan Main</name></author>
   <entry>
+    <title>Evolution RAT</title>
+    <link href="https://dmain.co/families/evolution-rat/"/>
+    <id>https://dmain.co/families/evolution-rat/</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Commercially distributed .NET remote access trojan with a native hidden-desktop component, delivered by Spanish-language judicial lures through a script chain that recovers an encrypted stage and compiles it at runtime. Two samples two months apart changed their staging entirely while keeping the same core; the December sample confirmed RegSvcs.exe as the payload host by memory scan.</summary>
+    <category term="Remote Access Trojan (RAT)"/>
+  </entry>
+  <entry>
     <title>OwlJS Loader</title>
     <link href="https://dmain.co/families/owljs-loader/"/>
     <id>https://dmain.co/families/owljs-loader/</id>
@@ -117,14 +125,6 @@
     <updated>2026-10-27T00:00:00Z</updated>
     <summary>Browser-focused stealer with a PowerShell native-messaging host and remote shell access, recovered from injected .NET compiler memory. Resolves its C2 address from an Ethereum smart contract rather than from a hardcoded domain.</summary>
     <category term="Information Stealer / Remote Access"/>
-  </entry>
-  <entry>
-    <title>Evolution RAT</title>
-    <link href="https://dmain.co/families/evolution-rat/"/>
-    <id>https://dmain.co/families/evolution-rat/</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <summary>Commercially distributed .NET remote access trojan with a native hidden-desktop component. Delivered by a Spanish-language judicial-summons lure through a script chain that reconstructs an AES-encrypted stage from 63 environment variables and compiles it at runtime, leaving RegSvcs.exe as the suspected payload host.</summary>
-    <category term="Remote Access Trojan (RAT)"/>
   </entry>
   <entry>
     <title>Tennet Stealer</title>

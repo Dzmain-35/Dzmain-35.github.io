@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mal_Evolution_RAT — YARA — Dylan Main</title>
-<meta name="description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.">
+<meta name="description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only. Header-independent and ascii wide, so it runs against process memory — which is where it matched on the December 2026 sample.">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="Dylan Main — Malware Family Library" href="/feed.xml">
 <link rel="canonical" href="https://dmain.co/rules/mal_evolution_rat/">
 <meta property="og:title" content="Mal_Evolution_RAT — YARA — Dylan Main">
-<meta property="og:description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.">
+<meta property="og:description" content="Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only. Header-independent and ascii wide, so it runs against process memory — which is where it matched on the December 2026 sample.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dmain.co/rules/mal_evolution_rat/">
 <meta property="og:image" content="https://dmain.co/assets/logo-512.png">
@@ -47,18 +47,18 @@
     <a class="back" href="/rules/">&larr; All rules</a>
     <div class="read">
       <h1 class="mono" style="font-size:clamp(1.4rem,4vw,2rem);margin:0 0 0.5rem">Mal_Evolution_RAT</h1>
-      <p class="muted">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.</p>
+      <p class="muted">Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only. Header-independent and ascii wide, so it runs against process memory — which is where it matched on the December 2026 sample.</p>
 
       <dl class="meta-grid">
-<div><dt>Family</dt><dd>Evolution RAT</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-10-22</dd></div><div><dt>Reference</dt><dd>/families/evolution-rat/</dd></div>      </dl>
+<div><dt>Family</dt><dd>Evolution RAT</dd></div><div><dt>Author</dt><dd>Dylan Main</dd></div><div><dt>Date</dt><dd>2026-12-23</dd></div><div><dt>Reference</dt><dd>/families/evolution-rat/</dd></div>      </dl>
 
       <div class="prose">
         <pre><code>/*
     name: Mal_Evolution_RAT
     family: Evolution RAT
     author: Dylan Main
-    date: 2026-10-22
-    description: Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only.
+    date: 2026-12-23
+    description: Identifies the Evolution RAT HVNCInjection component by its embedded build path and internal debug and format strings. Hooking-library, Chrome-flag and masquerade strings are treated as corroborating evidence only. Header-independent and ascii wide, so it runs against process memory — which is where it matched on the December 2026 sample.
     reference: /families/evolution-rat/
 */
 
@@ -67,8 +67,9 @@ rule Mal_Evolution_RAT
     meta:
         author      = &#34;Dylan Main&#34;
         description = &#34;Identifies Evolution RAT by build-path artifacts and HVNC component strings&#34;
+        date        = &#34;2026-12-23&#34;
         confidence  = &#34;medium&#34;
-        note        = &#34;Built from a single sample&#39;s strings. Validate against malicious and benign corpora before deploying. Strings appear as UTF-16 in the managed payload and in process memory, so ascii wide is required.&#34;
+        note        = &#34;Built from one sample (Oct 2026) and extended from a second (Dec 2026). Matched in live RegSvcs.exe process memory on the December sample, which validates the memory path. Still untested against a benign corpus — do that before fleet deployment. Strings appear as UTF-16 in the managed payload and in process memory, so ascii wide is required.&#34;
 
     strings:
         // Strong: compile-time build-path artifacts and component-specific
@@ -80,6 +81,14 @@ rule Mal_Evolution_RAT
         $s5 = &#34;hvnc_debug.log&#34;                                  ascii wide nocase
         $s6 = &#34;\\ProgramData\\SniperLogs&#34;                       ascii wide nocase
         $s7 = &#34;\\\\.\\GhostHID&#34;                                 ascii wide nocase
+
+        // Added from the December 2026 sample, recovered from RegSvcs.exe
+        // memory. The PID fields are unfilled format placeholders: these match
+        // the message templates compiled into the binary, not logged events.
+        $s8  = &#34;LaunchInjected: DLL injected into PID %u&#34;       ascii wide
+        $s9  = &#34;PE64 injected PID=%lu base=0x%llX&#34;              ascii wide
+        $s10 = &#34;HVNCInjection.x64.dll&#34;                          ascii wide nocase
+        $s11 = &#34;hvnc_injection.dll&#34;                             ascii wide nocase
 
         // Weak: user-mode hooking library, Chrome command-line flag and a
         // masquerade path — all shared with other software
